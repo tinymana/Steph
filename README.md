@@ -1,4 +1,4 @@
-# STEPPAH
+# STEPHON
 
 **Your steps. Their happiness.** — a walking-powered virtual pet by **Tiny Mana Studios**.
 
