@@ -1,0 +1,1298 @@
+{
+  "batch": 16,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "file": "golf_01.png",
+      "group": "golf",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        18,
+        156,
+        140,
+        240
+      ]
+    },
+    {
+      "file": "golf_02.png",
+      "group": "golf",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        149,
+        156,
+        263,
+        240
+      ]
+    },
+    {
+      "file": "golf_03.png",
+      "group": "golf",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        272,
+        156,
+        386,
+        240
+      ]
+    },
+    {
+      "file": "golf_04.png",
+      "group": "golf",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        395,
+        156,
+        507,
+        240
+      ]
+    },
+    {
+      "file": "golf_05.png",
+      "group": "golf",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        516,
+        156,
+        630,
+        240
+      ]
+    },
+    {
+      "file": "golf_06.png",
+      "group": "golf",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        639,
+        156,
+        751,
+        240
+      ]
+    },
+    {
+      "file": "bowling_01.png",
+      "group": "bowling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        784,
+        156,
+        899,
+        240
+      ]
+    },
+    {
+      "file": "bowling_02.png",
+      "group": "bowling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        156,
+        1023,
+        240
+      ]
+    },
+    {
+      "file": "bowling_03.png",
+      "group": "bowling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1032,
+        156,
+        1147,
+        240
+      ]
+    },
+    {
+      "file": "bowling_04.png",
+      "group": "bowling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1156,
+        156,
+        1272,
+        240
+      ]
+    },
+    {
+      "file": "bowling_05.png",
+      "group": "bowling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1281,
+        156,
+        1396,
+        240
+      ]
+    },
+    {
+      "file": "bowling_06.png",
+      "group": "bowling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1405,
+        156,
+        1516,
+        240
+      ]
+    },
+    {
+      "file": "fishing_01.png",
+      "group": "fishing",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        18,
+        297,
+        141,
+        378
+      ]
+    },
+    {
+      "file": "fishing_02.png",
+      "group": "fishing",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        150,
+        297,
+        264,
+        378
+      ]
+    },
+    {
+      "file": "fishing_03.png",
+      "group": "fishing",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        273,
+        297,
+        386,
+        378
+      ]
+    },
+    {
+      "file": "fishing_04.png",
+      "group": "fishing",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        395,
+        297,
+        508,
+        378
+      ]
+    },
+    {
+      "file": "fishing_05.png",
+      "group": "fishing",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        517,
+        297,
+        630,
+        378
+      ]
+    },
+    {
+      "file": "fishing_06.png",
+      "group": "fishing",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        639,
+        297,
+        751,
+        378
+      ]
+    },
+    {
+      "file": "video_games_01.png",
+      "group": "video_games",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        784,
+        297,
+        899,
+        378
+      ]
+    },
+    {
+      "file": "video_games_02.png",
+      "group": "video_games",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        297,
+        1023,
+        378
+      ]
+    },
+    {
+      "file": "video_games_03.png",
+      "group": "video_games",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1032,
+        297,
+        1147,
+        378
+      ]
+    },
+    {
+      "file": "video_games_04.png",
+      "group": "video_games",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1156,
+        297,
+        1272,
+        378
+      ]
+    },
+    {
+      "file": "video_games_05.png",
+      "group": "video_games",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1281,
+        297,
+        1396,
+        378
+      ]
+    },
+    {
+      "file": "video_games_06.png",
+      "group": "video_games",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1405,
+        297,
+        1516,
+        378
+      ]
+    },
+    {
+      "file": "karaoke_01.png",
+      "group": "karaoke",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        18,
+        440,
+        139,
+        521
+      ]
+    },
+    {
+      "file": "karaoke_02.png",
+      "group": "karaoke",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        148,
+        440,
+        263,
+        521
+      ]
+    },
+    {
+      "file": "karaoke_03.png",
+      "group": "karaoke",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        272,
+        440,
+        387,
+        521
+      ]
+    },
+    {
+      "file": "karaoke_04.png",
+      "group": "karaoke",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        396,
+        440,
+        509,
+        521
+      ]
+    },
+    {
+      "file": "karaoke_05.png",
+      "group": "karaoke",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        518,
+        440,
+        632,
+        521
+      ]
+    },
+    {
+      "file": "karaoke_06.png",
+      "group": "karaoke",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        641,
+        440,
+        751,
+        521
+      ]
+    },
+    {
+      "file": "grilling_01.png",
+      "group": "grilling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        784,
+        440,
+        901,
+        521
+      ]
+    },
+    {
+      "file": "grilling_02.png",
+      "group": "grilling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        910,
+        440,
+        1025,
+        521
+      ]
+    },
+    {
+      "file": "grilling_03.png",
+      "group": "grilling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1034,
+        440,
+        1148,
+        521
+      ]
+    },
+    {
+      "file": "grilling_04.png",
+      "group": "grilling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1157,
+        440,
+        1272,
+        521
+      ]
+    },
+    {
+      "file": "grilling_05.png",
+      "group": "grilling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1281,
+        440,
+        1396,
+        521
+      ]
+    },
+    {
+      "file": "grilling_06.png",
+      "group": "grilling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1405,
+        440,
+        1516,
+        521
+      ]
+    },
+    {
+      "file": "sports_car_01.png",
+      "group": "sports_car",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        18,
+        575,
+        143,
+        652
+      ]
+    },
+    {
+      "file": "sports_car_02.png",
+      "group": "sports_car",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        152,
+        575,
+        266,
+        652
+      ]
+    },
+    {
+      "file": "sports_car_03.png",
+      "group": "sports_car",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        275,
+        575,
+        388,
+        652
+      ]
+    },
+    {
+      "file": "sports_car_04.png",
+      "group": "sports_car",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        397,
+        575,
+        509,
+        652
+      ]
+    },
+    {
+      "file": "sports_car_05.png",
+      "group": "sports_car",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        518,
+        575,
+        631,
+        652
+      ]
+    },
+    {
+      "file": "sports_car_06.png",
+      "group": "sports_car",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        640,
+        575,
+        751,
+        652
+      ]
+    },
+    {
+      "file": "electric_guitar_01.png",
+      "group": "electric_guitar",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        784,
+        575,
+        901,
+        652
+      ]
+    },
+    {
+      "file": "electric_guitar_02.png",
+      "group": "electric_guitar",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        910,
+        575,
+        1025,
+        652
+      ]
+    },
+    {
+      "file": "electric_guitar_03.png",
+      "group": "electric_guitar",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1034,
+        575,
+        1148,
+        652
+      ]
+    },
+    {
+      "file": "electric_guitar_04.png",
+      "group": "electric_guitar",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1157,
+        575,
+        1272,
+        652
+      ]
+    },
+    {
+      "file": "electric_guitar_05.png",
+      "group": "electric_guitar",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1281,
+        575,
+        1396,
+        652
+      ]
+    },
+    {
+      "file": "electric_guitar_06.png",
+      "group": "electric_guitar",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1405,
+        575,
+        1516,
+        652
+      ]
+    },
+    {
+      "file": "self_portrait_01.png",
+      "group": "self_portrait",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        18,
+        705,
+        138,
+        777
+      ]
+    },
+    {
+      "file": "self_portrait_02.png",
+      "group": "self_portrait",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        147,
+        705,
+        268,
+        777
+      ]
+    },
+    {
+      "file": "self_portrait_03.png",
+      "group": "self_portrait",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        277,
+        705,
+        396,
+        777
+      ]
+    },
+    {
+      "file": "self_portrait_04.png",
+      "group": "self_portrait",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        405,
+        705,
+        516,
+        777
+      ]
+    },
+    {
+      "file": "self_portrait_05.png",
+      "group": "self_portrait",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        525,
+        705,
+        635,
+        777
+      ]
+    },
+    {
+      "file": "self_portrait_06.png",
+      "group": "self_portrait",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        644,
+        705,
+        751,
+        777
+      ]
+    },
+    {
+      "file": "chess_01.png",
+      "group": "chess",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        784,
+        705,
+        901,
+        777
+      ]
+    },
+    {
+      "file": "chess_02.png",
+      "group": "chess",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        910,
+        705,
+        1025,
+        777
+      ]
+    },
+    {
+      "file": "chess_03.png",
+      "group": "chess",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1034,
+        705,
+        1148,
+        777
+      ]
+    },
+    {
+      "file": "chess_04.png",
+      "group": "chess",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1157,
+        705,
+        1272,
+        777
+      ]
+    },
+    {
+      "file": "chess_05.png",
+      "group": "chess",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1281,
+        705,
+        1396,
+        777
+      ]
+    },
+    {
+      "file": "chess_06.png",
+      "group": "chess",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1405,
+        705,
+        1516,
+        777
+      ]
+    },
+    {
+      "file": "wrestling_01.png",
+      "group": "wrestling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        18,
+        835,
+        138,
+        907
+      ]
+    },
+    {
+      "file": "wrestling_02.png",
+      "group": "wrestling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        147,
+        835,
+        267,
+        907
+      ]
+    },
+    {
+      "file": "wrestling_03.png",
+      "group": "wrestling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        276,
+        835,
+        389,
+        907
+      ]
+    },
+    {
+      "file": "wrestling_04.png",
+      "group": "wrestling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        398,
+        835,
+        510,
+        907
+      ]
+    },
+    {
+      "file": "wrestling_05.png",
+      "group": "wrestling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        519,
+        835,
+        630,
+        907
+      ]
+    },
+    {
+      "file": "wrestling_06.png",
+      "group": "wrestling",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        639,
+        835,
+        751,
+        907
+      ]
+    },
+    {
+      "file": "statue_01.png",
+      "group": "statue",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        784,
+        835,
+        901,
+        907
+      ]
+    },
+    {
+      "file": "statue_02.png",
+      "group": "statue",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        910,
+        835,
+        1025,
+        907
+      ]
+    },
+    {
+      "file": "statue_03.png",
+      "group": "statue",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1034,
+        835,
+        1148,
+        907
+      ]
+    },
+    {
+      "file": "statue_04.png",
+      "group": "statue",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1157,
+        835,
+        1272,
+        907
+      ]
+    },
+    {
+      "file": "statue_05.png",
+      "group": "statue",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1281,
+        835,
+        1396,
+        907
+      ]
+    },
+    {
+      "file": "statue_06.png",
+      "group": "statue",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1405,
+        835,
+        1516,
+        907
+      ]
+    },
+    {
+      "file": "hobby_icon_golf.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        23,
+        961,
+        87,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_bowling.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        95,
+        961,
+        162,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_fish.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        170,
+        961,
+        232,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_controller.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        240,
+        961,
+        304,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_microphone.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        312,
+        961,
+        377,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_grill.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        385,
+        961,
+        449,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_car.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        457,
+        961,
+        524,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_guitar.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        532,
+        961,
+        598,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_palette.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        606,
+        961,
+        671,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_chess.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        679,
+        961,
+        744,
+        1003
+      ]
+    },
+    {
+      "file": "hobby_icon_portrait.png",
+      "group": "hobby_icon",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        752,
+        961,
+        816,
+        1003
+      ]
+    },
+    {
+      "file": "effect_sparkle.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        857,
+        961,
+        923,
+        1003
+      ]
+    },
+    {
+      "file": "effect_speed.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        931,
+        961,
+        998,
+        1003
+      ]
+    },
+    {
+      "file": "effect_smoke.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1006,
+        961,
+        1072,
+        1003
+      ]
+    },
+    {
+      "file": "effect_flame.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1080,
+        961,
+        1147,
+        1003
+      ]
+    },
+    {
+      "file": "effect_music.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1155,
+        961,
+        1221,
+        1003
+      ]
+    },
+    {
+      "file": "effect_lightning.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1229,
+        961,
+        1294,
+        1003
+      ]
+    },
+    {
+      "file": "effect_trophy.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1302,
+        961,
+        1369,
+        1003
+      ]
+    },
+    {
+      "file": "effect_crown.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1377,
+        961,
+        1443,
+        1003
+      ]
+    },
+    {
+      "file": "effect_star.png",
+      "group": "effect",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1451,
+        961,
+        1517,
+        1003
+      ]
+    }
+  ],
+  "status": "prototype atlas extractions"
+}

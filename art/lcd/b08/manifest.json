@@ -1,0 +1,1065 @@
+{
+  "batch": 8,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "file": "aerobics/aerobics_01.png",
+      "group": "aerobics",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        19,
+        156,
+        134,
+        241
+      ]
+    },
+    {
+      "file": "aerobics/aerobics_02.png",
+      "group": "aerobics",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        142,
+        156,
+        258,
+        241
+      ]
+    },
+    {
+      "file": "aerobics/aerobics_03.png",
+      "group": "aerobics",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        266,
+        156,
+        382,
+        241
+      ]
+    },
+    {
+      "file": "aerobics/aerobics_04.png",
+      "group": "aerobics",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        390,
+        156,
+        505,
+        241
+      ]
+    },
+    {
+      "file": "aerobics/aerobics_05.png",
+      "group": "aerobics",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        513,
+        156,
+        628,
+        241
+      ]
+    },
+    {
+      "file": "aerobics/aerobics_06.png",
+      "group": "aerobics",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        636,
+        156,
+        752,
+        241
+      ]
+    },
+    {
+      "file": "corporate_ceo/corporate_ceo_01.png",
+      "group": "corporate_ceo",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        785,
+        156,
+        901,
+        241
+      ]
+    },
+    {
+      "file": "corporate_ceo/corporate_ceo_02.png",
+      "group": "corporate_ceo",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        909,
+        156,
+        1024,
+        241
+      ]
+    },
+    {
+      "file": "corporate_ceo/corporate_ceo_03.png",
+      "group": "corporate_ceo",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1032,
+        156,
+        1148,
+        241
+      ]
+    },
+    {
+      "file": "corporate_ceo/corporate_ceo_04.png",
+      "group": "corporate_ceo",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1156,
+        156,
+        1272,
+        241
+      ]
+    },
+    {
+      "file": "corporate_ceo/corporate_ceo_05.png",
+      "group": "corporate_ceo",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1280,
+        156,
+        1395,
+        241
+      ]
+    },
+    {
+      "file": "corporate_ceo/corporate_ceo_06.png",
+      "group": "corporate_ceo",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1403,
+        156,
+        1519,
+        241
+      ]
+    },
+    {
+      "file": "roman_emperor/roman_emperor_01.png",
+      "group": "roman_emperor",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        19,
+        298,
+        134,
+        378
+      ]
+    },
+    {
+      "file": "roman_emperor/roman_emperor_02.png",
+      "group": "roman_emperor",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        142,
+        298,
+        258,
+        378
+      ]
+    },
+    {
+      "file": "roman_emperor/roman_emperor_03.png",
+      "group": "roman_emperor",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        266,
+        298,
+        382,
+        378
+      ]
+    },
+    {
+      "file": "roman_emperor/roman_emperor_04.png",
+      "group": "roman_emperor",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        390,
+        298,
+        505,
+        378
+      ]
+    },
+    {
+      "file": "roman_emperor/roman_emperor_05.png",
+      "group": "roman_emperor",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        513,
+        298,
+        628,
+        378
+      ]
+    },
+    {
+      "file": "roman_emperor/roman_emperor_06.png",
+      "group": "roman_emperor",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        636,
+        298,
+        752,
+        378
+      ]
+    },
+    {
+      "file": "viking/viking_01.png",
+      "group": "viking",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        785,
+        298,
+        901,
+        378
+      ]
+    },
+    {
+      "file": "viking/viking_02.png",
+      "group": "viking",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        909,
+        298,
+        1024,
+        378
+      ]
+    },
+    {
+      "file": "viking/viking_03.png",
+      "group": "viking",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1032,
+        298,
+        1148,
+        378
+      ]
+    },
+    {
+      "file": "viking/viking_04.png",
+      "group": "viking",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1156,
+        298,
+        1272,
+        378
+      ]
+    },
+    {
+      "file": "viking/viking_05.png",
+      "group": "viking",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1280,
+        298,
+        1395,
+        378
+      ]
+    },
+    {
+      "file": "viking/viking_06.png",
+      "group": "viking",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1403,
+        298,
+        1519,
+        378
+      ]
+    },
+    {
+      "file": "samurai/samurai_01.png",
+      "group": "samurai",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        19,
+        435,
+        134,
+        512
+      ]
+    },
+    {
+      "file": "samurai/samurai_02.png",
+      "group": "samurai",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        142,
+        435,
+        258,
+        512
+      ]
+    },
+    {
+      "file": "samurai/samurai_03.png",
+      "group": "samurai",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        266,
+        435,
+        382,
+        512
+      ]
+    },
+    {
+      "file": "samurai/samurai_04.png",
+      "group": "samurai",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        390,
+        435,
+        505,
+        512
+      ]
+    },
+    {
+      "file": "samurai/samurai_05.png",
+      "group": "samurai",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        513,
+        435,
+        628,
+        512
+      ]
+    },
+    {
+      "file": "samurai/samurai_06.png",
+      "group": "samurai",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        636,
+        435,
+        752,
+        512
+      ]
+    },
+    {
+      "file": "cowboy/cowboy_01.png",
+      "group": "cowboy",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        785,
+        435,
+        901,
+        512
+      ]
+    },
+    {
+      "file": "cowboy/cowboy_02.png",
+      "group": "cowboy",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        909,
+        435,
+        1024,
+        512
+      ]
+    },
+    {
+      "file": "cowboy/cowboy_03.png",
+      "group": "cowboy",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1032,
+        435,
+        1148,
+        512
+      ]
+    },
+    {
+      "file": "cowboy/cowboy_04.png",
+      "group": "cowboy",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1156,
+        435,
+        1272,
+        512
+      ]
+    },
+    {
+      "file": "cowboy/cowboy_05.png",
+      "group": "cowboy",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1280,
+        435,
+        1395,
+        512
+      ]
+    },
+    {
+      "file": "cowboy/cowboy_06.png",
+      "group": "cowboy",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1403,
+        435,
+        1519,
+        512
+      ]
+    },
+    {
+      "file": "disco/disco_01.png",
+      "group": "disco",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        19,
+        568,
+        134,
+        644
+      ]
+    },
+    {
+      "file": "disco/disco_02.png",
+      "group": "disco",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        142,
+        568,
+        258,
+        644
+      ]
+    },
+    {
+      "file": "disco/disco_03.png",
+      "group": "disco",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        266,
+        568,
+        382,
+        644
+      ]
+    },
+    {
+      "file": "disco/disco_04.png",
+      "group": "disco",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        390,
+        568,
+        505,
+        644
+      ]
+    },
+    {
+      "file": "disco/disco_05.png",
+      "group": "disco",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        513,
+        568,
+        628,
+        644
+      ]
+    },
+    {
+      "file": "disco/disco_06.png",
+      "group": "disco",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        636,
+        568,
+        752,
+        644
+      ]
+    },
+    {
+      "file": "cyberpunk/cyberpunk_01.png",
+      "group": "cyberpunk",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        785,
+        568,
+        901,
+        644
+      ]
+    },
+    {
+      "file": "cyberpunk/cyberpunk_02.png",
+      "group": "cyberpunk",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        909,
+        568,
+        1024,
+        644
+      ]
+    },
+    {
+      "file": "cyberpunk/cyberpunk_03.png",
+      "group": "cyberpunk",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1032,
+        568,
+        1148,
+        644
+      ]
+    },
+    {
+      "file": "cyberpunk/cyberpunk_04.png",
+      "group": "cyberpunk",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1156,
+        568,
+        1272,
+        644
+      ]
+    },
+    {
+      "file": "cyberpunk/cyberpunk_05.png",
+      "group": "cyberpunk",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1280,
+        568,
+        1395,
+        644
+      ]
+    },
+    {
+      "file": "cyberpunk/cyberpunk_06.png",
+      "group": "cyberpunk",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1403,
+        568,
+        1519,
+        644
+      ]
+    },
+    {
+      "file": "mafia_boss/mafia_boss_01.png",
+      "group": "mafia_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        19,
+        699,
+        134,
+        767
+      ]
+    },
+    {
+      "file": "mafia_boss/mafia_boss_02.png",
+      "group": "mafia_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        142,
+        699,
+        258,
+        767
+      ]
+    },
+    {
+      "file": "mafia_boss/mafia_boss_03.png",
+      "group": "mafia_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        266,
+        699,
+        382,
+        767
+      ]
+    },
+    {
+      "file": "mafia_boss/mafia_boss_04.png",
+      "group": "mafia_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        390,
+        699,
+        505,
+        767
+      ]
+    },
+    {
+      "file": "mafia_boss/mafia_boss_05.png",
+      "group": "mafia_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        513,
+        699,
+        628,
+        767
+      ]
+    },
+    {
+      "file": "mafia_boss/mafia_boss_06.png",
+      "group": "mafia_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        636,
+        699,
+        752,
+        767
+      ]
+    },
+    {
+      "file": "retirement/retirement_01.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        785,
+        699,
+        901,
+        767
+      ]
+    },
+    {
+      "file": "retirement/retirement_02.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        909,
+        699,
+        1024,
+        767
+      ]
+    },
+    {
+      "file": "retirement/retirement_03.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1032,
+        699,
+        1148,
+        767
+      ]
+    },
+    {
+      "file": "retirement/retirement_04.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1156,
+        699,
+        1272,
+        767
+      ]
+    },
+    {
+      "file": "retirement/retirement_05.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1280,
+        699,
+        1395,
+        767
+      ]
+    },
+    {
+      "file": "retirement/retirement_06.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1403,
+        699,
+        1519,
+        767
+      ]
+    },
+    {
+      "file": "golden_god/golden_god_01.png",
+      "group": "golden_god",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        19,
+        823,
+        134,
+        899
+      ]
+    },
+    {
+      "file": "golden_god/golden_god_02.png",
+      "group": "golden_god",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        142,
+        823,
+        258,
+        899
+      ]
+    },
+    {
+      "file": "golden_god/golden_god_03.png",
+      "group": "golden_god",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        266,
+        823,
+        382,
+        899
+      ]
+    },
+    {
+      "file": "golden_god/golden_god_04.png",
+      "group": "golden_god",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        390,
+        823,
+        505,
+        899
+      ]
+    },
+    {
+      "file": "golden_god/golden_god_05.png",
+      "group": "golden_god",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        513,
+        823,
+        628,
+        899
+      ]
+    },
+    {
+      "file": "golden_god/golden_god_06.png",
+      "group": "golden_god",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        636,
+        823,
+        752,
+        899
+      ]
+    },
+    {
+      "file": "final_boss/final_boss_01.png",
+      "group": "final_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        785,
+        823,
+        901,
+        899
+      ]
+    },
+    {
+      "file": "final_boss/final_boss_02.png",
+      "group": "final_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        909,
+        823,
+        1024,
+        899
+      ]
+    },
+    {
+      "file": "final_boss/final_boss_03.png",
+      "group": "final_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1032,
+        823,
+        1148,
+        899
+      ]
+    },
+    {
+      "file": "final_boss/final_boss_04.png",
+      "group": "final_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1156,
+        823,
+        1272,
+        899
+      ]
+    },
+    {
+      "file": "final_boss/final_boss_05.png",
+      "group": "final_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1280,
+        823,
+        1395,
+        899
+      ]
+    },
+    {
+      "file": "final_boss/final_boss_06.png",
+      "group": "final_boss",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1403,
+        823,
+        1519,
+        899
+      ]
+    },
+    {
+      "file": "badges/dumbbell.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        34,
+        956,
+        116,
+        1005
+      ]
+    },
+    {
+      "file": "badges/briefcase.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        124,
+        956,
+        205,
+        1005
+      ]
+    },
+    {
+      "file": "badges/laurel.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        213,
+        956,
+        295,
+        1005
+      ]
+    },
+    {
+      "file": "badges/axes.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        303,
+        956,
+        384,
+        1005
+      ]
+    },
+    {
+      "file": "badges/gate.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        392,
+        956,
+        474,
+        1005
+      ]
+    },
+    {
+      "file": "badges/sheriff.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        482,
+        956,
+        564,
+        1005
+      ]
+    },
+    {
+      "file": "badges/disco_ball.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        572,
+        956,
+        653,
+        1005
+      ]
+    },
+    {
+      "file": "badges/city.png",
+      "group": "badges",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        661,
+        956,
+        743,
+        1005
+      ]
+    },
+    {
+      "file": "effects/crown.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        787,
+        956,
+        871,
+        1005
+      ]
+    },
+    {
+      "file": "effects/vortex.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        879,
+        956,
+        963,
+        1005
+      ]
+    },
+    {
+      "file": "effects/lightning.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        971,
+        956,
+        1055,
+        1005
+      ]
+    },
+    {
+      "file": "effects/burst.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1063,
+        956,
+        1147,
+        1005
+      ]
+    },
+    {
+      "file": "effects/smoke.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1155,
+        956,
+        1239,
+        1005
+      ]
+    },
+    {
+      "file": "effects/speed.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1247,
+        956,
+        1331,
+        1005
+      ]
+    },
+    {
+      "file": "effects/sparkle.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1339,
+        956,
+        1423,
+        1005
+      ]
+    },
+    {
+      "file": "effects/grid.png",
+      "group": "effects",
+      "width": 64,
+      "height": 48,
+      "source_box": [
+        1431,
+        956,
+        1515,
+        1005
+      ]
+    }
+  ]
+}

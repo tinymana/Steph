@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { baseSpec, faceGrid, LCD_H, LCD_W, type FaceSpec } from './face';
+import { cueScene, moodPortrait, pickIdle, sulkPortrait, tapReaction, tierUpScene, type ArtFrame, type CueName } from './scenes';
+import { sprite, useSprites } from './sprites';
 
 type Patch = Partial<FaceSpec>;
 type Frame = [Patch, number];
@@ -55,13 +57,38 @@ export interface StephonLCDProps {
   still?: boolean;
   /** Stretch to fill the parent's width (the device screen). */
   fill?: boolean;
+  /** Draw with the supplied LCD art pack instead of the procedural face. */
+  art?: boolean;
+  /** Step data is old: no inactivity gags. */
+  stale?: boolean;
+  /** SHHH level (0 = not shushed). */
+  shushLevel?: number;
+  /** One-shot scene from the game (SHHH reactions). */
+  cue?: { key: number; name: CueName } | null;
+  /** He's speaking right now. */
+  talking?: boolean;
 }
+
+const BLANK = new Uint8Array(LCD_W * LCD_H);
+/** Classic-face versions of the SHHH scenes. */
+const CLASSIC_CUES: Record<CueName, Frame[]> = {
+  shush1: [[{ eyes: 'wide', mouth: 'open', brows: 'raiseBoth' }, 800], [{ eyes: 'left', mouth: 'curl', brows: 'knot', headX: -1 }, 1000]],
+  shush2: [[{ eyes: 'narrow', mouth: 'grit', brows: 'angry' }, 600], [{ eyes: 'narrow', mouth: 'grit', brows: 'angry', jawFlex: 1 }, 400], [{ eyes: 'left', mouth: 'curl', brows: 'knot' }, 1000]],
+  shush3: [[{ headX: -1, mouth: 'open', brows: 'angry' }, 120], [{ headX: 1, mouth: 'open', brows: 'angry' }, 120], [{ headX: -1, mouth: 'grit', brows: 'angry' }, 120], [{ headX: 1, mouth: 'grit', brows: 'angry' }, 120]],
+  shush4: [[{ eyes: 'closed', mouth: 'open', brows: 'raiseBoth', headY: 1 }, 900], [{ eyes: 'closed', mouth: 'frown', brows: 'raiseBoth', headY: 2 }, 900]],
+  unshush: [[{ eyes: 'wide', brows: 'raiseBoth', mouth: 'grin' }, 500], [{ brows: 'smug', mouth: 'bigSmirk', eyes: 'half' }, 900]],
+  sulkPoke: [[{ eyes: 'left', brows: 'knot', mouth: 'flat', headX: -1 }, 900]],
+};
 
 const LCD_BG = '#a3b98a';
 const LCD_GHOST = 'rgba(29, 42, 23, 0.07)';
 const LCD_ON = '#1d2a17';
 
-export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0, scale = 4, idle = true, still = false, fill = false }: StephonLCDProps) {
+export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0, scale = 4, idle = true, still = false, fill = false, art = false, stale = false, shushLevel = 0, cue = null, talking = false }: StephonLCDProps) {
+  const artReady = useSprites(art);
+  const useArt = art && artReady;
+  const [artFrame, setArtFrame] = useState<ArtFrame | null>(null);
+  const [talkTick, setTalkTick] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [patch, setPatch] = useState<Patch>({});
   const [blink, setBlink] = useState(false);
@@ -82,6 +109,18 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
     });
     timers.current.push(setTimeout(() => { setPatch({}); playing.current = false; }, t));
   };
+  const playArt = (frames: ArtFrame[]) => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    if (!frames.length) return;
+    playing.current = true;
+    let t = 0;
+    frames.forEach((f) => {
+      timers.current.push(setTimeout(() => setArtFrame(f), t));
+      t += f[1];
+    });
+    timers.current.push(setTimeout(() => { setArtFrame(null); playing.current = false; }, t));
+  };
 
   // idle loop
   useEffect(() => {
@@ -89,16 +128,19 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
     let h: ReturnType<typeof setTimeout>;
     const loop = () => {
       h = setTimeout(() => {
-        if (!playing.current && !resting) {
-          const set = TIER_IDLES[tier];
-          play(IDLES[set[Math.floor(Math.random() * set.length)]]);
+        if (!playing.current) {
+          if (useArt) playArt(pickIdle({ tier, resting, stale, shushLevel, date: new Date() }));
+          else if (!resting && !shushLevel) {
+            const set = TIER_IDLES[tier];
+            play(IDLES[set[Math.floor(Math.random() * set.length)]]);
+          }
         }
         loop();
       }, 2800 + Math.random() * 4200);
     };
     loop();
     return () => clearTimeout(h);
-  }, [tier, idle, reduced, resting]);
+  }, [tier, idle, reduced, resting, useArt, stale, shushLevel]);
 
   // blink
   useEffect(() => {
@@ -123,23 +165,42 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
   }, [tier, reduced]);
 
   useEffect(() => {
-    if (tapTick && !reduced) play(IDLES[TAP_REACTION[tier]]);
+    if (!tapTick || reduced) return;
+    if (useArt) playArt(tapReaction(tier));
+    else play(IDLES[TAP_REACTION[tier]]);
   }, [tapTick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (tierUpTick && !reduced) play(milestone(tier));
+    if (!tierUpTick || reduced) return;
+    if (useArt) playArt(tierUpScene(tier));
+    else play(milestone(tier));
   }, [tierUpTick]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!cue) return;
+    if (useArt) { if (!reduced) playArt(cueScene(cue.name)); }
+    else if (!reduced) play(CLASSIC_CUES[cue.name]);
+  }, [cue?.key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // talking: mouth flap (classic) / head bob (art)
+  useEffect(() => {
+    if (!talking || reduced) { setTalkTick(0); return; }
+    const h = setInterval(() => setTalkTick((t) => t + 1), 140);
+    return () => clearInterval(h);
+  }, [talking, reduced]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   const spec = useMemo<FaceSpec>(() => {
     const base = baseSpec(tier);
     const restFace: Patch = resting && !playing.current ? { eyes: 'closed', brows: 'relaxed', mouth: 'smirk' } : {};
-    const s: FaceSpec = { ...base, ...restFace, ...patch };
+    const sulkFace: Patch = shushLevel && !playing.current ? { eyes: 'left', brows: 'knot', mouth: 'flat', headX: -1 } : {};
+    const s: FaceSpec = { ...base, ...restFace, ...sulkFace, ...patch };
+    if (talkTick % 2 === 1 && !patch.mouth && !shushLevel) s.mouth = 'open';
     if (blink && (s.shades === null || s.shades < -4) && s.eyes !== 'closed') s.eyes = 'closed';
     if (s.aura !== null) s.aura = aura;
     return s;
-  }, [tier, patch, blink, aura, resting]);
+  }, [tier, patch, blink, aura, resting, shushLevel, talkTick]);
 
   useEffect(() => {
     const c = canvas.current;
@@ -149,17 +210,34 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
     c.width = LCD_W * px;
     c.height = LCD_H * px;
     const ctx = c.getContext('2d')!;
-    const g = faceGrid(spec);
-    ctx.fillStyle = spec.invert ? LCD_ON : LCD_BG;
+    let g: ArrayLike<number> = faceGrid(spec);
+    let invert = spec.invert;
+    if (useArt) {
+      // Base: sulking > resting > mood portrait. A playing scene overrides it.
+      const baseName = shushLevel ? sulkPortrait(shushLevel) : resting ? 'b03/rest/relax' : moodPortrait(tier);
+      const name = artFrame ? artFrame[0] : baseName;
+      const src = name === null ? BLANK : sprite(name) ?? sprite(moodPortrait(tier)) ?? BLANK;
+      invert = !!artFrame?.[2];
+      const dy = talkTick % 2 === 1 ? -1 : 0; // talking bob
+      if (dy) {
+        const shifted = new Uint8Array(LCD_W * LCD_H);
+        for (let y = 0; y < LCD_H; y++) for (let x = 0; x < LCD_W; x++) {
+          const sy = y - dy;
+          shifted[y * LCD_W + x] = sy >= 0 && sy < LCD_H ? src[sy * LCD_W + x] : src[(LCD_H - 1) * LCD_W + x];
+        }
+        g = shifted;
+      } else g = src;
+    }
+    ctx.fillStyle = invert ? LCD_ON : LCD_BG;
     ctx.fillRect(0, 0, c.width, c.height);
     const gap = Math.max(1, Math.round(px * 0.12));
     for (let y = 0; y < LCD_H; y++)
       for (let x = 0; x < LCD_W; x++) {
         const on = g[y * LCD_W + x] === 1;
-        ctx.fillStyle = on ? (spec.invert ? LCD_BG : LCD_ON) : LCD_GHOST;
+        ctx.fillStyle = on ? (invert ? LCD_BG : LCD_ON) : LCD_GHOST;
         ctx.fillRect(x * px, y * px, px - gap, px - gap);
       }
-  }, [spec, scale, fill]);
+  }, [spec, scale, fill, useArt, artFrame, shushLevel, resting, tier, talkTick]);
 
   return (
     <canvas

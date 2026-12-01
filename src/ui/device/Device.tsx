@@ -13,7 +13,7 @@ function syncLabel(mins: number, offline: boolean) {
 
 /** The retro device: original rounded-square shell, LCD, segment digits and pill buttons. */
 export function Device() {
-  const { save, today, remark, tapTick, tierUpTick } = useGame();
+  const { save, today, remark, tapTick, tierUpTick, talking, cue } = useGame();
   // Every time he talks (or you poke him) he leans right into the glass.
   const [inFace, setInFace] = useState(false);
   useEffect(() => {
@@ -30,6 +30,8 @@ export function Device() {
   const stale = game.isStale();
   const mins = game.syncAgeMinutes();
   const cells = Math.round(mp.dailyFraction * 4);
+  const shushLevel = game.shushLevel();
+  const art = (save.settings.faceStyle ?? 'art') === 'art';
 
   return (
     <div className={`device shell-${save.settings.shell}`}>
@@ -42,7 +44,8 @@ export function Device() {
         {/* Stephon owns the whole screen; the readouts sit on top of him. */}
         <div className="lcd lcd-full">
           <button className={`lcd-face ${inFace ? 'in-face' : ''}`} onClick={() => game.poke()} aria-label="Poke Stephon">
-            <StephonLCD tier={tier.level} resting={resting} tapTick={tapTick} tierUpTick={tierUpTick} fill />
+            <StephonLCD tier={tier.level} resting={resting} tapTick={tapTick} tierUpTick={tierUpTick} fill
+              art={art} stale={stale} shushLevel={shushLevel} cue={cue} talking={talking} />
           </button>
           <div className="hud hud-tl">
             <span className="lcd-batt" aria-label={`Daily progress ${Math.round(mp.dailyFraction * 100)}%`}>
@@ -54,10 +57,12 @@ export function Device() {
           <div className="hud hud-tr">
             <span className="lcd-tier">{tier.level + 1}/8</span>
             {resting && <span className="lcd-tag">REST</span>}
+            {shushLevel > 0 && <span className="lcd-tag">SHHH {game.shushMinutesLeft()}M</span>}
+            {talking && !shushLevel && <span className="lcd-talk" aria-hidden><i /><i /><i /></span>}
             <span className={`lcd-sync ${stale ? 'blink' : ''}`}>{stale ? '! ' : ''}{syncLabel(mins, save.sim.offline)}</span>
           </div>
           <div className="hud hud-bottom">
-            <div className="lcd-mood">{tier.name.toUpperCase()}</div>
+            <div className="lcd-mood">{shushLevel ? ['', 'OFFENDED', 'COMPLAINT FILED', 'STORMED OFF', 'DEVASTATED'][shushLevel] : tier.name.toUpperCase()}</div>
             <p className={`lcd-remark ${(remark?.text.length ?? 0) > 64 ? 'long' : ''}`} key={remark?.key} aria-live="polite">{remark?.text ?? '…'}</p>
           </div>
         </div>
@@ -65,7 +70,10 @@ export function Device() {
       <div className="device-buttons">
         <button className="pill" onClick={() => game.nextRemark()}><span>A</span><small>TALK</small></button>
         <button className="pill" onClick={() => game.poke()}><span>B</span><small>POKE</small></button>
-        <button className={`pill ${resting ? 'pill-on' : ''}`} onClick={() => game.toggleRest()}><span>C</span><small>REST</small></button>
+        <button className={`pill pill-shush ${shushLevel ? 'pill-on' : ''}`} onClick={() => game.shush()} aria-label={shushLevel ? 'Let Stephon talk again' : 'Shush Stephon'}>
+          <span>C</span><small>SHHH!</small>
+        </button>
+        <button className={`pill ${resting ? 'pill-on' : ''}`} onClick={() => game.toggleRest()}><span>D</span><small>REST</small></button>
       </div>
       <div className="device-grille" aria-hidden>{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
     </div>

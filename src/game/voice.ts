@@ -23,14 +23,25 @@ export async function loadVoiceManifest() {
   }
 }
 
-export function playVoice(lineId: string, muted: boolean): boolean {
+/** Play a recorded line. `onEnd` fires when it finishes (or fails), so the face can stop talking. */
+export function playVoice(lineId: string, muted: boolean, onEnd?: () => void): boolean {
   if (muted || !available?.has(lineId)) return false;
   try {
     current?.pause();
-    current = new Audio(`${import.meta.env.BASE_URL}voice/${lineId}.mp3`);
-    void current.play().catch(() => undefined);
+    const a = new Audio(`${import.meta.env.BASE_URL}voice/${lineId}.mp3`);
+    current = a;
+    const done = () => { if (current === a) onEnd?.(); };
+    a.addEventListener('ended', done);
+    a.addEventListener('error', done);
+    void a.play().catch(done);
     return true;
   } catch {
     return false;
   }
+}
+
+/** Stop him mid-sentence (SHHH!). */
+export function stopVoice() {
+  current?.pause();
+  current = null;
 }

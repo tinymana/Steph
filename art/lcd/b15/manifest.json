@@ -1,0 +1,1125 @@
+{
+  "batch": 15,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "file": "bathrobe_01.png",
+      "category": "bathrobe",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        19,
+        158,
+        132,
+        242
+      ]
+    },
+    {
+      "file": "bathrobe_02.png",
+      "category": "bathrobe",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        142,
+        158,
+        256,
+        242
+      ]
+    },
+    {
+      "file": "bathrobe_03.png",
+      "category": "bathrobe",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        266,
+        158,
+        379,
+        242
+      ]
+    },
+    {
+      "file": "bathrobe_04.png",
+      "category": "bathrobe",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        389,
+        158,
+        502,
+        242
+      ]
+    },
+    {
+      "file": "bathrobe_05.png",
+      "category": "bathrobe",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        512,
+        158,
+        626,
+        242
+      ]
+    },
+    {
+      "file": "bathrobe_06.png",
+      "category": "bathrobe",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        636,
+        158,
+        749,
+        242
+      ]
+    },
+    {
+      "file": "fridge_raid_01.png",
+      "category": "fridge_raid",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        787,
+        158,
+        900,
+        242
+      ]
+    },
+    {
+      "file": "fridge_raid_02.png",
+      "category": "fridge_raid",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        910,
+        158,
+        1024,
+        242
+      ]
+    },
+    {
+      "file": "fridge_raid_03.png",
+      "category": "fridge_raid",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1034,
+        158,
+        1147,
+        242
+      ]
+    },
+    {
+      "file": "fridge_raid_04.png",
+      "category": "fridge_raid",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1157,
+        158,
+        1270,
+        242
+      ]
+    },
+    {
+      "file": "fridge_raid_05.png",
+      "category": "fridge_raid",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1280,
+        158,
+        1394,
+        242
+      ]
+    },
+    {
+      "file": "fridge_raid_06.png",
+      "category": "fridge_raid",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1404,
+        158,
+        1517,
+        242
+      ]
+    },
+    {
+      "file": "late_night_tv_01.png",
+      "category": "late_night_tv",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        19,
+        304,
+        132,
+        382
+      ]
+    },
+    {
+      "file": "late_night_tv_02.png",
+      "category": "late_night_tv",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        142,
+        304,
+        256,
+        382
+      ]
+    },
+    {
+      "file": "late_night_tv_03.png",
+      "category": "late_night_tv",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        266,
+        304,
+        379,
+        382
+      ]
+    },
+    {
+      "file": "late_night_tv_04.png",
+      "category": "late_night_tv",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        389,
+        304,
+        502,
+        382
+      ]
+    },
+    {
+      "file": "late_night_tv_05.png",
+      "category": "late_night_tv",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        512,
+        304,
+        626,
+        382
+      ]
+    },
+    {
+      "file": "late_night_tv_06.png",
+      "category": "late_night_tv",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        636,
+        304,
+        749,
+        382
+      ]
+    },
+    {
+      "file": "sleeping_mask_01.png",
+      "category": "sleeping_mask",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        787,
+        304,
+        900,
+        382
+      ]
+    },
+    {
+      "file": "sleeping_mask_02.png",
+      "category": "sleeping_mask",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        910,
+        304,
+        1024,
+        382
+      ]
+    },
+    {
+      "file": "sleeping_mask_03.png",
+      "category": "sleeping_mask",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1034,
+        304,
+        1147,
+        382
+      ]
+    },
+    {
+      "file": "sleeping_mask_04.png",
+      "category": "sleeping_mask",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1157,
+        304,
+        1270,
+        382
+      ]
+    },
+    {
+      "file": "sleeping_mask_05.png",
+      "category": "sleeping_mask",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1280,
+        304,
+        1394,
+        382
+      ]
+    },
+    {
+      "file": "sleeping_mask_06.png",
+      "category": "sleeping_mask",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1404,
+        304,
+        1517,
+        382
+      ]
+    },
+    {
+      "file": "snoring_01.png",
+      "category": "snoring",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        19,
+        443,
+        132,
+        521
+      ]
+    },
+    {
+      "file": "snoring_02.png",
+      "category": "snoring",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        142,
+        443,
+        256,
+        521
+      ]
+    },
+    {
+      "file": "snoring_03.png",
+      "category": "snoring",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        266,
+        443,
+        379,
+        521
+      ]
+    },
+    {
+      "file": "snoring_04.png",
+      "category": "snoring",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        389,
+        443,
+        502,
+        521
+      ]
+    },
+    {
+      "file": "snoring_05.png",
+      "category": "snoring",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        512,
+        443,
+        626,
+        521
+      ]
+    },
+    {
+      "file": "snoring_06.png",
+      "category": "snoring",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        636,
+        443,
+        749,
+        521
+      ]
+    },
+    {
+      "file": "dreaming_of_himself_01.png",
+      "category": "dreaming_of_himself",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        787,
+        443,
+        900,
+        521
+      ]
+    },
+    {
+      "file": "dreaming_of_himself_02.png",
+      "category": "dreaming_of_himself",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        910,
+        443,
+        1024,
+        521
+      ]
+    },
+    {
+      "file": "dreaming_of_himself_03.png",
+      "category": "dreaming_of_himself",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1034,
+        443,
+        1147,
+        521
+      ]
+    },
+    {
+      "file": "dreaming_of_himself_04.png",
+      "category": "dreaming_of_himself",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1157,
+        443,
+        1270,
+        521
+      ]
+    },
+    {
+      "file": "dreaming_of_himself_05.png",
+      "category": "dreaming_of_himself",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1280,
+        443,
+        1394,
+        521
+      ]
+    },
+    {
+      "file": "dreaming_of_himself_06.png",
+      "category": "dreaming_of_himself",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1404,
+        443,
+        1517,
+        521
+      ]
+    },
+    {
+      "file": "counting_muscles_01.png",
+      "category": "counting_muscles",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        19,
+        578,
+        132,
+        655
+      ]
+    },
+    {
+      "file": "counting_muscles_02.png",
+      "category": "counting_muscles",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        142,
+        578,
+        256,
+        655
+      ]
+    },
+    {
+      "file": "counting_muscles_03.png",
+      "category": "counting_muscles",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        266,
+        578,
+        379,
+        655
+      ]
+    },
+    {
+      "file": "counting_muscles_04.png",
+      "category": "counting_muscles",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        389,
+        578,
+        502,
+        655
+      ]
+    },
+    {
+      "file": "counting_muscles_05.png",
+      "category": "counting_muscles",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        512,
+        578,
+        626,
+        655
+      ]
+    },
+    {
+      "file": "counting_muscles_06.png",
+      "category": "counting_muscles",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        636,
+        578,
+        749,
+        655
+      ]
+    },
+    {
+      "file": "autobiography_01.png",
+      "category": "autobiography",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        787,
+        578,
+        900,
+        655
+      ]
+    },
+    {
+      "file": "autobiography_02.png",
+      "category": "autobiography",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        910,
+        578,
+        1024,
+        655
+      ]
+    },
+    {
+      "file": "autobiography_03.png",
+      "category": "autobiography",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1034,
+        578,
+        1147,
+        655
+      ]
+    },
+    {
+      "file": "autobiography_04.png",
+      "category": "autobiography",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1157,
+        578,
+        1270,
+        655
+      ]
+    },
+    {
+      "file": "autobiography_05.png",
+      "category": "autobiography",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1280,
+        578,
+        1394,
+        655
+      ]
+    },
+    {
+      "file": "autobiography_06.png",
+      "category": "autobiography",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1404,
+        578,
+        1517,
+        655
+      ]
+    },
+    {
+      "file": "lights_out_01.png",
+      "category": "lights_out",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        19,
+        711,
+        132,
+        775
+      ]
+    },
+    {
+      "file": "lights_out_02.png",
+      "category": "lights_out",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        142,
+        711,
+        256,
+        775
+      ]
+    },
+    {
+      "file": "lights_out_03.png",
+      "category": "lights_out",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        266,
+        711,
+        379,
+        775
+      ]
+    },
+    {
+      "file": "lights_out_04.png",
+      "category": "lights_out",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        389,
+        711,
+        502,
+        775
+      ]
+    },
+    {
+      "file": "lights_out_05.png",
+      "category": "lights_out",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        512,
+        711,
+        626,
+        775
+      ]
+    },
+    {
+      "file": "lights_out_06.png",
+      "category": "lights_out",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        636,
+        711,
+        749,
+        775
+      ]
+    },
+    {
+      "file": "midnight_stats_01.png",
+      "category": "midnight_stats",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        787,
+        711,
+        900,
+        775
+      ]
+    },
+    {
+      "file": "midnight_stats_02.png",
+      "category": "midnight_stats",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        910,
+        711,
+        1024,
+        775
+      ]
+    },
+    {
+      "file": "midnight_stats_03.png",
+      "category": "midnight_stats",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1034,
+        711,
+        1147,
+        775
+      ]
+    },
+    {
+      "file": "midnight_stats_04.png",
+      "category": "midnight_stats",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1157,
+        711,
+        1270,
+        775
+      ]
+    },
+    {
+      "file": "midnight_stats_05.png",
+      "category": "midnight_stats",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1280,
+        711,
+        1394,
+        775
+      ]
+    },
+    {
+      "file": "midnight_stats_06.png",
+      "category": "midnight_stats",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1404,
+        711,
+        1517,
+        775
+      ]
+    },
+    {
+      "file": "meditation_01.png",
+      "category": "meditation",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        19,
+        831,
+        132,
+        905
+      ]
+    },
+    {
+      "file": "meditation_02.png",
+      "category": "meditation",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        142,
+        831,
+        256,
+        905
+      ]
+    },
+    {
+      "file": "meditation_03.png",
+      "category": "meditation",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        266,
+        831,
+        379,
+        905
+      ]
+    },
+    {
+      "file": "meditation_04.png",
+      "category": "meditation",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        389,
+        831,
+        502,
+        905
+      ]
+    },
+    {
+      "file": "meditation_05.png",
+      "category": "meditation",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        512,
+        831,
+        626,
+        905
+      ]
+    },
+    {
+      "file": "meditation_06.png",
+      "category": "meditation",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        636,
+        831,
+        749,
+        905
+      ]
+    },
+    {
+      "file": "morning_bedhead_01.png",
+      "category": "morning_bedhead",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        787,
+        831,
+        900,
+        905
+      ]
+    },
+    {
+      "file": "morning_bedhead_02.png",
+      "category": "morning_bedhead",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        910,
+        831,
+        1024,
+        905
+      ]
+    },
+    {
+      "file": "morning_bedhead_03.png",
+      "category": "morning_bedhead",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1034,
+        831,
+        1147,
+        905
+      ]
+    },
+    {
+      "file": "morning_bedhead_04.png",
+      "category": "morning_bedhead",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1157,
+        831,
+        1270,
+        905
+      ]
+    },
+    {
+      "file": "morning_bedhead_05.png",
+      "category": "morning_bedhead",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1280,
+        831,
+        1394,
+        905
+      ]
+    },
+    {
+      "file": "morning_bedhead_06.png",
+      "category": "morning_bedhead",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1404,
+        831,
+        1517,
+        905
+      ]
+    },
+    {
+      "file": "night_icon_01.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        20,
+        958,
+        83,
+        1004
+      ]
+    },
+    {
+      "file": "night_icon_02.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        91,
+        958,
+        153,
+        1004
+      ]
+    },
+    {
+      "file": "night_icon_03.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        161,
+        958,
+        224,
+        1004
+      ]
+    },
+    {
+      "file": "night_icon_04.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        232,
+        958,
+        294,
+        1004
+      ]
+    },
+    {
+      "file": "night_icon_05.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        302,
+        958,
+        365,
+        1004
+      ]
+    },
+    {
+      "file": "night_icon_06.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        373,
+        958,
+        435,
+        1004
+      ]
+    },
+    {
+      "file": "night_icon_07.png",
+      "category": "night_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        443,
+        958,
+        506,
+        1004
+      ]
+    },
+    {
+      "file": "dream_icon_01.png",
+      "category": "dream_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        543,
+        958,
+        609,
+        1004
+      ]
+    },
+    {
+      "file": "dream_icon_02.png",
+      "category": "dream_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        617,
+        958,
+        683,
+        1004
+      ]
+    },
+    {
+      "file": "dream_icon_03.png",
+      "category": "dream_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        691,
+        958,
+        758,
+        1004
+      ]
+    },
+    {
+      "file": "dream_icon_04.png",
+      "category": "dream_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        766,
+        958,
+        832,
+        1004
+      ]
+    },
+    {
+      "file": "dream_icon_05.png",
+      "category": "dream_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        840,
+        958,
+        906,
+        1004
+      ]
+    },
+    {
+      "file": "dream_icon_06.png",
+      "category": "dream_icon",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        914,
+        958,
+        980,
+        1004
+      ]
+    },
+    {
+      "file": "effect_01.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1016,
+        958,
+        1072,
+        1004
+      ]
+    },
+    {
+      "file": "effect_02.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1080,
+        958,
+        1135,
+        1004
+      ]
+    },
+    {
+      "file": "effect_03.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1143,
+        958,
+        1199,
+        1004
+      ]
+    },
+    {
+      "file": "effect_04.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1207,
+        958,
+        1262,
+        1004
+      ]
+    },
+    {
+      "file": "effect_05.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1270,
+        958,
+        1326,
+        1004
+      ]
+    },
+    {
+      "file": "effect_06.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1334,
+        958,
+        1390,
+        1004
+      ]
+    },
+    {
+      "file": "effect_07.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1398,
+        958,
+        1453,
+        1004
+      ]
+    },
+    {
+      "file": "effect_08.png",
+      "category": "effect",
+      "width": 64,
+      "height": 48,
+      "source_crop": [
+        1461,
+        958,
+        1517,
+        1004
+      ]
+    }
+  ]
+}

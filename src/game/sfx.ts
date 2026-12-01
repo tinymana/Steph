@@ -2,7 +2,7 @@
  * PLACEHOLDER chiptune effects synthesized with WebAudio (no audio files).
  * Final sounds: ASSET_REQUIREMENTS.md §7.
  */
-export type SfxKey = `tier_${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7}` | 'button' | 'poke' | 'tierUp' | 'ascended' | 'step' | 'rest' | 'error';
+export type SfxKey = `tier_${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7}` | 'button' | 'poke' | 'tierUp' | 'ascended' | 'step' | 'rest' | 'error' | 'shush' | 'huff';
 
 type Note = [freq: number, dur: number, type?: OscillatorType];
 const n = (s: number) => 440 * 2 ** (s / 12); // semitones from A4
@@ -23,6 +23,8 @@ const SONGS: Record<SfxKey, Note[]> = {
   step: [[n(24), 0.02, 'triangle']],
   rest: [[n(-2), 0.2, 'sine'], [n(-7), 0.4, 'sine']],
   error: [[n(-20), 0.15, 'sawtooth']],
+  shush: [[n(-12), 0.05, 'triangle'], [n(-24), 0.25, 'sawtooth']],
+  huff: [[n(3), 0.06, 'square'], [n(-4), 0.06, 'square'], [n(-11), 0.18, 'square']],
 };
 
 class Sfx {

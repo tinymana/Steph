@@ -5,6 +5,11 @@ export type ShellId =
   | 'original_yellow' | 'atomic_purple' | 'transparent_green' | 'matte_black'
   | 'chrome' | 'neon_orange' | 'retro_sports' | 'gold_championship';
 
+export type FaceStyle = 'art' | 'classic';
+
+/** SHHH! state. Level escalates with each shush on the same day (1..4). */
+export interface ShushState { until: string; level: number; day: LocalDate; /** he's already made his comeback */ over?: boolean }
+
 export interface InboxItem {
   id: string;
   at: string; // ISO
@@ -21,7 +26,11 @@ export interface StephonSave {
   stepSource: StepSource;
   /** Cache of the active provider's daily totals. */
   steps: StepHistory;
-  settings: { dailyGoal: number; intensity: Intensity; muted: boolean; shell: ShellId };
+  settings: {
+    dailyGoal: number; intensity: Intensity; muted: boolean; shell: ShellId;
+    /** 'art' = the supplied LCD art pack (default); 'classic' = procedural pixel face. */
+    faceStyle?: FaceStyle;
+  };
   restDays: LocalDate[];
   sim: { dayOffset: number; offline: boolean };
   lastSyncAt: string;
@@ -32,6 +41,7 @@ export interface StephonSave {
   inbox: InboxItem[];
   /** Apple Health connection state (iOS app only). */
   health?: { asked: boolean; imported: boolean };
+  shush?: ShushState | null;
 }
 
 export function newSave(
@@ -47,7 +57,7 @@ export function newSave(
     account: { kind: 'guest', username, ...account },
     stepSource,
     steps: {},
-    settings: { dailyGoal: 10_000, intensity: 'standard', muted: false, shell: 'original_yellow' },
+    settings: { dailyGoal: 10_000, intensity: 'standard', muted: false, shell: 'original_yellow', faceStyle: 'art' },
     restDays: [],
     sim: { dayOffset: 0, offline: false },
     lastSyncAt: new Date().toISOString(),

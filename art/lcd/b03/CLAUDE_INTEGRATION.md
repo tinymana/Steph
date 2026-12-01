@@ -1,0 +1,2 @@
+# Batch 03
+Use manifest.json to load individual 64×48 two-color PNGs. Frame indices are local to each row; play sequences in manifest order at an initial 150–250 ms per frame. Return to current mood after one-shot actions. These are atlas extractions, not hand-aligned animation cels; inspect edges, alignment and continuity before shipping. Transformation frames beyond 20k are visual stages only, not additional step goals.

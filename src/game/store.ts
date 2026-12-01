@@ -14,9 +14,9 @@ import { HealthKitStepProvider } from '../providers/steps/HealthKitStepProvider'
 import { SimulatedStepProvider } from '../providers/steps/SimulatedStepProvider';
 import type { StepProvider } from '../providers/steps/StepProvider';
 import { Clock } from './clock';
-import { newSave, type InboxItem, type ShellId, type StephonSave } from './save';
+import { newSave, type FaceStyle, type InboxItem, type ShellId, type StephonSave } from './save';
 import { sfx, type SfxKey } from './sfx';
-import { loadVoiceManifest, playVoice } from './voice';
+import { loadVoiceManifest, playVoice, stopVoice } from './voice';
 
 export type Tab = 'stephon' | 'stats' | 'leagues' | 'hall' | 'customize' | 'texts' | 'settings';
 export type Screen = 'loading' | 'title' | 'auth' | 'game';
@@ -34,6 +34,12 @@ export interface Remark {
   text: string;
 }
 
+/** A one-shot scene for the LCD (SHHH reactions etc.). */
+export interface Cue { key: number; name: 'shush1' | 'shush2' | 'shush3' | 'shush4' | 'unshush' | 'sulkPoke' }
+
+/** Minutes of silence per shush level: he holds a grudge longer each time. */
+export const SHUSH_MINUTES = [15, 30, 60, 60] as const;
+
 export interface Welcome {
   yesterday: LocalDate;
   steps: number | null;
@@ -49,6 +55,9 @@ export interface GameState {
   remark: Remark | null;
   tapTick: number;
   tierUpTick: number;
+  /** True while Stephon is saying something (mouth/bob animation). */
+  talking: boolean;
+  cue: Cue | null;
   walking: boolean;
   toast: { id: number; text: string } | null;
   welcome: Welcome | null;
@@ -71,12 +80,14 @@ class GameStore {
   private walkTimer: ReturnType<typeof setInterval> | null = null;
   private recent: string[] = [];
   private seq = 0;
+  private talkTimer: ReturnType<typeof setTimeout> | null = null;
+  private sulkTick = 0;
   private started = false;
 
   constructor() {
     this.state = {
       screen: 'loading', tab: 'stephon', save: null, today: this.clock.today(), now: Date.now(),
-      remark: null, tapTick: 0, tierUpTick: 0, walking: false, toast: null, welcome: null,
+      remark: null, tapTick: 0, tierUpTick: 0, talking: false, cue: null, walking: false, toast: null, welcome: null,
       busy: false, authError: null, syncError: null,
     };
     if (typeof document !== 'undefined') {
@@ -84,7 +95,12 @@ class GameStore {
         if (document.visibilityState === 'hidden') void this.flush();
         else if (this.state.screen === 'game') this.onResume();
       });
-      setInterval(() => this.set({ now: Date.now() }), 30_000); // keeps "synced Xm ago" fresh
+      setInterval(() => {
+        this.set({ now: Date.now() }); // keeps "synced Xm ago" fresh
+        // Silent treatment ran out: he comes back on his own, loudly.
+        const sh = this.state.save?.shush;
+        if (sh && !sh.over && !this.isShushed() && this.state.screen === 'game') this.unshush();
+      }, 15_000);
     }
   }
 
@@ -127,6 +143,19 @@ class GameStore {
   isResting() {
     return !!this.state.save?.restDays.includes(this.clock.today());
   }
+  /** SHHH! is active (he's sulking, voice off). */
+  isShushed() {
+    const sh = this.state.save?.shush;
+    return !!sh && Date.parse(sh.until) > this.clock.now().getTime();
+  }
+  shushLevel() {
+    return this.isShushed() ? this.state.save!.shush!.level : 0;
+  }
+  shushMinutesLeft() {
+    const sh = this.state.save?.shush;
+    return sh && this.isShushed() ? Math.max(1, Math.ceil((Date.parse(sh.until) - this.clock.now().getTime()) / 60_000)) : 0;
+  }
+
   isStale() {
     const s = this.state.save;
     return !s || Date.now() - new Date(s.lastSyncAt).getTime() > STALE_MS;
@@ -173,7 +202,18 @@ class GameStore {
     if (!line) return null;
     this.recent = [line.id, ...this.recent].slice(0, RECENT_MAX);
     this.set({ remark: { key: ++this.seq, id: line.id, text: line.text } });
-    if (line.voiceable) playVoice(line.id, s.settings.muted);
+    // Shushed: text only. Except the shush comeback itself: he always gets the last word.
+    const quiet = this.isShushed() && !ev.startsWith('shush');
+    const stopTalking = () => { if (this.talkTimer) clearTimeout(this.talkTimer); this.talkTimer = null; this.set({ talking: false }); };
+    if (this.talkTimer) clearTimeout(this.talkTimer);
+    if (!quiet && line.voiceable && playVoice(line.id, s.settings.muted, stopTalking)) {
+      this.set({ talking: true });
+      this.talkTimer = setTimeout(stopTalking, 8000); // safety net
+    } else if (!quiet && line.text.length > 3) {
+      // No recording: still move his mouth for roughly the time it takes to read.
+      this.set({ talking: true });
+      this.talkTimer = setTimeout(stopTalking, Math.min(3200, 600 + line.text.length * 38));
+    } else stopTalking();
     return line;
   }
 
@@ -444,15 +484,61 @@ class GameStore {
   // ---- device buttons ---------------------------------------------------------
   /** A: next remark. */
   nextRemark(auto = false) {
+    if (this.isShushed()) {
+      if (!auto) return this.unshush();
+      // Sulking: the odd passive-aggressive "…" instead of a roast.
+      if (++this.sulkTick % 3 === 0) this.say('sulk', true);
+      return;
+    }
     if (!auto) sfx.play('button');
     this.say('idle');
   }
 
   /** B or tapping the face: poke Stephon. */
   poke() {
+    if (this.isShushed()) {
+      sfx.play('huff');
+      this.cue('sulkPoke');
+      this.say('sulk', true);
+      return;
+    }
     sfx.play('poke');
     this.set({ tapTick: this.state.tapTick + 1 });
     this.say('tap');
+  }
+
+  /**
+   * SHHH! Silences him (voice and roasts) for a while. He takes it personally:
+   * each shush on the same day escalates — offended → formal complaint →
+   * tantrum + walks off → full dramatic collapse. Never a penalty: steps, moods
+   * and trophies are untouched, and A (TALK) brings him back any time.
+   */
+  shush() {
+    const s = this.state.save;
+    if (!s) return;
+    if (this.isShushed()) return this.unshush();
+    const today = this.clock.today();
+    const level = Math.min(4, (s.shush?.day === today ? s.shush.level : 0) + 1);
+    const until = new Date(this.clock.now().getTime() + SHUSH_MINUTES[level - 1] * 60_000).toISOString();
+    stopVoice();
+    sfx.play('shush');
+    this.cue(`shush${level}` as Cue['name']);
+    this.setSave({ ...s, shush: { until, level, day: today } });
+    this.say(`shush${level}` as DialogueEvent, true);
+  }
+
+  /** End the silent treatment. He's thrilled. He'll never admit it. */
+  unshush() {
+    const s = this.state.save;
+    if (!s?.shush || s.shush.over) return;
+    sfx.play('button');
+    this.setSave({ ...s, shush: { ...s.shush, until: this.clock.now().toISOString(), over: true } });
+    this.cue('unshush');
+    this.say('unshush', true);
+  }
+
+  private cue(name: Cue['name']) {
+    this.set({ cue: { key: ++this.seq, name } });
   }
 
   /** C: rest-day toggle. Rest never breaks anything permanent. */
@@ -493,6 +579,12 @@ class GameStore {
     if (!s) return;
     sfx.play('button');
     this.setSave({ ...s, settings: { ...s.settings, shell } });
+  }
+  setFaceStyle(faceStyle: FaceStyle) {
+    const s = this.state.save;
+    if (!s) return;
+    sfx.play('button');
+    this.setSave({ ...s, settings: { ...s.settings, faceStyle } });
   }
   toggleMute() {
     const s = this.state.save;

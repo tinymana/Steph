@@ -1,0 +1,618 @@
+{
+  "assets": [
+    {
+      "file": "sleep/sleep_01.png",
+      "sequence": "sleep",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sleep/sleep_02.png",
+      "sequence": "sleep",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sleep/sleep_03.png",
+      "sequence": "sleep",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sleep/sleep_04.png",
+      "sequence": "sleep",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sleep/sleep_05.png",
+      "sequence": "sleep",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sleep/sleep_06.png",
+      "sequence": "sleep",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sleep/sleep_07.png",
+      "sequence": "sleep",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "wake_stretch/wake_stretch_01.png",
+      "sequence": "wake_stretch",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "wake_stretch/wake_stretch_02.png",
+      "sequence": "wake_stretch",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "wake_stretch/wake_stretch_03.png",
+      "sequence": "wake_stretch",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "wake_stretch/wake_stretch_04.png",
+      "sequence": "wake_stretch",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "wake_stretch/wake_stretch_05.png",
+      "sequence": "wake_stretch",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "wake_stretch/wake_stretch_06.png",
+      "sequence": "wake_stretch",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "coffee/coffee_01.png",
+      "sequence": "coffee",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "coffee/coffee_02.png",
+      "sequence": "coffee",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "coffee/coffee_03.png",
+      "sequence": "coffee",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "coffee/coffee_04.png",
+      "sequence": "coffee",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "coffee/coffee_05.png",
+      "sequence": "coffee",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "coffee/coffee_06.png",
+      "sequence": "coffee",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "check_watch/check_watch_01.png",
+      "sequence": "check_watch",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "check_watch/check_watch_02.png",
+      "sequence": "check_watch",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "check_watch/check_watch_03.png",
+      "sequence": "check_watch",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "check_watch/check_watch_04.png",
+      "sequence": "check_watch",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "check_watch/check_watch_05.png",
+      "sequence": "check_watch",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "check_watch/check_watch_06.png",
+      "sequence": "check_watch",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "texting/texting_01.png",
+      "sequence": "texting",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "texting/texting_02.png",
+      "sequence": "texting",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "texting/texting_03.png",
+      "sequence": "texting",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "texting/texting_04.png",
+      "sequence": "texting",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "texting/texting_05.png",
+      "sequence": "texting",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "texting/texting_06.png",
+      "sequence": "texting",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/mirror_01.png",
+      "sequence": "mirror",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/mirror_02.png",
+      "sequence": "mirror",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/mirror_03.png",
+      "sequence": "mirror",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/mirror_04.png",
+      "sequence": "mirror",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/mirror_05.png",
+      "sequence": "mirror",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/mirror_06.png",
+      "sequence": "mirror",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "throne/throne_01.png",
+      "sequence": "throne",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "throne/throne_02.png",
+      "sequence": "throne",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "throne/throne_03.png",
+      "sequence": "throne",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "throne/throne_04.png",
+      "sequence": "throne",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "throne/throne_05.png",
+      "sequence": "throne",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "throne/throne_06.png",
+      "sequence": "throne",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "stats_disappointment/stats_disappointment_01.png",
+      "sequence": "stats_disappointment",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "stats_disappointment/stats_disappointment_02.png",
+      "sequence": "stats_disappointment",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "stats_disappointment/stats_disappointment_03.png",
+      "sequence": "stats_disappointment",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "stats_disappointment/stats_disappointment_04.png",
+      "sequence": "stats_disappointment",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "stats_disappointment/stats_disappointment_05.png",
+      "sequence": "stats_disappointment",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "stats_disappointment/stats_disappointment_06.png",
+      "sequence": "stats_disappointment",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "tantrum/tantrum_01.png",
+      "sequence": "tantrum",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "tantrum/tantrum_02.png",
+      "sequence": "tantrum",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "tantrum/tantrum_03.png",
+      "sequence": "tantrum",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "tantrum/tantrum_04.png",
+      "sequence": "tantrum",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "tantrum/tantrum_05.png",
+      "sequence": "tantrum",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "tantrum/tantrum_06.png",
+      "sequence": "tantrum",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "slow_clap/slow_clap_01.png",
+      "sequence": "slow_clap",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "slow_clap/slow_clap_02.png",
+      "sequence": "slow_clap",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "slow_clap/slow_clap_03.png",
+      "sequence": "slow_clap",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "slow_clap/slow_clap_04.png",
+      "sequence": "slow_clap",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "slow_clap/slow_clap_05.png",
+      "sequence": "slow_clap",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "slow_clap/slow_clap_06.png",
+      "sequence": "slow_clap",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sarcastic_thumbs_up/sarcastic_thumbs_up_01.png",
+      "sequence": "sarcastic_thumbs_up",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sarcastic_thumbs_up/sarcastic_thumbs_up_02.png",
+      "sequence": "sarcastic_thumbs_up",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sarcastic_thumbs_up/sarcastic_thumbs_up_03.png",
+      "sequence": "sarcastic_thumbs_up",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sarcastic_thumbs_up/sarcastic_thumbs_up_04.png",
+      "sequence": "sarcastic_thumbs_up",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sarcastic_thumbs_up/sarcastic_thumbs_up_05.png",
+      "sequence": "sarcastic_thumbs_up",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sarcastic_thumbs_up/sarcastic_thumbs_up_06.png",
+      "sequence": "sarcastic_thumbs_up",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "leaderboard_victory/leaderboard_victory_01.png",
+      "sequence": "leaderboard_victory",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "leaderboard_victory/leaderboard_victory_02.png",
+      "sequence": "leaderboard_victory",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "leaderboard_victory/leaderboard_victory_03.png",
+      "sequence": "leaderboard_victory",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "leaderboard_victory/leaderboard_victory_04.png",
+      "sequence": "leaderboard_victory",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "leaderboard_victory/leaderboard_victory_05.png",
+      "sequence": "leaderboard_victory",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "leaderboard_victory/leaderboard_victory_06.png",
+      "sequence": "leaderboard_victory",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "overtaken/overtaken_01.png",
+      "sequence": "overtaken",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "overtaken/overtaken_02.png",
+      "sequence": "overtaken",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "overtaken/overtaken_03.png",
+      "sequence": "overtaken",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "overtaken/overtaken_04.png",
+      "sequence": "overtaken",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "overtaken/overtaken_05.png",
+      "sequence": "overtaken",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "overtaken/overtaken_06.png",
+      "sequence": "overtaken",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_01.png",
+      "sequence": "extra_gestures",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_02.png",
+      "sequence": "extra_gestures",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_03.png",
+      "sequence": "extra_gestures",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_04.png",
+      "sequence": "extra_gestures",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_05.png",
+      "sequence": "extra_gestures",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_06.png",
+      "sequence": "extra_gestures",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_07.png",
+      "sequence": "extra_gestures",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "extra_gestures/extra_gestures_08.png",
+      "sequence": "extra_gestures",
+      "frame": 8,
+      "width": 64,
+      "height": 48
+    }
+  ],
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "prototype": true
+}

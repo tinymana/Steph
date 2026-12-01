@@ -1,27 +1,72 @@
 /**
  * Export every pre-recordable Stephon line (no live numbers) for voice production.
  *   npx vite-node scripts/export-voice-script.ts
- * Writes docs/VOICE_SCRIPT.csv. Record each line as public/voice/<id>.mp3 and add the
- * id to public/voice/manifest.json — the app plays it when Stephon says that line.
+ * Writes docs/VOICE_SCRIPT.csv (one row per line; `tagged_text` is for ElevenLabs v3/v4).
+ * Record each line as public/voice/<id>.mp3 (or run scripts/generate-voice.ts).
  */
 import { writeFileSync } from 'node:fs';
-import { ALL_LINES } from '../src/domain/dialogue/engine';
-import { MOOD_TIERS } from '../src/domain/mood';
+import { VOICE_LINES } from './voice-lines';
 
-const range = (tier: string | null) => {
-  if (!tier) return 'any';
-  const t = MOOD_TIERS.find((m) => m.id === tier)!;
-  const next = MOOD_TIERS[t.level + 1];
-  return next ? `${t.min}-${next.min - 1}` : `${t.min}+`;
-};
 const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-const rows = ALL_LINES.filter((l) => l.voiceable);
 const csv = [
-  'id,mood,steps_today,event,intensity,characters,text,delivery',
-  ...rows.map((l) =>
-    [l.id, l.tier ? MOOD_TIERS.find((m) => m.id === l.tier)!.name : 'Any', range(l.tier), l.event, l.intensity, l.text.length, q(l.text), q(l.delivery)].join(','),
+  'id,file,mood,steps_today,event,intensity,characters,text,tagged_text,delivery',
+  ...VOICE_LINES.map((l) =>
+    [l.id, `${l.id}.mp3`, l.mood, l.steps, l.event, l.intensity, l.text.length, q(l.text), q(l.tagged), q(l.delivery)].join(','),
   ),
 ].join('\n');
 writeFileSync('docs/VOICE_SCRIPT.csv', csv + '\n');
-const chars = rows.reduce((a, l) => a + l.text.length, 0);
-console.log(`${rows.length} voiceable lines, ${chars} characters (of ${ALL_LINES.length} total lines)`);
+const chars = VOICE_LINES.reduce((a, l) => a + l.text.length, 0);
+const tagged = VOICE_LINES.reduce((a, l) => a + l.tagged.length, 0);
+console.log(`${VOICE_LINES.length} voiceable lines, ${chars} characters (${tagged} with audio tags)`);
+
+// ---- docs/VOICE_SCRIPT.md: the readable version for the recording session ----
+const groups = new Map<string, typeof VOICE_LINES>();
+const label = (l: (typeof VOICE_LINES)[number]) =>
+  l.tier ? `${l.mood} (${l.steps} steps)` : ({ goalHit: 'Goal hit', record: 'Personal record', rest: 'Rest day', stale: 'Phone not syncing', morning: 'Morning', shush1: 'SHHH! #1: offended', shush2: 'SHHH! #2: formal complaint', shush3: 'SHHH! #3: storms off', shush4: 'SHHH! #4+: total collapse', unshush: 'Un-shushed: he’s back' } as Record<string, string>)[l.event] ?? l.event;
+for (const l of VOICE_LINES) {
+  const k = label(l);
+  groups.set(k, [...(groups.get(k) ?? []), l]);
+}
+const md = [
+  '# STEPHON: ElevenLabs voice script',
+  '',
+  `${VOICE_LINES.length} lines, ${chars} characters (${tagged} with audio tags). Generated from the dialogue pools by \`scripts/export-voice-script.ts\`; don't edit by hand.`,
+  '',
+  '## The voice',
+  '',
+  'Stephon is a condescending 1990s fitness bro trapped in an LCD keychain. Mid-30s American man, big chest voice, lazy confident drawl, infomercial polish, a smirk you can hear. Never actually mean-spirited: he roasts the numbers, never the person. Think late-night gym-equipment ad host who thinks he is a Greek god.',
+  '',
+  '**Voice Design prompt** (ElevenLabs → Voices → Voice Design, if you are not using a library voice):',
+  '',
+  '> A cocky American fitness bro in his mid-thirties with a deep, resonant chest voice and a lazy, self-satisfied drawl. Speaks like a 1990s infomercial host who thinks he is a Greek god: smooth, smug, theatrical, with a smirk you can hear. Clear studio recording, close mic, no background noise.',
+  '',
+  '**Settings:** model `eleven_v4` (or `eleven_v3`), stability 0.5 (Natural), similarity 0.8, style 0.45, speaker boost on, output MP3 44.1 kHz 128 kbps.',
+  'The words in [brackets] are audio tags: v3/v4 read them as acting direction and do not say them. On older models, use the plain text instead.',
+  '',
+  '## Fastest way: generate everything automatically',
+  '',
+  '```',
+  'cd ~/Desktop/steph',
+  'DRY=1 npx vite-node scripts/generate-voice.ts            # shows lines + credit cost, spends nothing',
+  'ELEVENLABS_API_KEY=your_key ELEVENLABS_VOICE_ID=voice_id ONLY=any.shush npx vite-node scripts/generate-voice.ts   # test batch',
+  'ELEVENLABS_API_KEY=your_key ELEVENLABS_VOICE_ID=voice_id npx vite-node scripts/generate-voice.ts                  # the rest',
+  'npm run build && npx cap sync ios                         # then ▶ in Xcode',
+  '```',
+  '',
+  'Already-recorded lines are skipped, so re-running never double-spends credits. Delete an mp3 (or use FORCE=1 ONLY=<id>) to re-take a line.',
+  '',
+  '## By hand',
+  '',
+  'Paste the **tagged text** into ElevenLabs Text to Speech, download, and save it as `public/voice/<id>.mp3` (the id is the code before each line). When you have them, run `MANIFEST_ONLY=1 npx vite-node scripts/generate-voice.ts` so the app knows which lines exist.',
+  '',
+  ...[...groups.entries()].flatMap(([k, ls]) => [
+    `## ${k}`,
+    '',
+    `*${ls[0].delivery}*`,
+    '',
+    ...ls.map((l) => `- \`${l.id}\` ${l.tagged}`),
+    '',
+  ]),
+].join('\n');
+writeFileSync('docs/VOICE_SCRIPT.md', md);
+console.log('wrote docs/VOICE_SCRIPT.md');

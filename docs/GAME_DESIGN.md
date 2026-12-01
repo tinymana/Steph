@@ -80,6 +80,27 @@ from his tier's set: roll eyes, raise eyebrow, shake head, flex jaw, put on
 sunglasses, look away in disgust, smirk, laugh at you, admire his reflection.
 Tapping his face triggers a reaction animation + a tap line.
 
+### 3.1a Art pack scenes (A-18)
+The default look is the supplied LCD art (`art/lcd`, packed by `tools/pack_sprites.py`; catalog in
+`src/ui/stephon/scenes.ts`). Mood portrait per tier; per-tier idles (watch checks, knocking on the glass,
+protest signs, mirror, shades, throne…); tap reactions; tier-up transformations; night scenes 22:00–05:00 and
+morning scenes from the local clock; seasonal/holiday scenes from the local calendar (no location, no weather
+API); rare "daydreams" (hobbies, his world, his fame). Inactivity gags (playing dead, waiting asleep) never play
+on rest days or with stale data. Podium/award scenes are reserved for real achievements. Cosmetic only: nothing
+changes steps, moods or unlocks. The art's own 20K portrait is not squared; the Classic face's Giga is (A-17).
+
+### 3.4 Talking & SHHH! (A-19)
+- He talks: recorded lines play when present (`public/voice`, ElevenLabs, `docs/VOICE_SCRIPT.md`); his head
+  bobs/mouth flaps and a 3-bar talk meter shows while he speaks (text-only lines animate for reading time).
+- **C · SHHH!** stops him mid-sentence. He fires back one offended line (he always gets the last word), then
+  sulks: no voice, no roasts, just the odd text-only "…" for 15 min. Shushing again the same day escalates:
+  2nd = formal complaint ("FILED", 30 min), 3rd = tantrum and he walks off the screen (60 min, empty LCD),
+  4th+ = soap-opera collapse (60 min). HUD shows `SHHH 14M`; mood label shows OFFENDED / COMPLAINT FILED /
+  STORMED OFF / DEVASTATED.
+- **A · TALK** ends it early ("Oh, NOW you want to hear from me"), knocking on the glass; when time runs out he
+  comes back on his own. Poking while he sulks gets a side-eye and "I'm not talking to you."
+- Never a penalty: steps, moods, trophies and streaks are untouched. Global sound off stays in Settings.
+
 ### 3.2 Rest, vacation and pauses
 Designated rest days / vacation / pause switch his pool to recovery lines
 ("Even Greek gods take Sundays off."). Inactivity roasts are suppressed. Rest

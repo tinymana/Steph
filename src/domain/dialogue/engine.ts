@@ -1,5 +1,5 @@
 import { MOOD_TIERS, type MoodId } from '../mood';
-import { EVENT_POOLS, TIER_POOLS, type DialogueEvent, type Intensity } from './pools';
+import { EVENT_POOLS, SILENT_EVENTS, TIER_POOLS, type DialogueEvent, type Intensity } from './pools';
 
 export interface Line {
   id: string;
@@ -30,7 +30,7 @@ function build(): Line[] {
   }
   for (const [event, pool] of Object.entries(EVENT_POOLS)) {
     pool.lines.forEach((text, i) =>
-      out.push({ id: `any.${event.toLowerCase()}.${pad(i)}`, text, event: event as DialogueEvent, tier: null, intensity: 'all', delivery: pool.delivery, voiceable: !hasPlaceholder(text) }),
+      out.push({ id: `any.${event.toLowerCase()}.${pad(i)}`, text, event: event as DialogueEvent, tier: null, intensity: 'all', delivery: pool.delivery, voiceable: !hasPlaceholder(text) && !SILENT_EVENTS.includes(event as DialogueEvent) }),
     );
   }
   return out;

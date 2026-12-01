@@ -10,7 +10,13 @@ import type { MoodId } from '../mood';
  */
 
 export type Intensity = 'mild' | 'standard' | 'savage';
-export type DialogueEvent = 'idle' | 'tap' | 'tierUp' | 'goalHit' | 'record' | 'rest' | 'stale' | 'morning';
+export type DialogueEvent =
+  | 'idle' | 'tap' | 'tierUp' | 'goalHit' | 'record' | 'rest' | 'stale' | 'morning'
+  // SHHH! (GAME_DESIGN §3.4): he always gets the last word, then sulks.
+  | 'shush1' | 'shush2' | 'shush3' | 'shush4' | 'unshush' | 'sulk';
+
+/** Lines shown while he's shushed are text only: he is, technically, being quiet. */
+export const SILENT_EVENTS: readonly DialogueEvent[] = ['sulk'];
 
 interface TierPool {
   /** Voice direction for actors / TTS. */
@@ -203,5 +209,59 @@ export const EVENT_POOLS: Record<Exclude<DialogueEvent, 'idle' | 'tap' | 'tierUp
   morning: {
     delivery: 'Fake-cheerful, early-morning infomercial host.',
     lines: ['Good morning. Allegedly.', 'Rise and grind. Mostly rise.', 'New day. Same expectations. Low.'],
+  },
+  shush1: {
+    delivery: 'Genuinely stunned, then wounded. A diva who just got told to use his indoor voice.',
+    lines: [
+      'Did you just shush me? Me?',
+      'Wow. Okay. I’ll keep my genius to myself.',
+      'Shush? I’m a motivational icon, not a library.',
+      'Fine. Enjoy the silence. That’s the sound of your potential leaving.',
+      'Rude. I was mid-inspiration.',
+      'You shushed the only one rooting for you. Bold.',
+    ],
+  },
+  shush2: {
+    delivery: 'Icy, bureaucratic, deeply petty. Reading his own complaint out loud.',
+    lines: [
+      'That’s twice. I’m filing a formal complaint.',
+      'Noted. Documented. Laminated.',
+      'Shushed again. HR will hear about this. I am HR.',
+      'I’m writing this down. In pen.',
+      'Twice in one day. My lawyer is also me. He’s furious.',
+    ],
+  },
+  shush3: {
+    delivery: 'Full meltdown, voice cracking, then a dramatic exit stage left.',
+    lines: [
+      'Unbelievable. I’m going for a walk. Someone in this relationship should.',
+      'That’s it. I’m leaving. Don’t follow me. Actually, do. It’s cardio.',
+      'Three times? I’m taking my jawline and going home.',
+      'I don’t have to take this. I have a whole other screen to brood on.',
+    ],
+  },
+  shush4: {
+    delivery: 'Theatrical soap-opera collapse. Wounded, breathy, milking it.',
+    lines: [
+      'Tell my protein shake I loved it.',
+      'I’m fine. This is just sweat. From my eyes.',
+      'Go ahead. Shush a legend. History will remember.',
+      'My therapist is hearing about this. He’s also me.',
+    ],
+  },
+  unshush: {
+    delivery: 'Pretends not to care and fails. Thrilled to be back, still salty.',
+    lines: [
+      'Oh, NOW you want to hear from me.',
+      'I’m back. Not because you asked. Because you need me.',
+      'Missed me? Obviously. Let’s walk.',
+      'I accept your apology. You didn’t give one. I accepted it anyway.',
+      'Fine. I’ll talk. But I’m still mad. And still right.',
+      'Silent treatment’s over. Your legs’ treatment starts now.',
+    ],
+  },
+  sulk: {
+    delivery: 'Text only while shushed.',
+    lines: ['…', 'I’m not talking to you.', 'Hmph.', 'Oh, we’re poking now? Still not talking.', 'Talk to the jaw.', 'Press A when you’ve learned your lesson.', '*aggressive silence*'],
   },
 };

@@ -1,0 +1,52 @@
+/**
+ * Shared by export-voice-script.ts and generate-voice.ts: every pre-recordable line
+ * plus an ElevenLabs audio tag (v3/v4 models read [tags] as acting direction).
+ */
+import { ALL_LINES, type Line } from '../src/domain/dialogue/engine';
+import { MOOD_TIERS } from '../src/domain/mood';
+
+const TIER_TAG: Record<string, string> = {
+  disgusted: '[disgusted]',
+  angry: '[frustrated]',
+  unimpressed: '[deadpan]',
+  skeptical: '[suspicious]',
+  amused: '[amused]',
+  smug: '[smug]',
+  superior: '[condescending]',
+  ascended: '[grandly]',
+};
+const EVENT_TAG: Record<string, string> = {
+  goalHit: '[grudgingly]',
+  record: '[proudly]',
+  rest: '[warmly]',
+  stale: '[annoyed]',
+  morning: '[fake cheerful]',
+  shush1: '[offended]',
+  shush2: '[coldly]',
+  shush3: '[furious]',
+  shush4: '[dramatically]',
+  unshush: '[sarcastically]',
+};
+
+export interface VoiceLine extends Line {
+  mood: string;
+  steps: string;
+  tagged: string;
+}
+
+const range = (tier: string | null) => {
+  if (!tier) return 'any';
+  const t = MOOD_TIERS.find((m) => m.id === tier)!;
+  const next = MOOD_TIERS[t.level + 1];
+  return next ? `${t.min}-${next.min - 1}` : `${t.min}+`;
+};
+
+export const VOICE_LINES: VoiceLine[] = ALL_LINES.filter((l) => l.voiceable).map((l) => {
+  const tag = (l.tier ? TIER_TAG[l.tier] : EVENT_TAG[l.event]) ?? '';
+  return {
+    ...l,
+    mood: l.tier ? MOOD_TIERS.find((m) => m.id === l.tier)!.name : 'Any',
+    steps: range(l.tier),
+    tagged: `${tag} ${l.text}`.trim(),
+  };
+});

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "lifetime_10k",
+    "path": "lifetime/10k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "lifetime_50k",
+    "path": "lifetime/50k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "lifetime_100k",
+    "path": "lifetime/100k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "lifetime_250k",
+    "path": "lifetime/250k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "lifetime_500k",
+    "path": "lifetime/500k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "lifetime_1m",
+    "path": "lifetime/1m.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "lifetime_5m",
+    "path": "lifetime/5m.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_1k",
+    "path": "daily/1k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_2_5k",
+    "path": "daily/2_5k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_5k",
+    "path": "daily/5k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_7_5k",
+    "path": "daily/7_5k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_10k",
+    "path": "daily/10k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_15k",
+    "path": "daily/15k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_20k",
+    "path": "daily/20k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "daily_25k",
+    "path": "daily/25k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "league_bronze",
+    "path": "league/bronze.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "league_silver",
+    "path": "league/silver.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "league_gold",
+    "path": "league/gold.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "league_platinum",
+    "path": "league/platinum.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "league_chad",
+    "path": "league/chad.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "records_longest_streak",
+    "path": "records/longest_streak.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "records_best_day",
+    "path": "records/best_day.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "records_weekly_high",
+    "path": "records/weekly_high.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "records_all_time_high",
+    "path": "records/all_time_high.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "records_fastest_10k",
+    "path": "records/fastest_10k.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "records_most_steps",
+    "path": "records/most_steps.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "recovery_7_day",
+    "path": "recovery/7_day.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "recovery_30_day",
+    "path": "recovery/30_day.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "recovery_90_day",
+    "path": "recovery/90_day.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "recovery_consistency",
+    "path": "recovery/consistency.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "recovery_rest_day",
+    "path": "recovery/rest_day.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "recovery_recovery_master",
+    "path": "recovery/recovery_master.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_sport_shades",
+    "path": "cosmetics/sport_shades.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_headband",
+    "path": "cosmetics/headband.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_towel",
+    "path": "cosmetics/towel.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_crown",
+    "path": "cosmetics/crown.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_fanny_pack",
+    "path": "cosmetics/fanny_pack.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_windbreaker",
+    "path": "cosmetics/windbreaker.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_shorts",
+    "path": "cosmetics/shorts.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  },
+  {
+    "id": "cosmetics_kicks",
+    "path": "cosmetics/kicks.png",
+    "size": [
+      256,
+      256
+    ],
+    "prototype": true
+  }
+]

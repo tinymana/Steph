@@ -41,6 +41,15 @@ chin, animated LCD aura). **Everything in the Giga form is squared** (A-17):
 box head, flat-top, slab jaw, square eyes/shades/mouth/nose/ears, flat
 shoulders, square laurel and square aura frames. No curves, no diagonals.
 
+### 3a. Supplied art pack (received 2026-12-01)
+16 batches → `art/lcd/bNN/…` (1,106 two-colour 64×48 tiles, with each batch's manifest and notes) and
+`art/concepts/bNN/…` (155 shell/badge/icon concept crops, not production layers). Source atlases (38 MB) are
+not committed; keep the zips as the masters. `python3 tools/pack_sprites.py` cleans crop debris (frame lines,
+neighbour bars, specks) and packs `src/ui/stephon/sprites.gen.json`; re-run after replacing any tile.
+Still needed for production: hand-cleaned frames where crops are rough, a squared 20K Giga set (A-17), shells
+rebuilt with a blank LCD and A/B/C/D pills, transparent 256×256 trophies/cosmetics, and the retro-arcade
+shell's alien motif replaced with original art.
+
 ## 4. Device
 - Shell art for 8 editions: Original Yellow, Atomic Purple, Transparent Green
   (see-through with visible PCB), Matte Black, Chrome, Neon Orange, Retro Sports

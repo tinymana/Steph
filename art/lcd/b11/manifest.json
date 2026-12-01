@@ -1,0 +1,323 @@
+{
+  "batch": 11,
+  "assets": [
+    {
+      "file": "atomic_purple.png",
+      "category": "shell",
+      "size": [
+        250,
+        293
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "carbon_fiber.png",
+      "category": "shell",
+      "size": [
+        248,
+        293
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "woodgrain.png",
+      "category": "shell",
+      "size": [
+        248,
+        293
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "brushed_titanium.png",
+      "category": "shell",
+      "size": [
+        248,
+        293
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "retro_arcade.png",
+      "category": "shell",
+      "size": [
+        248,
+        293
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "synthwave_sunset.png",
+      "category": "shell",
+      "size": [
+        250,
+        293
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "championship_diamond.png",
+      "category": "shell",
+      "size": [
+        250,
+        295
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "solid_gold.png",
+      "category": "shell",
+      "size": [
+        248,
+        295
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "military_camouflage.png",
+      "category": "shell",
+      "size": [
+        248,
+        295
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "marble_greek_god.png",
+      "category": "shell",
+      "size": [
+        248,
+        295
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "neon_cyberpunk.png",
+      "category": "shell",
+      "size": [
+        248,
+        295
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "original_1997.png",
+      "category": "shell",
+      "size": [
+        250,
+        295
+      ],
+      "background": "opaque",
+      "lcd": "blank"
+    },
+    {
+      "file": "button_red.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_blue.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_yellow.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_purple.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_green.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_silver.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_white.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "button_black.png",
+      "category": "button",
+      "size": [
+        58,
+        35
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "keyring.png",
+      "category": "hardware",
+      "size": [
+        138,
+        75
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_crown.png",
+      "category": "decal",
+      "size": [
+        62,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_flex.png",
+      "category": "decal",
+      "size": [
+        63,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_skull.png",
+      "category": "decal",
+      "size": [
+        55,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_lightning.png",
+      "category": "decal",
+      "size": [
+        50,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_heart.png",
+      "category": "decal",
+      "size": [
+        54,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_star.png",
+      "category": "decal",
+      "size": [
+        54,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_laurel.png",
+      "category": "decal",
+      "size": [
+        61,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_dumbbell.png",
+      "category": "decal",
+      "size": [
+        62,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "decal_shades.png",
+      "category": "decal",
+      "size": [
+        71,
+        61
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "frame_neon.png",
+      "category": "frame",
+      "size": [
+        108,
+        87
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "frame_metal.png",
+      "category": "frame",
+      "size": [
+        107,
+        87
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "frame_laurel.png",
+      "category": "frame",
+      "size": [
+        112,
+        87
+      ],
+      "background": "opaque"
+    },
+    {
+      "file": "frame_arcade.png",
+      "category": "frame",
+      "size": [
+        104,
+        87
+      ],
+      "background": "opaque"
+    }
+  ]
+}

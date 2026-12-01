@@ -43,9 +43,19 @@ export function SettingsScreen() {
         <p className="fine">Vacation mode and pausing messages arrive with Phase 4.</p>
       </section>
       <section className="card">
+        <h2 className="card-title">Stephon’s look</h2>
+        <div className="seg-row" role="radiogroup" aria-label="Stephon’s look">
+          {([['art', 'Art pack'], ['classic', 'Classic pixel']] as const).map(([id, label]) => (
+            <button key={id} role="radio" aria-checked={(save.settings.faceStyle ?? 'art') === id}
+              className={`btn ${(save.settings.faceStyle ?? 'art') === id ? 'btn-hot' : ''}`} onClick={() => game.setFaceStyle(id)}>{label}</button>
+          ))}
+        </div>
+        <p className="fine">Art pack: the full illustrated Stephon with scenes. Classic: the original procedural face (its 20K Giga form is fully squared).</p>
+      </section>
+      <section className="card">
         <h2 className="card-title">Sound</h2>
         <label className="toggle-row">
-          <span>Sound effects and voice</span>
+          <span>Sound effects and voice<small>Or press C (SHHH!) on the device to shut him up for a while. He’ll take it personally.</small></span>
           <input type="checkbox" checked={!save.settings.muted} onChange={() => game.toggleMute()} />
         </label>
       </section>

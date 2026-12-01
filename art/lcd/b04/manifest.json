@@ -1,0 +1,317 @@
+{
+  "batch": 4,
+  "assets": [
+    {
+      "path": "shell_concepts/original_yellow.png",
+      "width": 210,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/atomic_purple.png",
+      "width": 192,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/transparent_green.png",
+      "width": 189,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/matte_black.png",
+      "width": 187,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/chrome.png",
+      "width": 188,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/neon_orange.png",
+      "width": 184,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/retro_sports.png",
+      "width": 184,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "shell_concepts/championship_gold.png",
+      "width": 185,
+      "height": 252,
+      "prototype": true
+    },
+    {
+      "path": "achievements/shoe.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/weights.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/hydration.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/towel.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/shield.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/crown.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/mountain.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/sunrise.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/calendar.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/flame.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/star.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "achievements/trophy.png",
+      "width": 79,
+      "height": 61,
+      "prototype": true
+    },
+    {
+      "path": "ranks/couch_commander.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "ranks/casual_civilian.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "ranks/sidewalk_apprentice.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "ranks/certified_walker.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "ranks/alpha_walker.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "ranks/sigma_walker.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "ranks/supreme_chad.png",
+      "width": 80,
+      "height": 88,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/steps.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/heart.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/flame.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/bars.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/calendar.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/trend.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/mountain.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/flag.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/trophy.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/crown.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/settings.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "stat_icons/sms.png",
+      "width": 55,
+      "height": 51,
+      "prototype": true
+    },
+    {
+      "path": "lcd_effects/exclamation.png",
+      "width": 64,
+      "height": 48,
+      "prototype": true
+    },
+    {
+      "path": "lcd_effects/sparkle.png",
+      "width": 64,
+      "height": 48,
+      "prototype": true
+    },
+    {
+      "path": "lcd_effects/power_up.png",
+      "width": 64,
+      "height": 48,
+      "prototype": true
+    },
+    {
+      "path": "lcd_effects/sleep.png",
+      "width": 64,
+      "height": 48,
+      "prototype": true
+    },
+    {
+      "path": "ui_concepts/outline.png",
+      "width": 159,
+      "height": 76,
+      "prototype": true
+    },
+    {
+      "path": "ui_concepts/filled.png",
+      "width": 167,
+      "height": 76,
+      "prototype": true
+    },
+    {
+      "path": "ui_concepts/gold.png",
+      "width": 171,
+      "height": 76,
+      "prototype": true
+    },
+    {
+      "path": "ui_concepts/chart.png",
+      "width": 129,
+      "height": 76,
+      "prototype": true
+    },
+    {
+      "path": "ui_concepts/ring.png",
+      "width": 89,
+      "height": 76,
+      "prototype": true
+    },
+    {
+      "path": "ui_concepts/segmented.png",
+      "width": 164,
+      "height": 76,
+      "prototype": true
+    },
+    {
+      "path": "buttons/talk.png",
+      "width": 227,
+      "height": 49,
+      "prototype": true
+    },
+    {
+      "path": "buttons/poke.png",
+      "width": 227,
+      "height": 49,
+      "prototype": true
+    },
+    {
+      "path": "buttons/rest.png",
+      "width": 227,
+      "height": 49,
+      "prototype": true
+    }
+  ]
+}

@@ -6,3 +6,5 @@ dist-preview
 *.log
 .DS_Store
 *.tsbuildinfo
+# art source atlases stay in the supplied zips
+art/**/source_atlas.png
