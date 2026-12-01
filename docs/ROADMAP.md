@@ -23,7 +23,9 @@ transform through all eight moods. ✔
 - [ ] Previous-period comparison + % improvement, best month/year, YoY, annual heatmap, 10K/15K/20K day counts
 
 ## 📱 Phase 3 — Native iOS (next major technical milestone)
-- Capacitor iOS project; custom HealthKit plugin (`HEALTHKIT_INTEGRATION.md`)
+- [x] Capacitor 8 iOS project (SPM), app icon, splash, portrait, HealthKit entitlement + permission text
+- [x] Custom HealthKit plugin: daily totals, 365-day import, 7-day re-read, missing ≠ zero, observer
+- [ ] First run on a physical iPhone (`docs/IOS_SETUP.md`)
 - Daily aggregation, 365-day import, reconciliation, freshness, background delivery study
 - Physical iPhone (+ Watch) test matrix; privacy strings; permission UX
 - **Milestone:** real iPhone steps drive Stephon, plus a first real **push**

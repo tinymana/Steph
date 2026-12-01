@@ -1,28 +1,21 @@
+import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import type { DailyStepTotal, LocalDate } from '../../domain/types';
 import type { PermissionResult, StepProvider } from './StepProvider';
 
 /**
- * Apple HealthKit provider — Phase 5. A browser CANNOT access HealthKit; this
- * only works inside the Capacitor iOS shell with a native plugin exposing:
- *
- *   requestAuthorization({ read: ['stepCount'] })
- *   queryDailySteps({ from, to })  // HKStatisticsCollectionQuery, cumulativeSum,
- *                                  // daily buckets anchored at local midnight
- *                                  // (de-duplicates iPhone + Apple Watch)
- *   addListener('stepsChanged')    // HKObserverQuery + background delivery
- *
- * Totals go to Supabase only via the sync_verified_steps RPC.
+ * Apple Health provider (docs/HEALTHKIT_INTEGRATION.md). Works only inside the
+ * iOS app: the native side is native/stephon-healthkit (Swift). A browser can't
+ * reach HealthKit, so on the web isAvailable() is false.
  */
-interface HealthKitPlugin {
+interface StephonHealthKitPlugin {
   isAvailable(): Promise<{ available: boolean }>;
-  requestAuthorization(o: { read: string[] }): Promise<{ granted: boolean }>;
-  queryDailySteps(o: { from: string; to: string }): Promise<{ days: DailyStepTotal[] }>;
+  requestAuthorization(): Promise<{ requested: boolean }>;
+  queryDailySteps(o: { from: string; to: string }): Promise<{ days: DailyStepTotal[]; queriedAt: string }>;
+  enableBackgroundUpdates(): Promise<{ enabled: boolean; error?: string }>;
+  addListener(event: 'stepsChanged', cb: () => void): Promise<PluginListenerHandle>;
 }
 
-function getPlugin(): HealthKitPlugin | null {
-  const cap = (globalThis as { Capacitor?: { Plugins?: Record<string, unknown> } }).Capacitor;
-  return (cap?.Plugins?.SteppahHealthKit as HealthKitPlugin | undefined) ?? null;
-}
+const HealthKit = registerPlugin<StephonHealthKitPlugin>('StephonHealthKit');
 
 export class HealthKitStepProvider implements StepProvider {
   readonly source = 'healthkit' as const;
@@ -30,19 +23,38 @@ export class HealthKitStepProvider implements StepProvider {
   readonly label = 'Apple Health';
 
   async isAvailable() {
-    const p = getPlugin();
-    return p ? (await p.isAvailable()).available : false;
+    try {
+      return (await HealthKit.isAvailable()).available;
+    } catch {
+      return false; // web, or plugin missing
+    }
   }
 
   async requestPermission(): Promise<PermissionResult> {
-    const p = getPlugin();
-    if (!p) return 'unavailable';
-    return (await p.requestAuthorization({ read: ['stepCount'] })).granted ? 'granted' : 'denied';
+    try {
+      // iOS never says whether read access was denied; "granted" means the sheet was handled.
+      return (await HealthKit.requestAuthorization()).requested ? 'granted' : 'denied';
+    } catch {
+      return 'unavailable';
+    }
   }
 
+  /** Throws if Health can't be read right now (e.g. phone locked); callers keep the last sync time. */
   async getDailyTotals(from: LocalDate, to: LocalDate): Promise<DailyStepTotal[]> {
-    const p = getPlugin();
-    if (!p) return [];
-    return (await p.queryDailySteps({ from, to })).days;
+    return (await HealthKit.queryDailySteps({ from, to })).days;
+  }
+
+  subscribe(onChange: () => void) {
+    let handle: PluginListenerHandle | null = null;
+    let stopped = false;
+    void HealthKit.enableBackgroundUpdates().catch(() => undefined);
+    void HealthKit.addListener('stepsChanged', onChange).then((h) => {
+      if (stopped) void h.remove();
+      else handle = h;
+    });
+    return () => {
+      stopped = true;
+      void handle?.remove();
+    };
   }
 }

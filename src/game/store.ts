@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { addDays, diffDays } from '../domain/dates';
 import { pickLine, type Facts } from '../domain/dialogue/engine';
 import type { DialogueEvent, Intensity } from '../domain/dialogue/pools';
@@ -9,7 +10,9 @@ import { LocalSaveRepository } from '../data/LocalSaveRepository';
 import type { SaveRepository } from '../data/SaveRepository';
 import { SupabaseSaveRepository } from '../data/SupabaseSaveRepository';
 import { supabase } from '../data/supabaseClient';
+import { HealthKitStepProvider } from '../providers/steps/HealthKitStepProvider';
 import { SimulatedStepProvider } from '../providers/steps/SimulatedStepProvider';
+import type { StepProvider } from '../providers/steps/StepProvider';
 import { Clock } from './clock';
 import { newSave, type InboxItem, type ShellId, type StephonSave } from './save';
 import { sfx, type SfxKey } from './sfx';
@@ -22,6 +25,8 @@ export type Screen = 'loading' | 'title' | 'auth' | 'game';
 export const STALE_MS = 3 * 60 * 60 * 1000;
 const SAVE_KEY = 'stephon.save.v1';
 const RECENT_MAX = 12;
+/** Running inside the iOS app (Capacitor) rather than a browser. */
+export const IS_NATIVE = Capacitor.isNativePlatform();
 
 export interface Remark {
   key: number;
@@ -57,7 +62,11 @@ class GameStore {
   private listeners = new Set<() => void>();
   private repo: SaveRepository = new LocalSaveRepository(SAVE_KEY);
   private clock = new Clock();
-  private provider = new SimulatedStepProvider();
+  private provider: StepProvider = new SimulatedStepProvider();
+  /** Set only when steps are simulated (browser prototype). */
+  private sim: SimulatedStepProvider | null = null;
+  private unsubscribeProvider: (() => void) | null = null;
+  private pollTimer: ReturnType<typeof setInterval> | null = null;
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private walkTimer: ReturnType<typeof setInterval> | null = null;
   private recent: string[] = [];
@@ -197,9 +206,40 @@ class GameStore {
   }
 
   private adopt(save: StephonSave) {
-    this.clock.dayOffset = save.sim.dayOffset;
-    this.provider = new SimulatedStepProvider(save.steps);
+    this.unsubscribeProvider?.();
+    this.unsubscribeProvider = null;
+    if (this.pollTimer) clearInterval(this.pollTimer);
+    this.pollTimer = null;
+    if (save.stepSource === 'healthkit') {
+      this.clock.dayOffset = 0;
+      this.sim = null;
+      this.provider = new HealthKitStepProvider();
+      // Wake-ups from HealthKit (≈hourly at best) plus a poll while the app is open.
+      this.unsubscribeProvider = this.provider.subscribe?.(() => void this.syncSteps()) ?? null;
+      this.pollTimer = setInterval(() => {
+        if (this.state.screen === 'game' && document.visibilityState === 'visible') void this.syncSteps();
+      }, 60_000);
+    } else {
+      this.clock.dayOffset = save.sim.dayOffset;
+      this.sim = new SimulatedStepProvider(save.steps);
+      this.provider = this.sim;
+    }
     this.set({ save, today: this.clock.today() });
+  }
+
+  /** iOS: show Apple's permission sheet, then import history. */
+  async connectHealth() {
+    const s = this.state.save;
+    if (!s || s.stepSource !== 'healthkit') return;
+    sfx.play('button');
+    const result = await this.provider.requestPermission();
+    this.setSave({ ...this.state.save!, health: { asked: true, imported: s.health?.imported ?? false } });
+    if (result === 'unavailable') {
+      this.set({ syncError: 'Apple Health isn’t available on this device.' });
+      return;
+    }
+    await this.syncSteps();
+    this.say('idle');
   }
 
   pressStart() {
@@ -227,7 +267,7 @@ class GameStore {
   }
 
   createGuest(username: string) {
-    const save = newSave(username.trim() || 'civilian', this.clock.today());
+    const save = newSave(username.trim() || 'civilian', this.clock.today(), undefined, IS_NATIVE ? 'healthkit' : 'simulated');
     this.repo = new LocalSaveRepository(SAVE_KEY);
     this.adopt(save);
     this.setSave(save);
@@ -255,7 +295,7 @@ class GameStore {
   private async startCloud(userId: string, email: string, username: string) {
     this.repo = new SupabaseSaveRepository(supabase!, userId, email);
     try {
-      const save = (await this.repo.load()) ?? newSave(username, this.clock.today(), { kind: 'cloud', userId, email });
+      const save = (await this.repo.load()) ?? newSave(username, this.clock.today(), { kind: 'cloud', userId, email }, IS_NATIVE ? 'healthkit' : 'simulated');
       this.adopt(save);
       this.set({ busy: false });
       this.enterGame();
@@ -289,12 +329,29 @@ class GameStore {
    * tier-up milestone (once per tier per day), goal hit, personal record.
    */
   async syncSteps() {
-    const s = this.state.save;
-    if (!s || s.sim.offline) return;
+    const s0 = this.state.save;
+    if (!s0 || s0.sim.offline) return;
+    if (s0.stepSource === 'healthkit' && !s0.health?.asked) return; // wait for "Connect Apple Health"
     const today = this.clock.today();
-    const totals = await this.provider.getDailyTotals('2000-01-01', today);
+    // Simulated: whole history. HealthKit: a year on first import, then re-read the last week
+    // (late Apple Watch uploads and edits) — ARCHITECTURE.md §6.
+    const from = this.sim ? '2000-01-01' : s0.health?.imported ? addDays(today, -7) : addDays(today, -365);
+    let totals;
+    try {
+      totals = await this.provider.getDailyTotals(from, today);
+    } catch {
+      // e.g. Health is locked while the phone is locked. Keep the old sync time so the
+      // freshness rule kicks in instead of pretending we have data.
+      return;
+    }
+    const s = this.state.save!;
     const { history, changed } = reconcileTotals(s.steps, totals);
-    let next: StephonSave = { ...s, steps: history, lastSyncAt: new Date().toISOString() };
+    let next: StephonSave = {
+      ...s,
+      steps: history,
+      lastSyncAt: new Date().toISOString(),
+      health: s.stepSource === 'healthkit' ? { asked: true, imported: true } : s.health,
+    };
     this.setSave(next);
     if (changed.length === 0) return;
 
@@ -327,13 +384,14 @@ class GameStore {
   }
 
   addSteps(n: number) {
-    if (!this.state.save) return;
-    this.provider.addSteps(this.clock.today(), n);
+    if (!this.state.save || !this.sim) return;
+    this.sim.addSteps(this.clock.today(), n);
     void this.syncSteps();
   }
 
   toggleWalk() {
     if (this.walkTimer) return this.stopWalk();
+    if (!this.sim) return;
     this.set({ walking: true });
     let tick = 0;
     this.walkTimer = setInterval(() => {
@@ -350,9 +408,9 @@ class GameStore {
 
   /** Time travel: today becomes a recorded day (even at 0) and tomorrow starts. */
   nextDay() {
-    if (!this.state.save) return;
+    if (!this.state.save || !this.sim) return;
     this.stopWalk();
-    this.provider.touchDay(this.clock.today());
+    this.sim.touchDay(this.clock.today());
     void this.syncSteps().then(() => {
       const s = this.state.save!;
       this.clock.dayOffset += 1;
@@ -366,7 +424,8 @@ class GameStore {
   }
 
   seedHistory() {
-    this.provider.seedHistory(this.clock.today(), 400);
+    if (!this.sim) return;
+    this.sim.seedHistory(this.clock.today(), 400);
     void this.syncSteps();
     this.toast('Added a year of history');
   }
@@ -374,7 +433,7 @@ class GameStore {
   /** Simulate the phone not syncing (stale data) to test the freshness rule. */
   toggleOffline() {
     const s = this.state.save;
-    if (!s) return;
+    if (!s || !this.sim) return;
     const offline = !s.sim.offline;
     const lastSyncAt = offline ? new Date(Date.now() - 4 * 3600_000).toISOString() : new Date().toISOString();
     this.setSave({ ...s, sim: { ...s.sim, offline }, lastSyncAt });
@@ -449,7 +508,10 @@ class GameStore {
     this.stopWalk();
     await this.repo.clear();
     this.clock.dayOffset = 0;
-    this.provider = new SimulatedStepProvider();
+    this.unsubscribeProvider?.();
+    this.unsubscribeProvider = null;
+    this.sim = new SimulatedStepProvider();
+    this.provider = this.sim;
     this.recent = [];
     this.set({ save: null, screen: 'auth', tab: 'stephon', welcome: null, remark: null, today: this.clock.today() });
   }

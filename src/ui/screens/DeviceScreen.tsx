@@ -4,7 +4,6 @@ import { game, useGame } from '../../game/store';
 import { Device } from '../device/Device';
 import { fmt } from '../format';
 
-const SIM_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_SIMULATED_STEPS === 'true';
 
 export function DeviceScreen() {
   const { save, today, remark } = useGame();
@@ -17,9 +16,26 @@ export function DeviceScreen() {
   const steps = save.steps[today] ?? 0;
   const mp = moodProgress(steps);
   const goal = save.settings.dailyGoal;
+  const simulated = save.stepSource === 'simulated';
+  const needsHealth = save.stepSource === 'healthkit' && !save.health?.asked;
+  const noHealthData = save.stepSource === 'healthkit' && save.health?.imported && Object.keys(save.steps).length === 0;
 
   return (
     <div className="screen device-screen">
+      {needsHealth && (
+        <section className="card health-card">
+          <h2 className="card-title">Connect Apple Health</h2>
+          <p className="fine">Stephon reads your daily step count from Apple Health. Only steps. Nothing else, ever.</p>
+          <button className="btn btn-hot" onClick={() => void game.connectHealth()}>Connect Apple Health</button>
+        </section>
+      )}
+      {noHealthData && (
+        <section className="card health-card">
+          <h2 className="card-title">No steps found</h2>
+          <p className="fine">If you said no to steps, turn them on in Settings → Health → Data Access & Devices → STEPHON. Then come back.</p>
+          <button className="btn" onClick={() => void game.syncSteps()}>Check again</button>
+        </section>
+      )}
       <Device />
 
       <section className="card progress-card">
@@ -46,8 +62,8 @@ export function DeviceScreen() {
         <div className="goal-bar"><span style={{ width: `${Math.min(1, steps / goal) * 100}%` }} /></div>
       </section>
 
-      {SIM_ENABLED && <SimPanel />}
-      {SIM_ENABLED && <WalkFab />}
+      {simulated && <SimPanel />}
+      {simulated && <WalkFab />}
     </div>
   );
 }

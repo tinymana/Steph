@@ -1,0 +1,13 @@
+{
+  "name": "stephon-healthkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "STEPHON's own Capacitor plugin: read-only daily step totals from Apple Health.",
+  "main": "index.js",
+  "capacitor": {
+    "ios": { "src": "ios" }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8"
+  }
+}

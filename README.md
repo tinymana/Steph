@@ -27,6 +27,10 @@ buttons **A** talk, **B** poke, **C** rest day.
 | `npm run build:preview` | Single self-contained `index.html` demo → `dist-preview/` |
 | `npx vite-node scripts/export-voice-script.ts` | Regenerate `docs/VOICE_SCRIPT.csv` |
 
+### Run on an iPhone
+See [docs/IOS_SETUP.md](docs/IOS_SETUP.md): `npm install && npm run ios`, pick your team in Xcode, press Run.
+Inside the iOS app Stephon reads real steps from Apple Health; in a browser steps are simulated.
+
 ### Voice lines (ElevenLabs or similar)
 `docs/VOICE_SCRIPT.csv` lists every line without live numbers, with an ID,
 mood, step range and delivery note. Save each recording as

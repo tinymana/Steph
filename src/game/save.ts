@@ -30,15 +30,22 @@ export interface StephonSave {
   peakTier: Record<LocalDate, number>;
   /** What Stephon would have sent as push notifications (in-app inbox preview). */
   inbox: InboxItem[];
+  /** Apple Health connection state (iOS app only). */
+  health?: { asked: boolean; imported: boolean };
 }
 
-export function newSave(username: string, today: LocalDate, account?: Partial<StephonSave['account']>): StephonSave {
+export function newSave(
+  username: string,
+  today: LocalDate,
+  account?: Partial<StephonSave['account']>,
+  stepSource: StepSource = 'simulated',
+): StephonSave {
   return {
     app: 'stephon',
     version: 1,
     createdAt: new Date().toISOString(),
     account: { kind: 'guest', username, ...account },
-    stepSource: 'simulated',
+    stepSource,
     steps: {},
     settings: { dailyGoal: 10_000, intensity: 'standard', muted: false, shell: 'original_yellow' },
     restDays: [],
@@ -47,6 +54,7 @@ export function newSave(username: string, today: LocalDate, account?: Partial<St
     lastOpenedOn: today,
     peakTier: {},
     inbox: [],
+    health: { asked: false, imported: false },
   };
 }
 
