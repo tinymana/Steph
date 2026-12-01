@@ -33,12 +33,14 @@ transform through all eight moods. ✔
 
 ## 💬 Phase 4 — Stephon messages (push + in-app chat + email)
 - Push (APNs) with category opt-ins; in-app chat in TEXTS (Claude, server-side)
+- Nag mode: Off / Normal / Relentless with snooze (D-23)
 - Email reviews (weekly/monthly/annual) and Wrapped
 - Eligibility gate, quiet hours, rest/vacation/pause, caps, dedupe, budget kill switch
 - *Later, if approved:* real SMS via Twilio (`SMS_ARCHITECTURE.md`)
 
 ## 🏆 Phase 5 — Multiplayer
 - Accounts live, private leagues, codes, global opt-in boards, competitive ranks, leaderboard pushes, integrity policy
+- Challenge friends: invite links, contacts matching (opt-in), duels, races, league challenges, Stephon trash talk (D-21, D-22)
 
 ## 🕶️ Phase 6 — Progression
 - Hall of Chad, cosmetic inventory, device customization, performance reviews, shareable graphics, Stephon Wrapped

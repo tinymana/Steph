@@ -13,6 +13,9 @@
 | Preferences | Intensity, quiet hours, rest | `messaging_prefs` | Until deletion |
 | Purchases / entitlements | Pro features | `entitlements` | Per tax law |
 
+| Contacts the player picks (only if they use "Find friends") | Match friends | Processed in memory, **not stored**; only resulting friend links are kept | — |
+| Discoverability setting + verified phone/email | Let friends find you | `profiles` | Until changed |
+
 **Never collected:** location, routes, GPS, contacts, heart rate, weight, any
 HealthKit type other than step count, advertising IDs.
 

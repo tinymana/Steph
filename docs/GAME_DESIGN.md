@@ -178,6 +178,50 @@ stats. Optional leaderboard-change texts.
 
 ---
 
+### 9.1 Contacts & challenges **[REQUESTED 2026-11-30 — design proposed, see D-21, D-22]**
+
+**Finding friends from your phone's contacts**
+- **Invite link (default, no permissions):** "Challenge a friend" opens the iOS
+  share sheet with a link + six-digit code. Friend installs, taps the link, and is
+  in your league/challenge. Nothing is uploaded.
+- **Find friends in contacts (opt-in):** uses Apple's contact picker, so the player
+  chooses which contacts to share (iOS limited access). Phone numbers/emails are
+  normalized and checked against STEPHON users who chose to be **discoverable**;
+  matches show as "Dave is on STEPHON — challenge him?". The address book is never
+  stored; unmatched entries are discarded immediately.
+- STEPHON never texts or emails a contact by itself. Invites are always sent by the
+  player from their own share sheet.
+
+**Challenges**
+| Type | Example | Length |
+|---|---|---|
+| Duel (1v1) | "Most steps today" / "this weekend" / "this week" | day, weekend, week |
+| Race | "First to 50,000 steps" | until someone wins (max 14 days) |
+| League challenge | Whole league, weekly winner | week |
+| Co-op (Phase 6) | "Together: 200,000 steps this week" | week |
+
+- Verified steps only (no simulated, flagged days excluded).
+- Live standings on a challenge card; Stephon trash-talks via push:
+  "Dave is 2,140 steps ahead. Dave." / "You're winning. Don't get comfortable."
+- Winner gets a Hall of Chad trophy (Duel Champion, Race Winner, League Champion).
+- Rest days don't forfeit a duel; they just don't add steps.
+
+### 9.2 Nag mode **[REQUESTED 2026-11-30 — proposed, see D-23]**
+
+When you're behind, Stephon keeps reminding you. Opt-in levels:
+
+| Level | Behaviour |
+|---|---|
+| Off | No activity nudges (milestones only) |
+| Normal (default) | Up to 2 nudges/day when behind pace |
+| Relentless | When behind pace, a nudge about every 2 waking hours (max 6/day), escalating in tone |
+
+"Behind pace" = today's steps below the share of your goal expected by this hour
+(e.g. < 40% of goal at 2 pm). Every nudge has a one-tap **"Shut up, Stephon"**
+snooze (silences him until tomorrow). Nags never fire in quiet hours, on rest/
+vacation days, on stale data, or after he's been told you're sick or injured.
+The in-app device also shows his nag lines whenever you open it while behind.
+
 ## 10. Hall of Chad (Phase 6)
 
 Permanent trophies; never lost.

@@ -104,6 +104,24 @@ The GigaChad meme is based on real photographs of a real person. Use "Chad" as
 a generic archetype in copy (approved names like "Ascended Chad" are fine), but
 avoid the word "GigaChad" in marketing and never reference the source images.
 
+### 🔴 D-21 · Contacts: how friends find each other *(before Phase 5)*
+Requested: connect with phone contacts to challenge them. **Proposed:** invite
+link via share sheet by default; optional "Find friends in contacts" using iOS's
+limited contact picker, matching only users who opted to be discoverable. Being
+discoverable by phone number requires verifying the number (one SMS code — small
+per-verification cost) or matching by email instead (free). Never store address
+books; never message contacts automatically (spam/consent rules and App Review).
+
+### 🟡 D-22 · Challenge types
+Proposed launch set: 1v1 duels (day / weekend / week), races (first to N steps),
+weekly league challenges. Co-op challenges later.
+
+### 🟡 D-23 · Nag mode ("Stephon constantly reminds you")
+Requested by creative director. Conflicts with the brief's caps (1–3 pushes/day)
+and push-fatigue risk (R-08). **Proposed:** opt-in "Relentless" level (≈ every 2
+waking hours when behind pace, max 6/day) with a one-tap snooze; default stays
+Normal (2/day). Quiet hours, rest days, stale data and illness overrides always win.
+
 ## Risks
 
 | # | Risk | Mitigation |
@@ -118,8 +136,11 @@ avoid the word "GigaChad" in marketing and never reference the source images.
 | R-08 | Push fatigue → notifications disabled | Frequency setting, daily caps, quiet hours, categories |
 | R-09 | Supabase adapter untested against a live project | Migrations verified locally; smoke test when a project exists |
 | R-10 | Profanity in push previews visible to others | D-04, D-05 |
+| R-11 | Contact data is sensitive; address-book uploads are a privacy and App Review risk | D-21: limited picker, match-and-discard, opt-in discoverability |
+| R-12 | Relentless nagging drives uninstalls or notification shut-off | D-23: opt-in, snooze, hard daily cap |
 
 ## Change log
 - 2026-11-30 — STEPHON brief adopted; STEPPAH work superseded (domain/stats code reused).
 - 2026-11-30 — A-12 channel decision: push + in-app chat, email for reviews/Wrapped.
 - 2026-11-30 — A-13 9:16 title art supplied.
+- 2026-12-01 — Requested: contacts + challenges (D-21, D-22) and nag mode (D-23).
