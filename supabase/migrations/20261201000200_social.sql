@@ -1,10 +1,9 @@
--- STEPPAH · migration 0002 · social: friends, leagues, invite codes, leaderboards
--- Phase 3. Leaderboards read ONLY public.verified_daily (never simulated data)
--- and return aggregates, never per-day rows or any location.
+-- STEPHON · migration 0002 · social: friends, private leagues, invite codes, leaderboards
+-- Phase 5. Leaderboards read ONLY verified activity (public.daily_steps, never
+-- simulated data) and return aggregates — never per-day rows, phone numbers or location.
 
 create type public.friendship_status as enum ('pending', 'accepted', 'blocked');
-create type public.league_kind as enum ('friends', 'family');
-create type public.league_role as enum ('owner', 'guardian', 'member');
+create type public.league_role as enum ('owner', 'member');
 
 -- ---------------------------------------------------------------- friendships
 create table public.friendships (
@@ -31,7 +30,6 @@ create policy friendships_delete_party on public.friendships
 create table public.leagues (
   id               uuid primary key default gen_random_uuid(),
   name             text not null check (char_length(name) between 1 and 30),
-  kind             public.league_kind not null default 'friends',
   invite_code      char(6) not null unique check (invite_code ~ '^[0-9]{6}$'),
   owner_id         uuid not null references public.profiles (id) on delete cascade,
   max_members      smallint not null default 50 check (max_members between 2 and 200),
@@ -106,7 +104,7 @@ begin
 end;
 $$;
 
-create or replace function public.create_league(p_name text, p_kind public.league_kind)
+create or replace function public.create_league(p_name text)
 returns public.leagues
 language plpgsql
 security definer
@@ -116,8 +114,8 @@ declare
   l public.leagues;
 begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
-  insert into leagues (name, kind, invite_code, owner_id)
-    values (p_name, p_kind, generate_invite_code(), auth.uid())
+  insert into leagues (name, invite_code, owner_id)
+    values (p_name, generate_invite_code(), auth.uid())
     returning * into l;
   insert into league_members (league_id, user_id, role) values (l.id, auth.uid(), 'owner');
   return l;
@@ -181,27 +179,20 @@ begin
 end;
 $$;
 
-revoke all on function public.create_league(text, public.league_kind) from public, anon;
+revoke all on function public.create_league(text) from public, anon;
 revoke all on function public.rotate_invite_code(uuid) from public, anon;
 revoke all on function public.join_league(text) from public, anon;
-grant execute on function public.create_league(text, public.league_kind) to authenticated;
+grant execute on function public.create_league(text) to authenticated;
 grant execute on function public.rotate_invite_code(uuid) to authenticated;
 grant execute on function public.join_league(text) to authenticated;
 
 -- ---------------------------------------------------------------- leaderboards
--- Security-definer functions bypass RLS, so they read this owner-privileged
--- view; it is not granted to clients.
-create view public.verified_step_days_all as
-  select user_id, local_date, max(steps) as steps
-  from public.verified_step_days
-  group by user_id, local_date;
-revoke all on public.verified_step_days_all from public, anon, authenticated;
-
 -- p_scope:  'global' | 'league'
--- p_period: 'week' | 'month' | 'year' | 'lifetime' | 'daily_avg'
--- Weeks are ISO (Monday start) so everyone competes over the same days.
--- Global boards include only opted-in, non-private, non-child accounts.
--- League boards include every member (joining a league is the consent).
+-- p_period: 'week' | 'month' | 'year' | 'lifetime' | 'daily_avg' | 'improvement' | 'consistency'
+--   daily_avg   = average of the last 28 completed days with data
+--   improvement = this week's average vs the previous 4 weeks' average (%)
+--   consistency = days with >= 7,500 steps in the last 28 completed days
+-- Global boards: opted-in, public profiles only. League boards: members (joining = consent).
 create or replace function public.get_leaderboard(
   p_scope   text,
   p_period  text,
@@ -210,19 +201,14 @@ create or replace function public.get_leaderboard(
   p_limit   integer default 100
 )
 returns table (
-  rank          bigint,
-  user_id       uuid,
-  username      text,
-  species_id    text,
-  gotchi_name   text,
-  mood          text,
-  value         bigint
+  rank         bigint,
+  user_id      uuid,
+  username     text,
+  avatar_mood  text,      -- Stephon tier face for today's steps
+  walker_rank  text,      -- competitive rank from 28-day average
+  value        numeric
 )
-language plpgsql
-stable
-security definer
-set search_path = public
-as $$
+language plpgsql stable security definer set search_path = public as $$
 declare
   v_from date;
   v_to   date;
@@ -231,57 +217,62 @@ begin
   if p_scope = 'league' and not is_league_member(p_league) then
     raise exception 'not a member of this league';
   end if;
+  if p_period not in ('week', 'month', 'year', 'lifetime', 'daily_avg', 'improvement', 'consistency') then
+    raise exception 'unknown period %', p_period;
+  end if;
 
-  case p_period
-    when 'week'      then v_from := date_trunc('week',  p_anchor)::date; v_to := v_from + 6;
-    when 'month'     then v_from := date_trunc('month', p_anchor)::date;
-                          v_to := (date_trunc('month', p_anchor) + interval '1 month - 1 day')::date;
-    when 'year'      then v_from := date_trunc('year',  p_anchor)::date;
-                          v_to := (date_trunc('year',  p_anchor) + interval '1 year - 1 day')::date;
-    when 'daily_avg' then v_from := p_anchor - 30; v_to := p_anchor - 1;   -- last 30 completed days
-    when 'lifetime'  then v_from := date '2000-01-01'; v_to := p_anchor;
-    else raise exception 'unknown period %', p_period;
-  end case;
+  v_from := case p_period
+    when 'week'  then date_trunc('week',  p_anchor)::date
+    when 'month' then date_trunc('month', p_anchor)::date
+    when 'year'  then date_trunc('year',  p_anchor)::date
+    when 'lifetime' then date '2000-01-01'
+    else p_anchor - 28 end;
+  v_to := case p_period
+    when 'week'  then date_trunc('week', p_anchor)::date + 6
+    when 'month' then (date_trunc('month', p_anchor) + interval '1 month - 1 day')::date
+    when 'year'  then (date_trunc('year', p_anchor) + interval '1 year - 1 day')::date
+    when 'lifetime' then p_anchor
+    else p_anchor - 1 end;
 
   return query
   with eligible as (
-    select p.id, p.username
-    from profiles p
-    where (
-      p_scope = 'global'
-      and p.leaderboard_opt_in
-      and p.visibility <> 'private'
-      and p.age_band <> 'under_13'
-    ) or (
-      p_scope = 'league'
-      and exists (select 1 from league_members m where m.league_id = p_league and m.user_id = p.id)
-    )
+    select p.id, p.username from profiles p
+    where (p_scope = 'global' and p.leaderboard_opt_in and p.visibility = 'public')
+       or (p_scope = 'league' and exists (
+             select 1 from league_members m where m.league_id = p_league and m.user_id = p.id))
   ),
-  totals as (
+  stats as (
     select e.id, e.username,
-           case when p_period = 'daily_avg'
-                then coalesce(round(avg(vd.steps)), 0)::bigint
-                else coalesce(sum(vd.steps), 0)::bigint end as v
+      coalesce(sum(ds.steps) filter (where ds.local_date between v_from and v_to), 0)::numeric as period_total,
+      round(avg(ds.steps) filter (where ds.local_date between p_anchor - 28 and p_anchor - 1))::integer as avg28,
+      count(*) filter (where ds.local_date between p_anchor - 28 and p_anchor - 1 and ds.steps >= 7500) as consistent_days,
+      avg(ds.steps) filter (where ds.local_date between date_trunc('week', p_anchor)::date and p_anchor - 1) as this_week_avg,
+      avg(ds.steps) filter (where ds.local_date between date_trunc('week', p_anchor)::date - 28
+                                               and date_trunc('week', p_anchor)::date - 1) as prev4_avg,
+      max(ds.steps) filter (where ds.local_date = p_anchor) as today_steps
     from eligible e
-    left join verified_step_days_all vd
-      on vd.user_id = e.id and vd.local_date between v_from and v_to
+    left join daily_steps ds on ds.user_id = e.id
     group by e.id, e.username
   ),
-  today as (
-    select vd.user_id, vd.steps from verified_step_days_all vd where vd.local_date = p_anchor
+  valued as (
+    select s.*, case p_period
+      when 'daily_avg'   then coalesce(s.avg28, 0)::numeric
+      when 'consistency' then s.consistent_days::numeric
+      when 'improvement' then case when coalesce(s.prev4_avg, 0) > 0
+                                   then round(100 * (s.this_week_avg - s.prev4_avg) / s.prev4_avg, 1) end
+      else s.period_total end as v
+    from stats s
   )
-  select rank() over (order by t.v desc),
-         t.id, t.username, g.species_id, g.name,
-         mood_for_steps(coalesce(td.steps, 0)),
-         t.v
-  from totals t
-  left join gotchis g on g.owner_id = t.id and g.is_active
-  left join today td on td.user_id = t.id
-  order by t.v desc
+  select rank() over (order by v.v desc nulls last), v.id, v.username,
+         mood_for_steps(coalesce(v.today_steps, 0)),
+         rank_for_average(coalesce(v.avg28, 0)),
+         v.v
+  from valued v
+  where v.v is not null
+  order by v.v desc
   limit least(p_limit, 500);
 end;
 $$;
-
 
 revoke all on function public.get_leaderboard(text, text, uuid, date, integer) from public, anon;
 grant execute on function public.get_leaderboard(text, text, uuid, date, integer) to authenticated;

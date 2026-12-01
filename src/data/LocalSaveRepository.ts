@@ -1,4 +1,4 @@
-import { migrateSave, type GameSave } from '../game/save';
+import { migrateSave, type StephonSave } from '../game/save';
 import type { SaveRepository } from './SaveRepository';
 
 /**
@@ -9,9 +9,9 @@ export class LocalSaveRepository implements SaveRepository {
   readonly kind = 'local' as const;
   private memory: string | null = null;
 
-  constructor(private key = 'steppah.save.v1') {}
+  constructor(private key = 'stephon.save.v1') {}
 
-  async load(): Promise<GameSave | null> {
+  async load(): Promise<StephonSave | null> {
     let raw: string | null = this.memory;
     try {
       raw = localStorage.getItem(this.key) ?? raw;
@@ -26,7 +26,7 @@ export class LocalSaveRepository implements SaveRepository {
     }
   }
 
-  async save(save: GameSave): Promise<void> {
+  async save(save: StephonSave): Promise<void> {
     const raw = JSON.stringify(save);
     this.memory = raw;
     try {
@@ -47,7 +47,7 @@ export class LocalSaveRepository implements SaveRepository {
 
   static hasStorage(): boolean {
     try {
-      const k = '__steppah_probe__';
+      const k = '__stephon_probe__';
       localStorage.setItem(k, '1');
       localStorage.removeItem(k);
       return true;

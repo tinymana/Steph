@@ -1,103 +1,76 @@
-# STEPPAH — Asset Requirements
+# STEPHON — Asset Requirements
 
-**Direction:** original, expressive 32-bit-era pixel art (late-1990s handheld
-warmth + modern cozy games). Rounded creatures, oversized eyes, soft pastel
-environments, richly detailed miniature rooms, smooth sprite animation,
-colourful particles, charming retro SFX, clean modern UI. Portrait first,
-iPhone and iPad.
+**Direction:** an authentic late-1990s virtual-pet device with a monochrome
+green LCD; Stephon's exaggerated, original face is the star. Surrounding
+screens are a premium modern fitness app with retro accents. No cute pastels,
+no collectible animals, no children's aesthetics. **Original fictional
+character** — no photographs, celebrity likenesses or meme source images.
 
 Everything in the current build marked **PLACEHOLDER** is programmer art drawn
-in code and must be replaced.
+in code.
 
-## 1. Technical specs
+## 1. Character consistency rules
+- One character in every asset: same hairline/quiff, brow shape, nose, ear
+  position, cleft chin. Expressions change brows, eyes, mouth; tiers change jaw,
+  cheekbones, neck.
+- Fixed facial anchor points on every sprite (eye line, nose tip, mouth line,
+  chin) so overlays (sunglasses, mustache, sweatband) align across tiers.
 
+## 2. LCD specs
 | Item | Spec |
 |---|---|
-| Creature base canvas | 32×32 px (baby), 48×48 px (teen/adult) |
-| Scale | Integer only (×4 phone, ×6 iPad); nearest-neighbour |
-| Palette | ≤ 32 colours per creature; shared master palette (pastel + accent) |
-| Format | PNG sprite sheets + JSON frame data (Aseprite export preferred) |
-| Frame rate | 8–12 fps for idles, 12–16 fps for celebrations |
-| Room canvas | 160×144 px logical (Game Boy Color-ish ratio, letterboxed) or 180×240 portrait — **decision for art lead** |
-| UI | Vector/HTML UI with pixel accents; body text in a readable sans |
-| Fonts | Pixel display font (current placeholder: *Pixelify Sans*, OFL) + system sans for body |
+| LCD logical grid | 64 × 48 px (head and shoulders), 1-bit (on/off) |
+| Palette | LCD ground `#a7bd8a`, on-pixel `#1d2a17`, ghost/off-pixel 8% |
+| Status row | 64 × 6 px icon strip (battery, sync, rest, alert) |
+| Scale | Integer only (×4 phone, ×6 iPad) |
+| Frame rate | 6–10 fps idles; 12 fps milestones |
+| Format | PNG sprite sheets (1-bit) + JSON frame data (Aseprite export) |
 
-## 2. Creatures
-
-For **each species** (7 now, architecture for 50+):
-
-| Asset | Frames | Notes |
-|---|---|---|
-| Idle per mood ×8 | 4–6 each | Sleepy, Bored, Content, Happy, Excited, Ecstatic, Supercharged, Bliss |
-| Face/expression layer per mood ×8 | 1–2 | Can be a separate layer over the body |
-| Blink | 3 | Shared timing |
-| Pet/tap reaction | 6 | Hearts |
-| Walk cycle | 6 | Exploration (Phase 6) |
-| Evolution ceremony | 12–20 | Silhouette morph |
-| Silhouette | 1 | Collection book |
-| Portrait icon | 1 (24×24) | Leaderboards, collection |
-
-Wearable anchor points (head, body) per frame for hats and clothing.
-
-### Starter list (placeholder names, see `DECISIONS.md` D-07)
-Nubbin (starter) → Strollby, Dashling, Dozebud, Sunnub, Moonub, Wanderleaf.
-
-## 3. Egg
-- Idle wobble (3 intensities), sparkle, crack stage 1, crack stage 2, light leak,
-  hatch burst (10–14 frames), shell fragments.
-- Rare egg variants (Phase 6).
-
-## 4. Mood environment and effects
-
-| Mood | Window/sky | Particles | Special |
-|---|---|---|---|
-| Sleepy | Night blue, moon | *Zzz* | Dim lamp glow |
-| Bored | Overcast grey | Dust motes | — |
-| Content | Morning blue | Small birds | — |
-| Happy | Bright blue, sun | Hearts | — |
-| Excited | Warm peach | Music notes | — |
-| Ecstatic | Sunset orange | Stars | — |
-| Supercharged | Gold | Gold sparks | **Golden aura** loop (8 frames) |
-| Gotchi Bliss | Rainbow gradient | Confetti, rainbow sparkles | **Rainbow aura** + **legendary celebration** (2–3 s, full screen) |
-
-## 5. Habitat
-- Starter room: wall, floor, window, rug, bed, lamp.
-- Furniture tiles on a grid with 3/4 top-down perspective, 2 rotations where useful.
-- Phase 4 catalogue target at launch: 40 furniture, 12 wallpapers, 12 floors,
-  15 hats, 15 clothing, 10 toys, 20 decorations, 3 extra habitats.
-
-## 6. UI
-- App icon (1024 master + iOS sizes), splash screen.
-- Tab bar icons ×6 (HOME, ACTIVITY, EXPLORE, SHOP, FRIENDS, COLLECTION), active/inactive.
-- Gotchi Coin icon (16 and 32 px), step/footprint icon, mood badges ×8.
-- Milestone badges (lifetime ×9, daily ×4, streak ×3).
-- Buttons, panels, cards with pixel borders (9-slice).
-
-## 7. Title / key art
-- **Current:** STEPPAH key art (v2) supplied by the creative director, shown
-  whole on the title screen with a live glow pulsing over the baked-in PRESS
-  START button. On tall phones it is letterboxed on a matching sky/bench
-  gradient; a taller (9:19.5) version would fill the screen.
-- **Final needs:** layered version (sky, mountains, trees, bench props, logo,
-  "PRESS START" separate) for parallax and a pulsing button; logo as a
-  standalone asset; localization-safe (no baked-in text).
-- ⚠️ Review the handheld device silhouette in the key art for similarity to
-  Bandai's Tamagotchi device shape (see `DECISIONS.md` R-04).
-
-## 8. Audio (current placeholders are synthesized in code with WebAudio)
-| Cue | Notes |
+## 3. Sprites per tier (×8 tiers)
+| Asset | Frames |
 |---|---|
-| Mood stingers ×8 | 0.5–1.5 s, chip-style |
-| Tier-up jingle | Plays on crossing a mood boundary |
-| Bliss legendary fanfare | 3 s |
-| Egg wobble, crack ×2, hatch | |
-| UI tap, tab switch, coin earn, purchase, error | |
-| Ambient loops per habitat | Optional, Phase 4 |
-| Music: title theme, home theme | Phase 4+ |
+| Primary mood portrait | 1 (also used for avatars, marketing, contact image) |
+| Expression set: neutral, blink, eyes left, eyes right, brow raise, eye roll, smirk, laugh, disgust | 1–3 each |
+| Idles: roll eyes, raise eyebrow, shake head, flex jaw, put on sunglasses, look away, smirk, laugh at player, admire reflection | 4–10 each |
+| Tap reaction | 6 |
+| Milestone (tier-up) animation | 12–20 |
 
-All audio respects a global mute toggle and the device silent switch.
+Tier builds: **Disgusted** (narrow jaw) → … → **Superior** (sunglasses, huge
+jaw, cheekbones) → **Ascended Chad** (Greek-god: laurel, heroic chin, animated
+LCD aura of radiating segments).
 
-## 9. Accessibility
-- Never rely on colour alone for mood (face + label + icon).
-- Reduced-motion variants: no spinning/flashing; aura becomes a static glow.
-- Minimum touch target 44×44 pt.
+## 4. Device
+- Shell art for 8 editions: Original Yellow, Atomic Purple, Transparent Green
+  (see-through with visible PCB), Matte Black, Chrome, Neon Orange, Retro Sports
+  Edition (stripes + number), Gold Championship Edition (engraved).
+- Physical buttons (normal + pressed), keyring loop, lanyard, speaker grille,
+  brand plate "STEPHON".
+- ⚠ The supplied key art shows an **egg-shaped yellow keychain with three round
+  buttons**. That silhouette is strongly associated with Bandai's Tamagotchi.
+  The in-app device uses an **original rounded-square silhouette with pill
+  buttons**; recommend matching the marketing art before launch (D-18).
+
+## 5. Cosmetic overlays (LCD 1-bit, aligned to anchors)
+Aviators, wraparound sport shades, mullet, mustache, beard, gold chain,
+sweatband, tracksuit collar, retro workout accessories (headphones, whistle).
+
+## 6. Branding & marketing
+| Asset | Notes |
+|---|---|
+| Title screen | **Supplied:** 9:16 key art (941×1672) — used now with a live glow over PRESS START. Also supplied: 16:9 version for iPad/landscape/store. Final: layered version for parallax, logo separate |
+| Standalone STEPHON logo | Transparent PNG + SVG, light/dark |
+| App icon | 1024 master; Stephon LCD face on shell |
+| Messaging avatar | Square portrait for push/email sender image (Superior tier) |
+| Achievement icons | Hall of Chad trophies (~30), 1-bit + color variants |
+| Rank badges | 7 competitive ranks |
+| Share templates | Story 9:16 + square: daily roast, weekly review, Wrapped (no phone/email/location) |
+
+## 7. Audio (placeholder: WebAudio chiptune in code)
+Per-tier stinger ×8, tier-up jingle, Ascended fanfare, tap blip, button clicks,
+eye-roll "boing", jaw-flex "crack", sunglasses "cha-ching", laugh (chiptune),
+notification sound (custom APNs sound ≤ 30 s).
+
+## 8. Accessibility
+- Mood always shown as text too (never face-only).
+- Reduced motion: idles become still frames; aura static.
+- 44 pt targets; segmented digits have accessible labels.

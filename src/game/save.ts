@@ -1,81 +1,59 @@
-import type { CoinHighWater } from '../domain/coins';
-import type { EggBaseline } from '../domain/hatch';
-import { STARTER_SPECIES_ID } from '../domain/species';
+import type { Intensity } from '../domain/dialogue/pools';
 import type { LocalDate, StepHistory, StepSource } from '../domain/types';
 
-export const SAVE_VERSION = 1;
+export type ShellId =
+  | 'original_yellow' | 'atomic_purple' | 'transparent_green' | 'matte_black'
+  | 'chrome' | 'neon_orange' | 'retro_sports' | 'gold_championship';
 
-export interface GameSave {
-  version: typeof SAVE_VERSION;
+export interface InboxItem {
+  id: string;
+  at: string; // ISO
+  kind: 'milestone' | 'goal' | 'record' | 'morning' | 'rest';
+  body: string;
+  lineId?: string;
+}
+
+export interface StephonSave {
+  app: 'stephon';
+  version: 1;
   createdAt: string;
-  account: {
-    kind: 'guest' | 'cloud';
-    username: string;
-    userId?: string;
-    email?: string;
-  };
-  gotchi: {
-    id: string;
-    speciesId: string;
-    name: string | null;
-    stage: 'egg' | 'baby';
-    eggReceivedAt: string;
-    eggBaseline: EggBaseline;
-    hatchedOn: LocalDate | null;
-    genetics: { seed: number };
-  };
+  account: { kind: 'guest' | 'cloud'; username: string; userId?: string; email?: string };
   stepSource: StepSource;
   /** Cache of the active provider's daily totals. */
   steps: StepHistory;
-  coinHighWater: CoinHighWater;
-  coinsSpent: number;
-  settings: { dailyGoal: number; muted: boolean };
-  sim: { dayOffset: number };
+  settings: { dailyGoal: number; intensity: Intensity; muted: boolean; shell: ShellId };
+  restDays: LocalDate[];
+  sim: { dayOffset: number; offline: boolean };
+  lastSyncAt: string;
   lastOpenedOn: LocalDate | null;
-  lastBlissOn: LocalDate | null;
+  /** Highest tier reached per day, so each milestone animation plays once a day. */
+  peakTier: Record<LocalDate, number>;
+  /** What Stephon would have sent as push notifications (in-app inbox preview). */
+  inbox: InboxItem[];
 }
 
-function uuid(): string {
-  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16));
-}
-
-export function newSave(opts: {
-  username: string;
-  today: LocalDate;
-  stepsSoFarToday: number;
-  account?: Partial<GameSave['account']>;
-}): GameSave {
+export function newSave(username: string, today: LocalDate, account?: Partial<StephonSave['account']>): StephonSave {
   return {
-    version: SAVE_VERSION,
+    app: 'stephon',
+    version: 1,
     createdAt: new Date().toISOString(),
-    account: { kind: 'guest', username: opts.username, ...opts.account },
-    gotchi: {
-      id: uuid(),
-      speciesId: STARTER_SPECIES_ID,
-      name: null,
-      stage: 'egg',
-      eggReceivedAt: new Date().toISOString(),
-      eggBaseline: { date: opts.today, steps: opts.stepsSoFarToday },
-      hatchedOn: null,
-      genetics: { seed: Math.floor(Math.random() * 1e9) },
-    },
+    account: { kind: 'guest', username, ...account },
     stepSource: 'simulated',
     steps: {},
-    coinHighWater: {},
-    coinsSpent: 0,
-    settings: { dailyGoal: 7500, muted: false },
-    sim: { dayOffset: 0 },
-    lastOpenedOn: opts.today,
-    lastBlissOn: null,
+    settings: { dailyGoal: 10_000, intensity: 'standard', muted: false, shell: 'original_yellow' },
+    restDays: [],
+    sim: { dayOffset: 0, offline: false },
+    lastSyncAt: new Date().toISOString(),
+    lastOpenedOn: today,
+    peakTier: {},
+    inbox: [],
   };
 }
 
-/** Upgrade older saves. Add a case per version bump; never drop player data. */
-export function migrateSave(raw: unknown): GameSave | null {
+/** Upgrade older saves; never drop player data. */
+export function migrateSave(raw: unknown): StephonSave | null {
   if (!raw || typeof raw !== 'object') return null;
-  const s = raw as Partial<GameSave>;
-  if (s.version === SAVE_VERSION && s.gotchi && s.account) return s as GameSave;
+  const s = raw as Partial<StephonSave>;
+  if (s.app === 'stephon' && s.version === 1 && s.account && s.settings) return s as StephonSave;
   return null;
 }

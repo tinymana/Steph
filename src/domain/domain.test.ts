@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, diffDays, endOfMonth, startOfWeek, eachDay } from './dates';
 import { moodForSteps, moodProgress, MOOD_TIERS } from './mood';
-import { hatchProgress, stepsSinceBaseline } from './hatch';
-import { coinBalance, coinsEarned, updateHighWater } from './coins';
 import { bestDay, bestWeek, goalStreak, lifetimeTotal, monthlyTotals, periodStats } from './stats';
-import { evaluateMilestones } from './milestones';
 
 describe('dates', () => {
   it('handles month/leap boundaries', () => {
@@ -22,64 +19,19 @@ describe('dates', () => {
   });
 });
 
-describe('mood tiers (approved)', () => {
+describe('Stephon mood tiers (approved)', () => {
   const cases: [number, string][] = [
-    [0, 'sleepy'], [999, 'sleepy'], [1000, 'bored'], [2499, 'bored'], [2500, 'content'],
-    [4999, 'content'], [5000, 'happy'], [7499, 'happy'], [7500, 'excited'], [9999, 'excited'],
-    [10000, 'ecstatic'], [14999, 'ecstatic'], [15000, 'supercharged'], [19999, 'supercharged'],
-    [20000, 'bliss'], [55000, 'bliss'],
+    [0, 'disgusted'], [999, 'disgusted'], [1000, 'angry'], [2499, 'angry'], [2500, 'unimpressed'],
+    [4999, 'unimpressed'], [5000, 'skeptical'], [7499, 'skeptical'], [7500, 'amused'], [9999, 'amused'],
+    [10000, 'smug'], [14999, 'smug'], [15000, 'superior'], [19999, 'superior'],
+    [20000, 'ascended'], [55000, 'ascended'],
   ];
   it.each(cases)('%i steps → %s', (steps, id) => expect(moodForSteps(steps).id).toBe(id));
   it('has eight tiers', () => expect(MOOD_TIERS).toHaveLength(8));
-  it('caps daily happiness at 20,000', () => {
+  it('caps daily mood at 20,000', () => {
     expect(moodProgress(30000).dailyFraction).toBe(1);
-    expect(moodProgress(4000).next?.id).toBe('happy');
+    expect(moodProgress(4000).next?.id).toBe('skeptical');
     expect(moodProgress(4000).stepsToNext).toBe(1000);
-  });
-});
-
-describe('hatching', () => {
-  const baseline = { date: '2026-11-30', steps: 8000 };
-  it('counts only steps after the egg arrived', () => {
-    expect(stepsSinceBaseline({ '2026-11-30': 8200 }, baseline, '2026-11-30')).toBe(200);
-    expect(hatchProgress({ '2026-11-30': 8200 }, baseline, '2026-11-30').ready).toBe(false);
-  });
-  it('carries across days and ignores earlier days', () => {
-    const h = { '2026-11-29': 20000, '2026-11-30': 8300, '2026-12-01': 250 };
-    const p = hatchProgress(h, baseline, '2026-12-01');
-    expect(p.walked).toBe(500);
-    expect(p.ready).toBe(true);
-    expect(p.crackStage).toBe(3);
-  });
-  it('never goes negative if a provider revises the egg day down', () => {
-    expect(stepsSinceBaseline({ '2026-11-30': 7000 }, baseline, '2026-11-30')).toBe(0);
-  });
-});
-
-describe('coins', () => {
-  const baseline = { date: '2026-12-01', steps: 0 };
-  it('earns one coin per 100 steps with remainders carried', () => {
-    let hw = updateHighWater({}, { '2026-12-01': 99 }, baseline);
-    expect(coinsEarned(hw)).toBe(0);
-    hw = updateHighWater(hw, { '2026-12-01': 99, '2026-12-02': 1 }, baseline);
-    expect(coinsEarned(hw)).toBe(1);
-  });
-  it('never claws back after a downward revision', () => {
-    let hw = updateHighWater({}, { '2026-12-01': 5000 }, baseline);
-    hw = updateHighWater(hw, { '2026-12-01': 4000 }, baseline);
-    expect(coinsEarned(hw)).toBe(50);
-  });
-  it('is idempotent (no double import)', () => {
-    const h = { '2026-12-01': 1234 };
-    const hw = updateHighWater(updateHighWater({}, h, baseline), h, baseline);
-    expect(coinsEarned(hw)).toBe(12);
-  });
-  it('does not credit steps before the account baseline', () => {
-    const hw = updateHighWater({}, { '2026-11-20': 50000 }, baseline);
-    expect(coinsEarned(hw)).toBe(0);
-  });
-  it('subtracts spending', () => {
-    expect(coinBalance({ a: 1000 }, 3)).toBe(7);
   });
 });
 
@@ -134,17 +86,6 @@ describe('stats', () => {
   });
 });
 
-describe('milestones', () => {
-  it('records the date each milestone was first reached', () => {
-    const h = { '2026-12-01': 6000, '2026-12-02': 6000 };
-    const m = evaluateMilestones(h, 5000, '2026-12-02');
-    expect(m.find((x) => x.id === 'life_10000')?.achievedOn).toBe('2026-12-02');
-    expect(m.find((x) => x.id === 'day_5000')?.achievedOn).toBe('2026-12-01');
-    expect(m.find((x) => x.id === 'streak_3')?.achievedOn).toBeNull();
-    expect(m.find((x) => x.id === 'streak_3')?.current).toBe(2);
-  });
-});
-
 import { reconcileTotals } from './reconcile';
 describe('reconcile', () => {
   it('replaces revised days and ignores duplicates', () => {
@@ -162,5 +103,73 @@ describe('day state', () => {
     expect(dayState({}, '2026-12-03', '2026-12-03')).toBe('recorded');
     expect(dayState({}, '2026-12-02', '2026-12-03')).toBe('missing');
     expect(dayState({}, '2026-12-04', '2026-12-03')).toBe('future');
+  });
+});
+
+import { currentRank, rankForAverage } from './ranks';
+import { bigDayCounts, evaluateTrophies } from './trophies';
+describe('ranks and trophies', () => {
+  it('maps daily averages to approved ranks', () => {
+    expect(rankForAverage(0)).toBe('Couch Commander');
+    expect(rankForAverage(2500)).toBe('Casual Civilian');
+    expect(rankForAverage(7499)).toBe('Sidewalk Apprentice');
+    expect(rankForAverage(10000)).toBe('Alpha Walker');
+    expect(rankForAverage(19999)).toBe('Sigma Walker');
+    expect(rankForAverage(20000)).toBe('Supreme Chad');
+  });
+  it('needs 7 recorded days in the last 28 to rank', () => {
+    const h: Record<string, number> = {};
+    for (let i = 1; i <= 6; i++) h[addDays('2026-12-10', -i)] = 12000;
+    expect(currentRank(h, '2026-12-10').rank).toBeNull();
+    h[addDays('2026-12-10', -7)] = 12000;
+    expect(currentRank(h, '2026-12-10')).toMatchObject({ rank: 'Alpha Walker', average: 12000, days: 7 });
+  });
+  it('awards permanent lifetime trophies with dates', () => {
+    const t = evaluateTrophies({ '2026-12-01': 600, '2026-12-02': 9500 }, '2026-12-02');
+    expect(t.find((x) => x.id === 'baby_steps')?.earnedOn).toBe('2026-12-02');
+    expect(t.find((x) => x.id === 'neighborhood_menace')?.earnedOn).toBe('2026-12-02');
+    expect(t.find((x) => x.id === 'sidewalk_specialist')?.earnedOn).toBeNull();
+  });
+  it('counts big days', () => {
+    expect(bigDayCounts({ a: 10000, b: 15000, c: 21000, d: 9999 }, 'z')).toEqual({ k10: 3, k15: 2, k20: 1 });
+  });
+});
+
+import { ALL_LINES, pickLine, render } from './dialogue/engine';
+describe('dialogue engine', () => {
+  it('has unique line ids', () => {
+    expect(new Set(ALL_LINES.map((l) => l.id)).size).toBe(ALL_LINES.length);
+  });
+  it('never renders a line with a missing fact', () => {
+    expect(render('{steps} steps', {})).toBeNull();
+    expect(render('{steps} steps', { steps: 8421 })).toBe('8,421 steps');
+    for (let i = 0; i < 200; i++) {
+      const l = pickLine({ tier: 'disgusted', event: 'idle', intensity: 'savage', facts: {} });
+      expect(l?.text).not.toMatch(/\{|\}/);
+    }
+  });
+  it('keeps profanity out of mild and standard', () => {
+    const swear = /\b(hell|damn|ass|christ|shit|fuck)\b/i;
+    const clean = ALL_LINES.filter((l) => l.intensity !== 'savage');
+    expect(clean.filter((l) => swear.test(l.text)).map((l) => l.id)).toEqual([]);
+  });
+  it('never targets bodies or health', () => {
+    const banned = /\b(fat|weight|ugly|skinny|lazy body|calorie|diet|disabled|sick)\b/i;
+    expect(ALL_LINES.filter((l) => banned.test(l.text)).map((l) => l.id)).toEqual([]);
+  });
+  it('has idle lines for every tier and intensity, and avoids repeats', () => {
+    for (const t of MOOD_TIERS)
+      for (const int of ['mild', 'standard', 'savage'] as const)
+        expect(pickLine({ tier: t.id, event: 'idle', intensity: int, facts: { steps: 1, toNext: 1 } })).not.toBeNull();
+    const first = pickLine({ tier: 'smug', event: 'tap', intensity: 'standard', facts: {}, rng: () => 0 })!;
+    const second = pickLine({ tier: 'smug', event: 'tap', intensity: 'standard', facts: {}, recent: [first.id], rng: () => 0 })!;
+    expect(second.id).not.toBe(first.id);
+  });
+  it('includes the approved example lines', () => {
+    const texts = ALL_LINES.map((l) => l.text);
+    for (const t of ['Are your legs decorative?', 'I’ve seen Roombas with more ambition.', 'Big day at the mailbox?', 'Was that a warm-up?',
+      'Look at you. Almost ambulatory.', 'Congratulations on discovering legs.', 'Not terrible. For a civilian.', 'Finally. A worthy acquaintance.',
+      'Even Greek gods take Sundays off.', 'Recovery is anabolic. I’ll allow it.', 'Good morning. Allegedly.'])
+      expect(texts).toContain(t);
   });
 });

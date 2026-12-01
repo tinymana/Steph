@@ -1,54 +1,55 @@
-# STEPPAH
+# STEPHON
 
-**Your steps. Their happiness.** — a walking-powered virtual pet by **Tiny Mana Studios**.
+**10,000 steps? Cute.** — a fitness tracker with an attitude problem, by **Tiny Mana Studios**.
 
-Walk in real life, and your little companion hatches, cheers up, evolves and
-decorates its home. Taking care of yourself also takes care of your Gotchi.
+You carry Stephon, an outrageously confident, judgmental fitness bro, inside a
+1990s LCD keychain. He watches your real walking, roasts the numbers, takes
+credit for your wins, and gets more muscular, smug and sunglasses-equipped the
+more you walk. He is not your virtual pet. You are his disappointing personal project.
 
-## Play the vertical slice
+## Play the prototype
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
 ```
 
-The first playable milestone: hatch a Gotchi, simulate walking, watch its
-happiness change across all eight moods, explore the activity dashboard, and
-come back later with progress saved. Steps are **simulated** in the browser
-(a browser can't read Apple Health) — use the *Test controls* panel on HOME:
-walk, add steps, jump to the next day, or seed a year of history.
+First playable milestone: simulate **0 → 20,000 steps** and watch Stephon go
+through all eight moods (Disgusted → Ascended Chad). Use the floating **WALK**
+button or the test controls under the device. Tap his face to poke him;
+buttons **A** talk, **B** poke, **C** rest day.
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server with simulated steps |
-| `npm test` | Domain unit tests (moods, hatching, coins, stats, milestones) |
+| `npm run dev` | Dev server, simulated steps |
+| `npm test` | Domain tests: tiers, ranks, trophies, stats, dialogue safety |
 | `npm run build` | Production PWA build → `dist/` |
-| `npm run build:preview` | One self-contained `index.html` demo → `dist-preview/` |
+| `npm run build:preview` | Single self-contained `index.html` demo → `dist-preview/` |
+| `npx vite-node scripts/export-voice-script.ts` | Regenerate `docs/VOICE_SCRIPT.csv` |
+
+### Voice lines (ElevenLabs or similar)
+`docs/VOICE_SCRIPT.csv` lists every line without live numbers, with an ID,
+mood, step range and delivery note. Save each recording as
+`public/voice/<id>.mp3` and add the ID to `public/voice/manifest.json`; the app
+plays it whenever Stephon says that line.
 
 ### Online accounts (optional)
-
-Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY`, then apply `supabase/migrations/` to the project.
-Without them the game uses a local guest save.
+Copy `.env.example` to `.env.local`, set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY`, and apply `supabase/migrations/`. Without them the
+game uses a local guest save.
 
 ## Docs
 
 | | |
 |---|---|
-| [GAME_DESIGN.md](docs/GAME_DESIGN.md) | Mechanics, moods, evolution, stats definitions |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, step providers, sync/reconciliation |
-| [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Supabase tables, RPCs, row-level security |
-| [ROADMAP.md](docs/ROADMAP.md) | Phases 1–6 and status |
-| [ASSET_REQUIREMENTS.md](docs/ASSET_REQUIREMENTS.md) | Art and audio needed (all current creature art is placeholder) |
-| [DECISIONS.md](docs/DECISIONS.md) | Approved rules, open decisions awaiting the creative director, risks |
-
-## Layout
-
-```
-src/domain      pure game rules (no React, fully unit-tested)
-src/providers   step providers: simulated, HealthKit (Phase 5), Health Connect (later)
-src/data        save repositories: localStorage, Supabase
-src/game        store, clock, placeholder chiptune SFX
-src/ui          screens, components, placeholder pixel sprites
-supabase/       SQL migrations with RLS
-```
+| [GAME_DESIGN](docs/GAME_DESIGN.md) | Moods, device, stats definitions, leagues, Hall of Chad |
+| [STEPHON_PERSONALITY](docs/STEPHON_PERSONALITY.md) | Voice bible, intensity, safety overrides, Claude prompt |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | Layers, rendering, dialogue engine, providers, AI |
+| [DATABASE_SCHEMA](docs/DATABASE_SCHEMA.md) | Supabase tables, RPCs, RLS |
+| [SMS_ARCHITECTURE](docs/SMS_ARCHITECTURE.md) | Messaging: push + in-app chat + email (approved), SMS later |
+| [HEALTHKIT_INTEGRATION](docs/HEALTHKIT_INTEGRATION.md) | Native steps, background delivery, integrity policy |
+| [PRIVACY_AND_SECURITY](docs/PRIVACY_AND_SECURITY.md) | Data held, processors, controls, compliance |
+| [OPERATING_COSTS](docs/OPERATING_COSTS.md) | Unit prices, per-subscriber margin, allowances |
+| [ROADMAP](docs/ROADMAP.md) | Phases 1–7 |
+| [ASSET_REQUIREMENTS](docs/ASSET_REQUIREMENTS.md) | Art, LCD specs, shells, audio |
+| [DECISIONS](docs/DECISIONS.md) | Approved rules, open decisions, risks |

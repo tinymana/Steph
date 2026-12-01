@@ -8,13 +8,12 @@ import {
   monthName,
   shortLabel,
 } from '../../domain/dates';
-import { evaluateMilestones } from '../../domain/milestones';
+import { bigDayCounts } from '../../domain/trophies';
 import {
   bestDay,
   bestWeek,
   dailySeries,
   goalDaysInPeriod,
-  goalStreak,
   lifetimeTotal,
   monthlyTotals,
   periodStats,
@@ -23,6 +22,7 @@ import {
 } from '../../domain/stats';
 import type { LocalDate } from '../../domain/types';
 import { game, useGame } from '../../game/store';
+import { moodForSteps } from '../../domain/mood';
 import { BarChart, LineChart, type BarDatum } from '../components/Charts';
 import { CalendarGrid } from '../components/CalendarGrid';
 import { compact, fmt } from '../format';
@@ -37,7 +37,7 @@ function periodTitle(kind: PeriodKind, start: LocalDate, end: LocalDate, isCurre
   return isCurrent ? 'This year' : start.slice(0, 4);
 }
 
-export function ActivityScreen() {
+export function StatsScreen() {
   const { save, today } = useGame();
   const [kind, setKind] = useState<PeriodKind>('week');
   const [anchor, setAnchor] = useState<LocalDate>(today);
@@ -51,11 +51,13 @@ export function ActivityScreen() {
   const bd = bestDay(h, today);
   const bw = bestWeek(h, today);
   const life = lifetimeTotal(h, today);
-  const streak = goalStreak(h, goal, today);
   const weekGoal = goalDaysInPeriod(h, goal, 'week', today, today);
-  const milestones = evaluateMilestones(h, goal, today);
-  const earned = milestones.filter((m) => m.achievedOn);
-  const nextUp = milestones.filter((m) => !m.achievedOn).sort((a, b) => b.progress - a.progress).slice(0, 3);
+  const big = bigDayCounts(h, today);
+  const prev = periodStats(h, kind, shift(kind, p.start, -1), today);
+  const change = p.average !== null && prev.average ? ((p.average - prev.average) / prev.average) * 100 : null;
+  const completed = Object.entries(h).filter(([d]) => d < today);
+  const lifeAvg = completed.length ? Math.round(completed.reduce((a, [, v]) => a + v, 0) / completed.length) : null;
+  const bestMonth = kind === 'year' ? monthlyTotals(h, anchor, today).reduce<{ m: string; t: number } | null>((b, x) => (x.total > (b?.t ?? 0) ? { m: x.monthStart, t: x.total } : b), null) : null;
   const canNext = shift(kind, p.start, 1) <= today;
 
   let chart: JSX.Element;
@@ -87,13 +89,13 @@ export function ActivityScreen() {
 
   return (
     <div className="screen activity">
-      <h1 className="pixel screen-title">Activity</h1>
+      <h1 className="display screen-title">Stats</h1>
 
       <div className="stat-grid">
-        <Stat label="Today" value={fmt(todaySteps)} sub={todaySteps >= goal ? 'Goal met! 🎉' : `${fmt(goal - todaySteps)} to goal`} accent />
+        <Stat label="Today" value={fmt(todaySteps)} sub={`${moodForSteps(todaySteps).name} · ${todaySteps >= goal ? 'goal met' : `${fmt(goal - todaySteps)} to goal`}`} accent />
         <Stat label="Yesterday" value={yesterday === null ? '—' : fmt(yesterday)} sub={yesterday === null ? 'No data' : undefined} />
         <Stat label="Lifetime" value={compact(life)} sub={`${fmt(life)} steps`} />
-        <Stat label="Goal streak" value={`${streak}`} sub={streak === 1 ? 'day' : 'days'} />
+        <Stat label="Lifetime avg" value={lifeAvg === null ? '—' : fmt(lifeAvg)} sub="per recorded day" />
         <Stat label="Best day" value={bd ? fmt(bd.steps) : '—'} sub={bd ? shortLabel(bd.date) : 'Walk to set one'} />
         <Stat label="Best week" value={bw ? fmt(bw.total) : '—'} sub={bw ? `Week of ${dayMonth(bw.start)}` : 'Walk to set one'} />
       </div>
@@ -127,9 +129,16 @@ export function ActivityScreen() {
             <div className="pixel ps-value">{p.average === null ? '—' : fmt(p.average)}</div>
           </div>
           <div>
-            <div className="ps-label">Days recorded</div>
-            <div className="pixel ps-value">{p.recordedCompletedDays}/{p.completedDays || 0}</div>
+            <div className="ps-label">vs previous</div>
+            <div className={`pixel ps-value ${change === null ? '' : change >= 0 ? 'up' : 'down'}`}>
+              {change === null ? '—' : `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`}
+            </div>
           </div>
+        </div>
+        <div className="period-sub">
+          <span>{p.recordedCompletedDays}/{p.completedDays || 0} days recorded</span>
+          <span>Prev avg {prev.average === null ? '—' : fmt(prev.average)}</span>
+          {bestMonth && <span>Best month {monthName(bestMonth.m)} · {fmt(bestMonth.t)}</span>}
         </div>
 
         {chart}
@@ -160,26 +169,13 @@ export function ActivityScreen() {
       </section>
 
       <section className="card">
-        <h2 className="pixel card-title">Milestones <span className="count">{earned.length}/{milestones.length}</span></h2>
-        <ul className="milestones">
-          {nextUp.map((m) => (
-            <li key={m.id}>
-              <span className="ms-icon" aria-hidden>🎯</span>
-              <div className="ms-body">
-                <div>{m.label}</div>
-                <div className="ms-bar"><span style={{ width: `${m.progress * 100}%` }} /></div>
-              </div>
-              <span className="ms-pct">{Math.floor(m.progress * 100)}%</span>
-            </li>
-          ))}
-          {earned.slice().reverse().map((m) => (
-            <li key={m.id} className="ms-earned">
-              <span className="ms-icon" aria-hidden>🏅</span>
-              <div className="ms-body">{m.label}</div>
-              <span className="ms-date">{dayMonth(m.achievedOn!)}</span>
-            </li>
-          ))}
-        </ul>
+        <h2 className="pixel card-title">Lifetime</h2>
+        <div className="big-days">
+          <div><b className="num">{fmt(big.k10)}</b><span>10K days</span></div>
+          <div><b className="num">{fmt(big.k15)}</b><span>15K days</span></div>
+          <div><b className="num">{fmt(big.k20)}</b><span>20K days</span></div>
+        </div>
+        <p className="fine">Trophies live in the Hall of Chad.</p>
       </section>
     </div>
   );

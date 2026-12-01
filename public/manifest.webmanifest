@@ -1,10 +1,10 @@
 {
-  "name": "STEPPAH",
-  "short_name": "STEPPAH",
-  "description": "Your steps. Their happiness.",
+  "name": "STEPHON",
+  "short_name": "STEPHON",
+  "description": "10,000 steps? Cute.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#2b1d3a",
-  "theme_color": "#2b1d3a"
+  "background_color": "#120d1c",
+  "theme_color": "#120d1c"
 }

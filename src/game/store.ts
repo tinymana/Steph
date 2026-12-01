@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from 'react';
-import { coinBalance, updateHighWater } from '../domain/coins';
 import { addDays, diffDays } from '../domain/dates';
-import { hatchProgress } from '../domain/hatch';
-import { moodForSteps, type MoodTier } from '../domain/mood';
+import { pickLine, type Facts } from '../domain/dialogue/engine';
+import type { DialogueEvent, Intensity } from '../domain/dialogue/pools';
+import { moodForSteps, moodProgress, MOOD_TIERS } from '../domain/mood';
 import { reconcileTotals } from '../domain/reconcile';
-import { speciesById } from '../domain/species';
 import type { LocalDate } from '../domain/types';
 import { LocalSaveRepository } from '../data/LocalSaveRepository';
 import type { SaveRepository } from '../data/SaveRepository';
@@ -12,99 +11,89 @@ import { SupabaseSaveRepository } from '../data/SupabaseSaveRepository';
 import { supabase } from '../data/supabaseClient';
 import { SimulatedStepProvider } from '../providers/steps/SimulatedStepProvider';
 import { Clock } from './clock';
-import { newSave, type GameSave } from './save';
-import { sfx } from './sfx';
+import { newSave, type InboxItem, type ShellId, type StephonSave } from './save';
+import { sfx, type SfxKey } from './sfx';
+import { loadVoiceManifest, playVoice } from './voice';
 
-export type Tab = 'home' | 'activity' | 'explore' | 'shop' | 'friends' | 'collection';
+export type Tab = 'stephon' | 'stats' | 'leagues' | 'hall' | 'customize' | 'texts' | 'settings';
 export type Screen = 'loading' | 'title' | 'auth' | 'game';
 
-export interface WelcomeInfo {
-  yesterday: LocalDate;
-  steps: number | null;
-  mood: MoodTier | null;
-  daysAway: number;
+/** Data older than this is "stale": Stephon never judges activity on it. */
+export const STALE_MS = 3 * 60 * 60 * 1000;
+const SAVE_KEY = 'stephon.save.v1';
+const RECENT_MAX = 12;
+
+export interface Remark {
+  key: number;
+  id: string;
+  text: string;
 }
 
-export interface Toast {
-  id: number;
-  text: string;
+export interface Welcome {
+  yesterday: LocalDate;
+  steps: number | null;
+  morning: string;
 }
 
 export interface GameState {
   screen: Screen;
   tab: Tab;
-  save: GameSave | null;
+  save: StephonSave | null;
   today: LocalDate;
-  toast: Toast | null;
-  celebration: 'hatch' | 'bliss' | null;
-  welcome: WelcomeInfo | null;
+  now: number;
+  remark: Remark | null;
+  tapTick: number;
+  tierUpTick: number;
   walking: boolean;
-  naming: boolean;
-  petTick: number;
+  toast: { id: number; text: string } | null;
+  welcome: Welcome | null;
   busy: boolean;
   authError: string | null;
   syncError: string | null;
 }
 
-const SIM_HISTORY_START = '2000-01-01';
-
 class GameStore {
   private state: GameState;
   private listeners = new Set<() => void>();
-  private repo: SaveRepository = new LocalSaveRepository();
+  private repo: SaveRepository = new LocalSaveRepository(SAVE_KEY);
   private clock = new Clock();
   private provider = new SimulatedStepProvider();
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private walkTimer: ReturnType<typeof setInterval> | null = null;
-  private toastSeq = 0;
+  private recent: string[] = [];
+  private seq = 0;
+  private started = false;
 
   constructor() {
     this.state = {
-      screen: 'loading',
-      tab: 'home',
-      save: null,
-      today: this.clock.today(),
-      toast: null,
-      celebration: null,
-      welcome: null,
-      walking: false,
-      naming: false,
-      petTick: 0,
-      busy: false,
-      authError: null,
-      syncError: null,
+      screen: 'loading', tab: 'stephon', save: null, today: this.clock.today(), now: Date.now(),
+      remark: null, tapTick: 0, tierUpTick: 0, walking: false, toast: null, welcome: null,
+      busy: false, authError: null, syncError: null,
     };
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') void this.flush();
-        else if (this.state.screen === 'game') void this.onResume();
+        else if (this.state.screen === 'game') this.onResume();
       });
+      setInterval(() => this.set({ now: Date.now() }), 30_000); // keeps "synced Xm ago" fresh
     }
   }
 
-  // ---- store plumbing -----------------------------------------------------
-
+  // ---- plumbing ---------------------------------------------------------
   subscribe = (l: () => void) => {
     this.listeners.add(l);
     return () => this.listeners.delete(l);
   };
   getState = () => this.state;
-
-  private set(patch: Partial<GameState>) {
-    this.state = { ...this.state, ...patch };
+  private set(p: Partial<GameState>) {
+    this.state = { ...this.state, ...p };
     this.listeners.forEach((l) => l());
   }
-
-  private setSave(save: GameSave) {
+  private setSave(save: StephonSave) {
     this.set({ save });
-    this.schedulePersist();
-  }
-
-  private schedulePersist() {
     if (this.saveTimer) clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => void this.flush(), 400);
   }
-
   private async flush() {
     if (this.saveTimer) clearTimeout(this.saveTimer);
     this.saveTimer = null;
@@ -116,23 +105,81 @@ class GameStore {
       this.set({ syncError: e instanceof Error ? e.message : 'Could not save to the cloud' });
     }
   }
-
   private toast(text: string) {
-    const id = ++this.toastSeq;
+    const id = ++this.seq;
     this.set({ toast: { id, text } });
-    setTimeout(() => {
-      if (this.state.toast?.id === id) this.set({ toast: null });
-    }, 2600);
+    setTimeout(() => this.state.toast?.id === id && this.set({ toast: null }), 2400);
+  }
+
+  // ---- derived helpers ----------------------------------------------------
+  stepsToday() {
+    return this.state.save?.steps[this.clock.today()] ?? 0;
+  }
+  isResting() {
+    return !!this.state.save?.restDays.includes(this.clock.today());
+  }
+  isStale() {
+    const s = this.state.save;
+    return !s || Date.now() - new Date(s.lastSyncAt).getTime() > STALE_MS;
+  }
+  syncAgeMinutes() {
+    const s = this.state.save;
+    return s ? Math.max(0, Math.round((Date.now() - new Date(s.lastSyncAt).getTime()) / 60000)) : 0;
+  }
+  daysSince(date: LocalDate) {
+    return diffDays(date, this.clock.today());
+  }
+  private facts(): Facts {
+    const s = this.state.save!;
+    const steps = this.stepsToday();
+    const mp = moodProgress(steps);
+    const goal = s.settings.dailyGoal;
+    const mins = this.syncAgeMinutes();
+    return {
+      steps,
+      toNext: mp.next ? mp.stepsToNext : undefined,
+      nextMood: mp.next?.name,
+      goal,
+      goalLeft: goal - steps > 0 ? goal - steps : undefined,
+      syncAgo: mins >= 60 ? `${Math.floor(mins / 60)}h ago` : `${mins}m ago`,
+    };
+  }
+
+  /** Pick and show a line. Rest and stale data override roasting (STEPHON_PERSONALITY §5). */
+  private say(event: DialogueEvent, force = false) {
+    const s = this.state.save;
+    if (!s) return null;
+    let ev = event;
+    if (!force && (event === 'idle' || event === 'tap')) {
+      if (this.isStale()) ev = 'stale';
+      else if (this.isResting()) ev = 'rest';
+    }
+    const line = pickLine({
+      tier: moodForSteps(this.stepsToday()).id,
+      event: ev,
+      intensity: s.settings.intensity,
+      facts: this.facts(),
+      recent: this.recent,
+    });
+    if (!line) return null;
+    this.recent = [line.id, ...this.recent].slice(0, RECENT_MAX);
+    this.set({ remark: { key: ++this.seq, id: line.id, text: line.text } });
+    if (line.voiceable) playVoice(line.id, s.settings.muted);
+    return line;
+  }
+
+  private log(kind: InboxItem['kind'], body: string, lineId?: string) {
+    const s = this.state.save!;
+    const item: InboxItem = { id: `${Date.now()}-${++this.seq}`, at: this.clock.now().toISOString(), kind, body, lineId };
+    this.setSave({ ...s, inbox: [item, ...s.inbox].slice(0, 60) });
   }
 
   // ---- boot / accounts ----------------------------------------------------
-
-  private started = false;
-
   async init() {
     if (this.started) return;
     this.started = true;
-    let save: GameSave | null = null;
+    void loadVoiceManifest();
+    let save: StephonSave | null = null;
     if (supabase) {
       const { data } = await supabase.auth.getSession();
       const user = data.session?.user;
@@ -142,15 +189,14 @@ class GameStore {
       }
     }
     if (!save) {
-      this.repo = new LocalSaveRepository();
+      this.repo = new LocalSaveRepository(SAVE_KEY);
       save = await this.repo.load();
     }
     if (save) this.adopt(save);
     this.set({ screen: 'title' });
   }
 
-  /** Wire a loaded save into the clock and provider. */
-  private adopt(save: GameSave) {
+  private adopt(save: StephonSave) {
     this.clock.dayOffset = save.sim.dayOffset;
     this.provider = new SimulatedStepProvider(save.steps);
     this.set({ save, today: this.clock.today() });
@@ -159,57 +205,42 @@ class GameStore {
   pressStart() {
     sfx.unlock();
     sfx.muted = this.state.save?.settings.muted ?? false;
-    sfx.play('tap');
+    sfx.play('button');
     if (this.state.save) this.enterGame();
     else this.set({ screen: 'auth' });
   }
 
   private enterGame() {
-    const save = this.state.save!;
+    const s = this.state.save!;
     const today = this.clock.today();
-    const welcome = this.welcomeFor(save, today);
-    this.setSave({ ...save, lastOpenedOn: today });
+    const welcome = this.welcomeFor(s, today);
+    this.setSave({ ...s, lastOpenedOn: today, lastSyncAt: s.sim.offline ? s.lastSyncAt : new Date().toISOString() });
     this.set({ screen: 'game', today, welcome });
-    void this.syncSteps();
+    void this.syncSteps().then(() => this.say(welcome ? 'morning' : 'idle', !!welcome));
   }
 
-  private welcomeFor(save: GameSave, today: LocalDate): WelcomeInfo | null {
-    if (!save.lastOpenedOn || save.lastOpenedOn >= today) return null;
-    const yesterday = addDays(today, -1);
-    const steps = yesterday in save.steps ? save.steps[yesterday] : null;
-    return {
-      yesterday,
-      steps,
-      mood: steps === null ? null : moodForSteps(steps),
-      daysAway: diffDays(save.lastOpenedOn, today),
-    };
+  private welcomeFor(s: StephonSave, today: LocalDate): Welcome | null {
+    if (!s.lastOpenedOn || s.lastOpenedOn >= today) return null;
+    const y = addDays(today, -1);
+    const line = pickLine({ tier: 'disgusted', event: 'morning', intensity: s.settings.intensity, facts: {} });
+    return { yesterday: y, steps: y in s.steps ? s.steps[y] : null, morning: line?.text ?? 'Good morning. Allegedly.' };
   }
 
   createGuest(username: string) {
-    const today = this.clock.today();
-    const save = newSave({ username: username.trim() || 'Walker', today, stepsSoFarToday: 0 });
-    this.repo = new LocalSaveRepository();
+    const save = newSave(username.trim() || 'civilian', this.clock.today());
+    this.repo = new LocalSaveRepository(SAVE_KEY);
     this.adopt(save);
     this.setSave(save);
-    this.set({ screen: 'game', tab: 'home' });
+    this.set({ screen: 'game', tab: 'stephon' });
+    this.say('idle');
   }
 
   async signUp(email: string, password: string, username: string) {
     if (!supabase) return;
     this.set({ busy: true, authError: null });
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { username: username.toLowerCase() } },
-    });
-    if (error || !data.user) {
-      this.set({ busy: false, authError: error?.message ?? 'Sign-up failed' });
-      return;
-    }
-    if (!data.session) {
-      this.set({ busy: false, authError: 'Check your email to confirm your account, then sign in.' });
-      return;
-    }
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: username.toLowerCase() } } });
+    if (error || !data.user) return this.set({ busy: false, authError: error?.message ?? 'Sign-up failed' });
+    if (!data.session) return this.set({ busy: false, authError: 'Check your email to confirm your account, then sign in.' });
     await this.startCloud(data.user.id, email, username);
   }
 
@@ -217,25 +248,14 @@ class GameStore {
     if (!supabase) return;
     this.set({ busy: true, authError: null });
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error || !data.user) {
-      this.set({ busy: false, authError: error?.message ?? 'Sign-in failed' });
-      return;
-    }
+    if (error || !data.user) return this.set({ busy: false, authError: error?.message ?? 'Sign-in failed' });
     await this.startCloud(data.user.id, email, email.split('@')[0]);
   }
 
   private async startCloud(userId: string, email: string, username: string) {
     this.repo = new SupabaseSaveRepository(supabase!, userId, email);
     try {
-      let save = await this.repo.load();
-      if (!save) {
-        save = newSave({
-          username,
-          today: this.clock.today(),
-          stepsSoFarToday: 0,
-          account: { kind: 'cloud', userId, email },
-        });
-      }
+      const save = (await this.repo.load()) ?? newSave(username, this.clock.today(), { kind: 'cloud', userId, email });
       this.adopt(save);
       this.set({ busy: false });
       this.enterGame();
@@ -248,72 +268,62 @@ class GameStore {
     await this.flush();
     this.stopWalk();
     if (supabase) await supabase.auth.signOut();
-    this.repo = new LocalSaveRepository();
+    this.repo = new LocalSaveRepository(SAVE_KEY);
     const local = await this.repo.load();
     this.set({ save: null, screen: 'title' });
     if (local) this.adopt(local);
   }
 
-  // ---- steps --------------------------------------------------------------
-
-  private async onResume() {
+  // ---- activity -------------------------------------------------------------
+  private onResume() {
     const today = this.clock.today();
     if (today !== this.state.today && this.state.save) {
       this.set({ today, welcome: this.welcomeFor(this.state.save, today) });
       this.setSave({ ...this.state.save, lastOpenedOn: today });
     }
-    await this.syncSteps();
+    void this.syncSteps();
   }
 
   /**
-   * Pull totals from the provider and reconcile (ARCHITECTURE.md §5). Detects
-   * mood tier-ups, the once-a-day Bliss celebration and egg crack stages.
+   * Pull daily totals from the provider (ARCHITECTURE §6), then react:
+   * tier-up milestone (once per tier per day), goal hit, personal record.
    */
   async syncSteps() {
-    const save = this.state.save;
-    if (!save) return;
+    const s = this.state.save;
+    if (!s || s.sim.offline) return;
     const today = this.clock.today();
-    const totals = await this.provider.getDailyTotals(SIM_HISTORY_START, today);
-    const { history, changed } = reconcileTotals(save.steps, totals);
+    const totals = await this.provider.getDailyTotals('2000-01-01', today);
+    const { history, changed } = reconcileTotals(s.steps, totals);
+    let next: StephonSave = { ...s, steps: history, lastSyncAt: new Date().toISOString() };
+    this.setSave(next);
     if (changed.length === 0) return;
 
-    const before = save.steps[today] ?? 0;
+    const before = s.steps[today] ?? 0;
     const after = history[today] ?? 0;
-    let next: GameSave = {
-      ...save,
-      steps: history,
-      coinHighWater: updateHighWater(save.coinHighWater, history, save.gotchi.eggBaseline),
-    };
+    const tier = moodForSteps(after).level;
+    const peak = s.peakTier[today] ?? 0;
 
-    if (next.coinHighWater !== save.coinHighWater) {
-      const coinsBefore = coinBalance(save.coinHighWater, save.coinsSpent);
-      const coinsAfter = coinBalance(next.coinHighWater, next.coinsSpent);
-      if (coinsAfter > coinsBefore && !this.state.walking) sfx.play('coin');
+    if (tier > peak) {
+      next = { ...next, peakTier: { ...next.peakTier, [today]: tier } };
+      this.setSave(next);
+      this.set({ tierUpTick: this.state.tierUpTick + 1 });
+      sfx.play(tier === 7 ? 'ascended' : (`tier_${tier}` as SfxKey));
+      const line = this.say('tierUp', true);
+      this.toast(MOOD_TIERS[tier].name.toUpperCase());
+      if (line && tier >= 5) this.log('milestone', line.text, line.id);
+      return;
     }
-
-    if (save.gotchi.stage === 'egg') {
-      const p0 = hatchProgress(save.steps, save.gotchi.eggBaseline, today);
-      const p1 = hatchProgress(history, save.gotchi.eggBaseline, today);
-      if (p1.crackStage > p0.crackStage) {
-        sfx.play(p1.ready ? 'hatch' : 'crack');
-        if (p1.ready) this.toast('Your egg is ready to hatch! Tap it!');
-      }
-    } else {
-      const m0 = moodForSteps(before);
-      const m1 = moodForSteps(after);
-      if (m1.level > m0.level) {
-        const name = save.gotchi.name ?? 'Your Gotchi';
-        if (m1.id === 'bliss' && save.lastBlissOn !== today) {
-          next = { ...next, lastBlissOn: today };
-          this.set({ celebration: 'bliss' });
-          sfx.play('bliss');
-        } else {
-          sfx.play(`mood_${m1.id}`);
-        }
-        this.toast(`${name} is ${m1.name}!`);
-      }
+    const goal = s.settings.dailyGoal;
+    if (before < goal && after >= goal) {
+      const line = this.say('goalHit', true);
+      if (line) this.log('goal', line.text, line.id);
+      return;
     }
-    this.setSave(next);
+    const prevBest = Math.max(0, ...Object.entries(s.steps).filter(([d]) => d < today).map(([, v]) => v));
+    if (prevBest > 0 && before <= prevBest && after > prevBest) {
+      const line = this.say('record', true);
+      if (line) this.log('record', line.text, line.id);
+    }
   }
 
   addSteps(n: number) {
@@ -327,9 +337,8 @@ class GameStore {
     this.set({ walking: true });
     let tick = 0;
     this.walkTimer = setInterval(() => {
-      // ~35 steps per tick ≈ a brisk walk on fast-forward
-      this.addSteps(25 + Math.floor(Math.random() * 25));
-      if (tick++ % 2 === 0) sfx.play('step');
+      this.addSteps(70 + Math.floor(Math.random() * 60)); // fast-forward: 0 → 20k in ~45 s
+      if (tick++ % 3 === 0) sfx.play('step');
     }, 220);
   }
 
@@ -339,10 +348,9 @@ class GameStore {
     if (this.state.walking) this.set({ walking: false });
   }
 
-  /** Simulated time travel: finish today (recorded, even if 0) and start tomorrow. */
+  /** Time travel: today becomes a recorded day (even at 0) and tomorrow starts. */
   nextDay() {
-    const save = this.state.save;
-    if (!save) return;
+    if (!this.state.save) return;
     this.stopWalk();
     this.provider.touchDay(this.clock.today());
     void this.syncSteps().then(() => {
@@ -350,92 +358,105 @@ class GameStore {
       this.clock.dayOffset += 1;
       const today = this.clock.today();
       const welcome = this.welcomeFor(s, today);
-      this.setSave({ ...s, sim: { dayOffset: this.clock.dayOffset }, lastOpenedOn: today });
+      this.setSave({ ...s, sim: { ...s.sim, dayOffset: this.clock.dayOffset }, lastOpenedOn: today, lastSyncAt: new Date().toISOString() });
       this.set({ today, welcome });
-      sfx.play('mood_sleepy');
+      sfx.play('tier_0');
+      this.say('morning', true);
     });
   }
 
   seedHistory() {
     this.provider.seedHistory(this.clock.today(), 400);
     void this.syncSteps();
-    this.toast('Added a year of simulated history');
+    this.toast('Added a year of history');
   }
 
-  // ---- gotchi -------------------------------------------------------------
+  /** Simulate the phone not syncing (stale data) to test the freshness rule. */
+  toggleOffline() {
+    const s = this.state.save;
+    if (!s) return;
+    const offline = !s.sim.offline;
+    const lastSyncAt = offline ? new Date(Date.now() - 4 * 3600_000).toISOString() : new Date().toISOString();
+    this.setSave({ ...s, sim: { ...s.sim, offline }, lastSyncAt });
+    if (!offline) void this.syncSteps();
+    this.say('idle');
+  }
 
-  hatch() {
-    const save = this.state.save;
-    if (!save || save.gotchi.stage !== 'egg') return;
+  // ---- device buttons ---------------------------------------------------------
+  /** A: next remark. */
+  nextRemark(auto = false) {
+    if (!auto) sfx.play('button');
+    this.say('idle');
+  }
+
+  /** B or tapping the face: poke Stephon. */
+  poke() {
+    sfx.play('poke');
+    this.set({ tapTick: this.state.tapTick + 1 });
+    this.say('tap');
+  }
+
+  /** C: rest-day toggle. Rest never breaks anything permanent. */
+  toggleRest() {
+    const s = this.state.save;
+    if (!s) return;
     const today = this.clock.today();
-    if (!hatchProgress(save.steps, save.gotchi.eggBaseline, today).ready) {
-      sfx.play('wobble');
-      return;
+    const resting = s.restDays.includes(today);
+    this.setSave({ ...s, restDays: resting ? s.restDays.filter((d) => d !== today) : [...s.restDays, today] });
+    sfx.play(resting ? 'button' : 'rest');
+    if (resting) this.say('idle');
+    else {
+      const line = this.say('rest', true);
+      if (line) this.log('rest', line.text, line.id);
     }
-    sfx.play('hatch');
-    this.set({ celebration: 'hatch' });
-    this.setSave({ ...save, gotchi: { ...save.gotchi, stage: 'baby', hatchedOn: today } });
-    setTimeout(() => this.set({ celebration: null, naming: true }), 2400);
   }
 
-  nameGotchi(name: string) {
-    const save = this.state.save;
-    const clean = name.trim().slice(0, 12);
-    if (!save || !clean) return;
-    this.setSave({ ...save, gotchi: { ...save.gotchi, name: clean } });
-    this.set({ naming: false });
-    const species = speciesById(save.gotchi.speciesId);
-    this.toast(`Welcome, ${clean} the ${species?.name ?? 'Gotchi'}!`);
-    sfx.play('mood_happy');
-  }
-
-  pet() {
-    sfx.play('pet');
-    this.set({ petTick: this.state.petTick + 1 });
-  }
-
-  // ---- settings / ui ------------------------------------------------------
-
+  // ---- settings ---------------------------------------------------------------
   setTab(tab: Tab) {
-    if (tab !== this.state.tab) sfx.play('tap');
+    if (tab !== this.state.tab) sfx.play('button');
     this.set({ tab });
   }
-
+  setIntensity(intensity: Intensity) {
+    const s = this.state.save;
+    if (!s) return;
+    this.setSave({ ...s, settings: { ...s.settings, intensity } });
+    this.recent = [];
+    this.say('idle');
+  }
   setGoal(goal: number) {
-    const save = this.state.save;
-    if (!save) return;
-    const g = Math.min(50000, Math.max(1000, Math.round(goal / 500) * 500));
-    this.setSave({ ...save, settings: { ...save.settings, dailyGoal: g } });
+    const s = this.state.save;
+    if (!s) return;
+    const g = Math.min(50_000, Math.max(1_000, Math.round(goal / 500) * 500));
+    this.setSave({ ...s, settings: { ...s.settings, dailyGoal: g } });
   }
-
+  setShell(shell: ShellId) {
+    const s = this.state.save;
+    if (!s) return;
+    sfx.play('button');
+    this.setSave({ ...s, settings: { ...s.settings, shell } });
+  }
   toggleMute() {
-    const save = this.state.save;
-    if (!save) return;
-    const muted = !save.settings.muted;
+    const s = this.state.save;
+    if (!s) return;
+    const muted = !s.settings.muted;
     sfx.muted = muted;
-    this.setSave({ ...save, settings: { ...save.settings, muted } });
+    this.setSave({ ...s, settings: { ...s.settings, muted } });
   }
-
   dismissWelcome() {
     this.set({ welcome: null });
   }
-
-  endCelebration() {
-    this.set({ celebration: null });
-  }
-
   async resetSave() {
     this.stopWalk();
     await this.repo.clear();
     this.clock.dayOffset = 0;
     this.provider = new SimulatedStepProvider();
-    this.set({ save: null, screen: 'auth', tab: 'home', welcome: null, today: this.clock.today() });
+    this.recent = [];
+    this.set({ save: null, screen: 'auth', tab: 'stephon', welcome: null, remark: null, today: this.clock.today() });
   }
 }
 
 export const game = new GameStore();
 
-/** Subscribe a component to the game state (state object is immutable per change). */
 export function useGame(): GameState {
   return useSyncExternalStore(game.subscribe, game.getState);
 }

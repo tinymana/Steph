@@ -1,141 +1,125 @@
-# STEPPAH — Decisions, Open Questions and Risks
+# STEPHON — Decisions, Open Questions and Risks
 
-The creative director approves major design decisions. Each open item below
-has a **proposed default** that the vertical slice currently implements, so
-the build is never blocked — but none of these is final until approved.
+The creative director approves major design, gameplay, architectural and
+financial decisions. Each open item has a **proposed default** the prototype
+uses so work isn't blocked; none is final until approved.
 
-Status key: 🟢 Approved (from the brief) · 🟡 Proposed, awaiting approval · 🔴 Needs a decision before the named phase
+🟢 approved · 🟡 proposed, awaiting approval · 🔴 needs a decision before the named phase
 
----
+## Approved
 
-## Approved (from the brief — will not change without permission)
+| # | Decision | Source |
+|---|---|---|
+| A-01 | Product pivot: STEPPAH → **STEPHON**, adult comedy fitness app | Brief, 2026-11-30 |
+| A-02 | Eight tiers at 0/1k/2.5k/5k/7.5k/10k/15k/20k: Disgusted, Angry, Unimpressed, Skeptical, Amused, Smug, Superior, Ascended Chad | Brief §3 |
+| A-03 | Mood caps at 20,000; resets at local midnight; permanent accomplishments kept | Brief §3 |
+| A-04 | Sunglasses at 15K; Greek-god Ascended form with animated LCD aura at 20K | Brief §3 |
+| A-05 | Humor targets walking stats and fictional rivalry — never body, appearance, disability, medical | Brief §2 |
+| A-06 | Stephon never invents statistics | Brief §6 |
+| A-07 | Competitive ranks (Couch Commander … Supreme Chad) by daily average | Brief §9 |
+| A-08 | Hall of Chad lifetime trophies (Baby Steps … Immortal Chad), permanent | Brief §10 |
+| A-09 | Cosmetics never give competitive advantage | Brief §11 |
+| A-10 | No permanent penalties, lost achievements, mandatory streaks, death, or punishment for injury/illness | Brief §12 |
+| A-11 | Seven-tab navigation: STEPHON, STATS, LEAGUES, HALL OF CHAD, CUSTOMIZE, TEXTS, SETTINGS | Brief §13 |
+| **A-12** | **Messaging channels: launch with push notifications + in-app chat; email for weekly reviews and Stephon Wrapped.** Real SMS kept as a designed later upgrade, not built | Creative director, 2026-11-30 |
+| A-13 | Title screen uses supplied 9:16 key art (16:9 version for landscape) | Creative director, 2026-11-30 |
+| A-14 | No paid services activated without explicit approval | Brief §16 |
 
-| # | Decision |
-|---|---|
-| A-01 | Egg hatches at 500 steps |
-| A-02 | 1 Gotchi Coin per 100 verified steps |
-| A-03 | Eight mood tiers at 0 / 1,000 / 2,500 / 5,000 / 7,500 / 10,000 / 15,000 / 20,000 |
-| A-04 | Daily happiness caps at 20,000; extra steps still count to lifetime |
-| A-05 | Gotchis never die; rest days never erase permanent progress |
-| A-06 | Simulated steps completely separate from verified leaderboards |
-| A-07 | No GPS required; never expose location or routes |
-| A-08 | Stack: React, TypeScript, Vite, Supabase, Capacitor, mobile-first PWA |
-| A-09 | Original 32-bit-era pixel art; no copied Tamagotchi/Pokémon characters |
-| A-10 | Six-tab navigation: HOME, ACTIVITY, EXPLORE, SHOP, FRIENDS, COLLECTION |
-| A-11 | Game renamed from STEPCHI to **STEPPAH** (creative director, 2026-11-30); new key art supplied |
+## Open decisions
 
----
+### 🔴 D-02 · Pro price and allowances *(before Phase 7)*
+Proposed $4.99/mo (brief). With approved channels, contribution ≈ $4.10 (82%)
+per subscriber (`OPERATING_COSTS.md`). Proposed allowances: 100 Claude chat
+replies/mo, 3 proactive pushes/day, weekly+monthly+annual Claude reviews.
+What's free vs Pro? Proposed Free: device, 8 moods, pooled lines, stats, basic
+trophies, friend leagues, weekly pooled review email.
 
-## Open design decisions
+### 🟡 D-03 · SMS later?
+SMS stays designed but unbuilt. Revisit after Phase 4 data (do people chat with
+Stephon?). If yes: A2P 10DLC local number, ~$0.012/outbound segment.
 
-### 🔴 D-01 · How do web/PWA players get real steps? *(before Phase 3)*
-A browser cannot read HealthKit, so a web-only player has no verified steps.
-**Proposed:** the web build is a *demo* (simulated steps, labelled); full play
-and all competitive features require the iOS app (later Android). Alternative:
-allow manual step entry on web, unverified and excluded from boards.
+### 🟡 D-04 · Profanity
+Savage intensity only, and never in push notification previews (lock screens
+are public). Email/push providers and App Store are fine with mild profanity at
+17+, but keep it rare.
 
-### 🔴 D-02 · Child accounts (under 13) *(before Phase 3 — legal)*
-The game targets children, which brings COPPA (US), GDPR-K (EU/UK) and Apple's
-Kids Category rules into play, especially for usernames, friends and
-leaderboards. **Proposed:** age gate at sign-up; under-13 accounts need a parent
-account, can only join *family* leagues created by a guardian, never appear on
-global boards, and pick from generated usernames (no free text). Schema already
-enforces "never public / never global" for `under_13`. **Recommend legal
-review before any social launch.**
+### 🟡 D-05 · Push copy on the lock screen
+Lock screens are seen by others. **Proposed:** push previews never include step
+numbers by default; setting "Show stats in notifications" off by default.
 
-### 🟡 D-03 · Day boundary
-**Proposed:** local midnight in the device time zone, matching HealthKit's
-daily buckets. History is never re-bucketed after travel.
+### 🟡 D-06 · History import
+Import up to 365 days for STATS. Leaderboards and trophies count from account
+creation (prevents instant "Immortal Chad" on day one) — or count history for
+trophies only?
 
-### 🟡 D-04 · Morning Sleepy reset
-Strict daily moods mean every Gotchi is Sleepy at 7 am. **Proposed:** keep the
-approved rule, but show *yesterday's memory* on HOME until the player reaches
-Bored, so the morning feels cozy rather than nagging. *(Implemented.)*
+### 🟡 D-07 · Default daily goal
+Proposed 10,000 (the tagline's number), editable 1,000–50,000.
 
-### 🟡 D-05 · Are coins capped at 20,000 steps/day?
-The brief caps happiness, not coins. **Proposed:** no coin cap (walking more is
-always rewarded), with economy tuning via shop prices. Risk: very high walkers
-out-earn the catalogue. Alternative: soft cap (half rate above 20k).
+### 🟡 D-08 · Calendar week
+Proposed Monday–Sunday everywhere so leagues align. US players may expect
+Sunday; display preference could come later.
 
-### 🟡 D-06 · Do steps before install count?
-HealthKit can return months of history. **Proposed:** import up to 1 year for
-the *dashboard* only. Hatching uses steps after the egg is received; coins and
-leaderboards count from account creation (no instant 5,000-coin windfall).
+### 🟡 D-09 · Comparisons for in-progress periods
+Proposed: compare this period's average so far against the previous period's
+full average, labelled "so far". Alternative: same elapsed days.
 
-### 🟡 D-07 · Evolution trigger and branches
-**Proposed:** evolve after 50,000 steps since hatch **and** ≥ 7 days old; branch
-chosen by best-scoring rule (consistency, high average, rest balance, morning,
-evening, exploration + genetics). Names *Strollby, Dashling, Dozebud, Sunnub,
-Moonub, Wanderleaf* are placeholders. Morning/evening habits need hourly data
-(native only).
+### 🟡 D-10 · Rank window
+Proposed: competitive rank from the last 28 completed days' average (needs ≥ 7
+recorded days; otherwise "Unranked").
 
-### 🟡 D-08 · Week start
-**Proposed:** Monday–Sunday everywhere, so leaderboards line up worldwide.
-US players may expect Sunday; a display-only preference can come later.
-
-### 🟡 D-09 · Daily average definition
-**Proposed (implemented):** steps on recorded *completed* days ÷ number of
-recorded completed days. Today is excluded (in progress); missing days are
-excluded; recorded zero days are included. Totals include today.
-
-### 🟡 D-10 · Personal improvement ranking
-**Proposed:** this week's daily average ÷ the player's average over the
-previous four completed weeks, shown as a percentage. Requires ≥ 2 prior weeks
-of data to rank.
-
-### 🟡 D-11 · Starter creature
-**Proposed:** one starter species, *Nubbin* (round, leaf-topped). Genetics give
-colour variants later. Needs art direction sign-off.
+### 🟡 D-11 · Seven tabs on small phones
+Seven fit at 390 pt with short labels (implemented). If testing shows crowding,
+move SETTINGS to a gear on the device screen.
 
 ### 🟡 D-12 · HealthKit plugin
-Community Capacitor HealthKit plugin vs a small custom Swift plugin.
-**Proposed:** custom plugin — we need one query plus background delivery, and
-owning it avoids abandoned-dependency risk.
+Custom Swift Capacitor plugin (one query + background delivery) vs a community
+plugin. Proposed custom.
 
-### 🟡 D-13 · Phase order
-**Proposed:** Phase 4 (single-player progression) before Phase 3 (social), with
-a HealthKit spike early. Competitive features are hollow without verified steps.
+### 🔴 D-14 · HealthKit data to Claude / email / push providers *(before Phase 4)*
+Sending step totals to Anthropic (AI replies) and to delivery providers needs
+confirmation against App Review 5.1.3 and privacy law. Proposed minimum-data
+design in `HEALTHKIT_INTEGRATION.md` §5. **Needs legal review.**
 
-### 🟡 D-14 · Pulling the stats dashboard into the first slice
-The brief's first playable milestone includes "view activity statistics", so
-the Phase 2 dashboard was built alongside Phase 1. *(Implemented.)*
+### 🟡 D-15 · Age rating
+17+ age gate at sign-up; App Store age rating to match (profanity, mature humor).
 
-### 🟡 D-15 · Coins in the vertical slice
-Coins are Phase 4, but the slice shows *practice coins* from simulated steps in
-the HOME header so the loop is visible. They never carry to a verified account.
+### 🟡 D-16 · Prototype physical buttons
+A = next remark, B = poke Stephon, C = rest-day toggle (implemented).
 
-### 🟡 D-17 · Creature term after the rename
-The game is now STEPPAH, but creatures are still called **Gotchis** and the
-currency **Gotchi Coins** (from the brief). "Gotchi" no longer matches the game
-name and is the closest echo of *Tamagotchi* (R-04). **Proposed:** keep
-"Gotchi" for now; decide on a STEPPAH-native term (e.g. "Steppies") before any
-public marketing.
+### 🟡 D-17 · Message retention
+Keep chat/messages 90 days rolling for context and abuse review; consents per
+legal advice.
 
-### 🔴 D-16 · Monetization *(before Phase 4)*
-The brief is silent. Options: premium price, cosmetic IAP, or none. Any IAP in
-a kids' game needs careful design (no loot boxes, parental gates).
-**Proposed:** no monetization in MVP.
+### 🔴 D-18 · Device silhouette in marketing art *(before launch)*
+The supplied key art's egg-shaped yellow keychain with three round buttons is
+very close to Tamagotchi's iconic design. The app's device is an original
+rounded-square with pill buttons. Recommend updating marketing art to match and
+getting a trademark/trade-dress review of the name and art.
 
----
+### 🟡 D-19 · "Oakley-inspired" shades → "Wraparound Sport Shades"
+Avoid real brand names in item names and art.
 
-## Technical and product risks
+### 🟡 D-20 · "GigaChad" references
+The GigaChad meme is based on real photographs of a real person. Use "Chad" as
+a generic archetype in copy (approved names like "Ascended Chad" are fine), but
+avoid the word "GigaChad" in marketing and never reference the source images.
 
-| # | Risk | Impact | Mitigation |
-|---|---|---|---|
-| R-01 | **Step spoofing.** "Verified" only means "came from our native app"; a modified client can call the sync RPC with fake totals. | Leaderboard integrity | Server plausibility checks (in schema), audit log, App Attest / Play Integrity, report + review tools, cap boards at 100k/day |
-| R-02 | **HealthKit revisions and duplicates.** Watch data arrives late; totals change. | Wrong stats/coins | Daily totals via statistics query (de-duplicates iPhone + Watch), idempotent upsert, 7-day re-read, high-water-mark coins *(implemented in SQL + tested)* |
-| R-03 | **Children's privacy law** (D-02). | Launch blocker | Age gate, guardian flows, minimal data, legal review |
-| R-04 | **Trademark proximity.** "Gotchi" closely echoes Bandai's *Tamagotchi*; the key art's egg-shaped three-button keychain resembles that product's iconic shape. | Rename / store rejection | Trademark search for STEPPAH and "Gotchi" before public marketing; consider an original device silhouette for final key art |
-| R-05 | **Time zones.** Travel creates odd days; leaderboard mood uses server date. | Minor stat oddities | Store dates as provider reports them; per-user timezone in leaderboard functions in Phase 3 |
-| R-06 | **Background sync on iOS** is throttled; mood can lag. | Feels unresponsive | Sync on foreground, HealthKit background delivery, show "last synced" |
-| R-07 | **Web build expectations** (D-01). | Confused players | Clear "Demo mode — steps are simulated" banner *(implemented)* |
-| R-08 | **Economy balance** (D-05). | Inflation / boredom | Telemetry on earn vs spend before Phase 4 pricing |
-| R-09 | **Leaderboard cost at scale.** Aggregating on read. | DB load | `pg_cron` snapshots every 15 min |
-| R-10 | **Health messaging.** Encouraging steps in children. | Reputation | 20k happiness cap, warm rest-day copy, no guilt mechanics, no weight/calorie features |
-| R-11 | **Supabase adapter untested against a live project.** | Bugs at Phase 3 | Migrations verified on local Postgres 16; live smoke test when a project is provisioned |
+## Risks
 
----
+| # | Risk | Mitigation |
+|---|---|---|
+| R-01 | Step fraud (manual entries, shakers, modified clients) | Integrity policy in `HEALTHKIT_INTEGRATION.md` §7 |
+| R-02 | Background sync unreliable (≈ hourly at best) | Freshness gate; never judge stale data; sync on open |
+| R-03 | Comedy misfires / harms someone | Personality guardrails, intensity setting, crisis override, output filters, human review of pools |
+| R-04 | AI inventing numbers | Facts block + numeric post-check + pool fallback |
+| R-05 | AI cost abuse via chat spam | Per-user allowance, rate limits, global budget kill switch |
+| R-06 | App Review rejection over HealthKit data use or mature content | D-14 legal review; 17+ rating; health purpose clear in UI |
+| R-07 | Trademark / trade dress (device shape, "Tamagotchi-style", "GigaChad", brand shades) | D-18, D-19, D-20 |
+| R-08 | Push fatigue → notifications disabled | Frequency setting, daily caps, quiet hours, categories |
+| R-09 | Supabase adapter untested against a live project | Migrations verified locally; smoke test when a project exists |
+| R-10 | Profanity in push previews visible to others | D-04, D-05 |
 
 ## Change log
-- 2026-11-30 — Initial decisions log created with the vertical slice.
-- 2026-11-30 — Renamed STEPCHI → STEPPAH (A-11); title screen uses the new key art.
+- 2026-11-30 — STEPHON brief adopted; STEPPAH work superseded (domain/stats code reused).
+- 2026-11-30 — A-12 channel decision: push + in-app chat, email for reviews/Wrapped.
+- 2026-11-30 — A-13 9:16 title art supplied.

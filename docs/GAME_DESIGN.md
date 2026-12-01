@@ -1,279 +1,229 @@
-# STEPPAH — Game Design
+# STEPHON — Game Design
 
-**Studio:** Tiny Mana Studios · **Tagline:** *Your steps. Their happiness.*
-**Status:** Living document. Items marked **[PROPOSED]** are the lead developer's
-recommendations awaiting creative-director approval (tracked in `DECISIONS.md`).
-Everything else restates the approved brief.
+**Studio:** Tiny Mana Studios · **Tagline:** *10,000 steps? Cute.*
+**Status:** living document. **[PROPOSED]** marks lead-developer recommendations
+awaiting creative-director approval (tracked in `DECISIONS.md`). Everything else
+restates the approved brief.
 
 ---
 
 ## 1. Vision
 
-A wholesome virtual pet powered by real-world walking. Retro DNA: Tamagotchi
-(care loop), Pokémon Pikachu (step-powered handheld), Animal Crossing (cozy
-collecting and decorating), Fitbit (stats and goals).
+A fitness tracker with an attitude problem. The player carries Stephon, an
+outrageously masculine, judgmental fitness bro, inside a late-1990s LCD device.
+He watches your real walking, judges it, takes credit for it, and texts you
+about it.
 
-**The central hook:** taking care of yourself also takes care of your little
-companion. Every design choice is tested against that sentence.
+> He is not your virtual pet. You are his disappointing personal project.
 
-### Design pillars
+**North star:** people download it because it makes them laugh, and keep using it
+because it genuinely helps them stay active. The comedy should be good enough
+that users share screenshots of his texts.
 
-1. **Warm, never punishing.** Gotchis never die, never get sick, never lose
-   permanent progress. Rest days are framed as cozy, not as failure.
-2. **Your walk is the controller.** The core input is steps, not taps. Taps
-   are for affection, decorating and browsing.
-3. **Many paths to rare.** High daily step counts are one path to rare
-   evolutions, never the only one. Consistency, habits, exploration and
-   genetics matter too.
-4. **Honest numbers.** The stats dashboard is a real fitness tool: missing data
-   is never shown as zero, partial periods are labelled, and averages are
-   defined once and used everywhere.
-5. **Safe for kids, good for adults.** Privacy by default; no location or
-   routes ever exposed.
+**Audience:** adults (17+ rating expected; occasional profanity). Not a
+children's virtual pet.
+
+### Pillars
+1. **Stephon is the product.** The face on the LCD is the primary attraction.
+   Every screen should feel like he is in the room.
+2. **Roast the numbers, never the person.** Jokes target walking statistics and
+   fictional rivalry — never body weight, appearance, disability or health.
+3. **Secretly supportive.** Recovery is respected, nothing is ever lost, no streak
+   punishment, no creature death.
+4. **Honest data.** Stephon never invents statistics; missing data is never shown
+   as zero; he never roasts inactivity based on stale data.
 
 ---
 
 ## 2. Core loop
 
 ```
- walk in real life ──► steps sync ──► Gotchi mood rises today
-        ▲                   │
-        │                   ├──► Gotchi Coins (every 100 verified steps)
-        │                   ├──► lifetime steps ──► evolution
-        │                   ├──► exploration distance (Phase 6)
-        │                   └──► league standings (Phase 3)
-        │
-  open app, see a happy companion, decorate, compare with friends
+walk ──► steps sync ──► Stephon's mood tier rises (face, jaw, lines, sounds)
+  ▲            │
+  │            ├──► stats, records, Hall of Chad trophies (permanent)
+  │            ├──► league standings + competitive rank
+  │            └──► SMS: milestone texts, roasts, reviews (Pro, opt-in)
+  │
+open app / read a text, laugh, go for a walk to shut him up
 ```
 
-### Session shape
+---
 
-- **Glance (5 s):** open app → Gotchi mood + today's steps.
-- **Check-in (1–2 min):** pet the Gotchi, look at the week, claim milestones.
-- **Play (5–10 min):** decorate the habitat, shop, check leagues, explore.
+## 3. Daily mood system (approved)
+
+Mood is a **daily** state from today's steps. Resets at local midnight. Mood
+benefits cap at **20,000**; extra steps still count everywhere else.
+
+| Steps today | Mood | Face (see ASSET_REQUIREMENTS) | Example line |
+|---|---|---|---|
+| 0–999 | **Disgusted** | Narrow jaw, brows knotted, lip curled | "Are your legs decorative?" |
+| 1,000–2,499 | **Angry** | Brows slammed down, teeth gritted | "I've seen Roombas with more ambition." |
+| 2,500–4,999 | **Unimpressed** | Flat stare, flat mouth | "Big day at the mailbox?" |
+| 5,000–7,499 | **Skeptical** | One brow raised, side-eye | "Was that a warm-up?" |
+| 7,500–9,999 | **Amused** | Half smirk, wider jaw | "Look at you. Almost ambulatory." |
+| 10,000–14,999 | **Smug** | Big smirk, square jaw, thick neck | "Congratulations on discovering legs." |
+| 15,000–19,999 | **Superior** | **Sunglasses on**, huge jaw, cheekbones | "Not terrible. For a civilian." |
+| 20,000+ | **Ascended Chad** | Greek-god form, laurel, **animated LCD aura** | "Finally. A worthy acquaintance." |
+
+**Physical progression:** jawline width, cheekbone definition and neck width
+increase with each tier (8 face builds, one per tier — same character).
+
+Each tier has: unique face, idle animation set, dialogue pool, sound cue and a
+**milestone animation** played once when the tier is first reached that day.
+
+**Even at 20,000 he barely acknowledges you.** Higher tiers change *how* he
+condescends, not whether.
+
+### 3.1 Idle behaviour
+He must feel alive when untouched. Every 3–8 s (randomised) he performs an idle
+from his tier's set: roll eyes, raise eyebrow, shake head, flex jaw, put on
+sunglasses, look away in disgust, smirk, laugh at you, admire his reflection.
+Tapping his face triggers a reaction animation + a tap line.
+
+### 3.2 Rest, vacation and pauses
+Designated rest days / vacation / pause switch his pool to recovery lines
+("Even Greek gods take Sundays off."). Inactivity roasts are suppressed. Rest
+never breaks anything permanent.
 
 ---
 
-## 3. Start of game
+## 4. Main device screen (STEPHON tab)
 
-1. Title screen → **Press Start**.
-2. Create account (or, in development builds, a local guest save).
-3. Receive a **Mysterious Egg**. The egg wobbles more as it gets closer to
-   hatching.
-4. **Walking 500 steps hatches the first Gotchi.** Hatch progress counts only
-   steps taken *after* the egg was received (see §3.1).
-5. Name the Gotchi (1–12 characters, filtered).
+- Animated LCD face (tap for reactions)
+- Today's steps (segmented digits)
+- Current mood + current remark (speech bubble on the LCD)
+- Progress toward the next tier
+- Daily personal goal
+- Last successful sync ("SYNC 2m AGO"; stale data badge after 3 h)
+- Battery indicator (decorative, tracks % of daily cap)
+- Device customization (shell selector shortcut)
+- Physical buttons: **A** = next remark, **B** = tap/poke, **C** = rest-day toggle **[PROPOSED]**
 
-### 3.1 Hatch counting rule
+---
 
-Step providers report **daily totals**, not individual steps. When the egg is
-received we store a baseline `(date, stepsSoFarThatDay)`. Hatch progress is:
+## 5. Dialogue
 
-```
-(steps on egg day − baseline) + steps on every later day
-```
+Pools per mood + per event (tap, tier-up, idle, rest, stale data, goal hit,
+personal record). Selection avoids recent repeats. Templates may only use real
+values (`{steps}`, `{toNext}`, `{goal}`); a line needing a missing value is
+skipped. Roast intensity: **Mild / Standard / Savage** (profanity only at Savage).
+Full rules: `STEPHON_PERSONALITY.md`.
 
-So a player who installs at 6 pm after walking 8,000 steps still has to walk
-500 *new* steps. This keeps the hatch a small, real first action.
+---
 
-### 3.2 Egg stages (visual)
+## 6. Real SMS (flagship, Pro)
 
-| Progress | Egg state |
+Stephon has a real phone number; players save him as a contact. Proactive texts
+(low activity, inactivity, missed goals, milestones, records, weekly/monthly/
+annual, leaderboard changes, scheduled check-ins) and two-way replies powered by
+the Claude API with authorised context. Consent, STOP/HELP, quiet hours, rest/
+vacation/pause, frequency, intensity, per-user and global caps. Full design:
+`SMS_ARCHITECTURE.md`.
+
+---
+
+## 7. Stats dashboard (STATS tab)
+
+### 7.1 Definitions (used everywhere)
+- **Recorded day:** provider reported a total (may be 0). **Missing day:** past
+  date with no data — hatched, never 0. **Today:** in progress; no record yet = 0.
+- **Calendar week:** Monday–Sunday **[PROPOSED, D-08]**. Month and year are
+  calendar months/years in the player's local zone.
+- **Total:** sum of recorded days, today included.
+- **Daily average:** sum of recorded *completed* days ÷ count of recorded
+  completed days. Today excluded; missing excluded; recorded zeros included.
+- **Comparison / improvement:** `(this avg − previous avg) ÷ previous avg`, using
+  the same average definition; for an in-progress period, compare against the
+  same number of elapsed days of the previous period **[PROPOSED]**.
+- **Lifetime daily average:** lifetime total of completed recorded days ÷ count.
+
+### 7.2 Contents
+- **Daily:** today, yesterday, goal, mood, history.
+- **Weekly:** total, average, best day, previous-week comparison, % improvement, daily chart.
+- **Monthly:** total, average, best day, best week, previous-month comparison, calendar.
+- **Annual:** total, average, best month/week/day, year-over-year, heatmap.
+- **Lifetime:** total, daily average, best day/week/month/year, count of 10K/15K/20K days, achievements.
+- Navigation across weeks, months, years.
+
+---
+
+## 8. Performance reviews & Stephon Wrapped (Phase 6)
+
+Weekly / monthly / annual reviews: real numbers + an assessment line from a
+pool (or Claude, Pro). Personal-record celebrations. Shareable graphics (no
+phone numbers or locations). Optional SMS delivery. **Stephon Wrapped** each
+December: the year in stats and sarcasm.
+
+---
+
+## 9. Competitive multiplayer (LEAGUES tab, Phase 5)
+
+Global boards (opt-in), private friend leagues via six-digit codes; weekly,
+monthly, annual, lifetime, daily-average, personal-improvement and consistency
+rankings. Rows show username, Stephon avatar (tier face), rank and authorised
+stats. Optional leaderboard-change texts.
+
+### Competitive ranks (approved, by daily average)
+| Daily average | Rank |
 |---|---|
-| 0–49 % | Gentle wobble, occasional sparkle |
-| 50–79 % | Small crack, faster wobble |
-| 80–99 % | Big crack, light leaking out |
-| 100 % | Tap to hatch → flash, shell burst, Gotchi reveal |
+| < 2,500 | Couch Commander |
+| 2,500–4,999 | Casual Civilian |
+| 5,000–7,499 | Sidewalk Apprentice |
+| 7,500–9,999 | Certified Walker |
+| 10,000–14,999 | Alpha Walker |
+| 15,000–19,999 | Sigma Walker |
+| 20,000+ | Supreme Chad |
+
+**[PROPOSED]** Rank uses the last 28 completed days' daily average (D-10).
 
 ---
 
-## 4. Daily happiness
+## 10. Hall of Chad (Phase 6)
 
-Happiness is a **daily** state derived from today's steps. It resets at the
-player's local midnight. Daily happiness **caps at 20,000 steps**; steps above
-the cap still count toward lifetime stats, coins and leaderboards.
+Permanent trophies; never lost.
 
-| Steps today | Mood | Face | Idle animation | Environment reaction | Sound |
-|---|---|---|---|---|---|
-| 0–999 | **Sleepy** | Closed eyes, tiny "o" mouth | Slow breathing bob, floating *Zzz* | Dim room, night-blue window | Soft snore blip |
-| 1,000–2,499 | **Bored** | Half-lidded, flat mouth | Slow side-to-side sway | Grey-ish window, drifting dust | Low "hmm" |
-| 2,500–4,999 | **Content** | Open dot eyes, small smile | Gentle bob | Clear morning window | Two-note chirp |
-| 5,000–7,499 | **Happy** | Bright eyes, open smile, blush | Hop every few seconds | Sunny window, floating hearts | Rising three-note jingle |
-| 7,500–9,999 | **Excited** | Sparkle eyes, big grin | Quick double-hops | Warm sky, music notes | Bouncy arpeggio |
-| 10,000–14,999 | **Ecstatic** | Star eyes, wide open mouth | Spin-hop | Sunset glow, star particles | Fanfare sting |
-| 15,000–19,999 | **Supercharged** | Determined sparkle eyes | Power-up pulse | **Golden aura**, gold sparks | Power chord sweep |
-| 20,000+ | **Gotchi Bliss** | Heart eyes | Floating, gentle rotation | **Rainbow effects**, confetti; **legendary celebration** plays once per day on reaching tier | Victory melody |
-
-**Mood transitions:** when a sync crosses a tier boundary, play a short
-"level up" moment (flash + new-mood sound + toast: *"Nubbin is Happy!"*).
-
-**[PROPOSED] Morning reset feel.** Every player wakes up to a Sleepy Gotchi.
-To keep this cozy rather than nagging, the HOME screen shows *yesterday's
-memory* ("Yesterday Nubbin was Excited ✨") until the player reaches Bored.
-See `DECISIONS.md` D-04.
-
-### 4.1 Rest days
-
-- No streak is ever *lost* in a way that removes permanent progress.
-- If yesterday was under 1,000 steps, the welcome-back message is warm:
-  *"Rest days matter. Nubbin napped with you."*
-- Consistency for evolution (§6) is measured over rolling windows that
-  tolerate rest days (e.g. "active on 5 of the last 7 days").
-
----
-
-## 5. Gotchi Coins
-
-- **Every 100 verified steps earns one Gotchi Coin.**
-- Coins are credited from lifetime verified steps, so remainders carry over
-  (99 steps today + 1 tomorrow = 1 coin). Formula:
-  `coinsEarned = floor(creditedVerifiedSteps / 100)`.
-- **[PROPOSED]** Coins are *not* capped at 20,000 daily (only happiness is).
-  See `DECISIONS.md` D-05.
-- Coins are never clawed back if a health provider later revises a day
-  downward; crediting uses each day's highest reported total. See
-  `ARCHITECTURE.md` §5.
-- Simulated steps never earn real coins. In development builds they earn
-  clearly labelled *practice coins* that do not exist on verified accounts.
-
-Spent in the SHOP (Phase 4) on furniture, wallpaper, flooring, hats,
-clothing, toys, decorations and additional habitats.
-
----
-
-## 6. Evolution and collection
-
-### 6.1 Stages
-
-`Egg → Baby → Teen (6 starter evolutions) → Adult (future)`
-
-The architecture supports **at least 50 species** (data-driven species table,
-sprite keys, rule-based evolution conditions).
-
-### 6.2 Influences
-
-| Factor | Example measurement |
+| Trophy | Requirement |
 |---|---|
-| Lifetime steps | Steps since hatch |
-| Consistency | Active days (≥ 2,500 steps) in last 14 days |
-| Walking habits | Share of steps before 10 am vs after 6 pm (needs hourly data — native only) |
-| Exploration milestones | Destinations reached (Phase 6) |
-| Creature genetics | Hidden traits rolled at egg creation, nudging which branch is favoured |
+| Baby Steps | 1,000 lifetime |
+| Neighborhood Menace | 10,000 lifetime |
+| Sidewalk Specialist | 100,000 lifetime |
+| Million Step Chad | 1,000,000 lifetime |
+| Certified Menace | 5,000,000 lifetime |
+| Walking Machine | 10,000,000 lifetime |
+| Immortal Chad | 25,000,000 lifetime |
 
-### 6.3 Starter species and six evolutions **[PROPOSED — names and art are placeholders]**
-
-Starter: **Nubbin** — a round, leaf-topped blob with oversized eyes.
-
-| Evolution | Path (what favours it) | Rarity |
-|---|---|---|
-| **Strollby** | Consistency: active most days, moderate counts | Common |
-| **Dashling** | High step totals (avg ≥ 10k) | Uncommon |
-| **Dozebud** | Balanced walker with regular rest days | Uncommon |
-| **Sunnub** | Morning walker habit | Rare |
-| **Moonub** | Evening walker habit | Rare |
-| **Wanderleaf** | Exploration milestones + genetics trait "curious" | Rare |
-
-Note that **two of the three rare evolutions do not depend on high daily
-counts** — this satisfies the "not the only path" rule.
-
-**[PROPOSED] Evolution trigger:** Baby evolves after **50,000 steps since
-hatch AND at least 7 days old**. The branch is chosen by scoring each
-candidate's conditions; genetics breaks ties. See `DECISIONS.md` D-07.
-
-### 6.4 Collection book
-
-- Grid of species: discovered (full colour), seen (silhouette), unknown (?).
-- Each entry: name, rarity, flavour text, date discovered, how it was earned.
-- Discovery history timeline.
-- Achievements tab (walking milestones, decorating, social).
+Plus records, consistency, competitive wins, improvement, league championships,
+annual accomplishments and **healthy recovery habits** (e.g. "Recovery Is
+Anabolic": took a rest day after a 20K day).
 
 ---
 
-## 7. Activity dashboard (ACTIVITY tab)
+## 11. Customization (CUSTOMIZE tab)
 
-A real fitness dashboard. **Definitions are fixed here and used everywhere.**
-
-### 7.1 Data states
-
-- **Recorded day:** the provider returned a total for that date (may be 0).
-- **Missing day:** no data for that date (phone off, before install, not yet
-  synced). Shown hatched/grey, never as 0.
-- **Future day:** after today. Not shown as missing.
-
-### 7.2 Calculations
-
-| Metric | Definition |
-|---|---|
-| Total (period) | Sum of steps on recorded days in the period, *including today* |
-| Daily average | Sum of steps on recorded **completed** days ÷ number of recorded completed days. Today is excluded because it is still in progress. Missing days are excluded, recorded zeros are included. |
-| Coverage | "X of Y days recorded" where Y = completed days in the period |
-| Partial period | A period containing today is labelled **In progress (n of N days)** |
-| Personal best day | Highest single recorded day, any time (today included) |
-| Personal best week | Highest calendar-week total (weeks run **Monday–Sunday**, **[PROPOSED]** D-08) |
-| Lifetime | Sum of all recorded days |
-
-### 7.3 Contents
-
-Today · Yesterday · Week / Month / Year total and daily average (navigable to
-past periods) · Lifetime · Personal best day · Personal best week · Calendar
-history (month grid, missing vs zero distinguished) · Bar chart (days of the
-week/month) · Line chart (monthly totals across a year) · Milestones · Personal
-goal tracking (default goal 7,500 steps/day, editable).
-
-### 7.4 Walking milestones (initial set)
-
-Lifetime: 10k, 50k, 100k, 250k, 500k, 1M, 2.5M, 5M, 10M steps.
-Single day: 5k, 10k, 15k, 20k. Goal streaks: 3, 7, 30 days hitting personal goal.
+**Shells:** Original Yellow, Atomic Purple, Transparent Green, Matte Black,
+Chrome, Neon Orange, Retro Sports Edition, Gold Championship Edition.
+**Cosmetics:** aviators, wraparound sport shades, mullet, mustache, beard, gold
+chain, sweatband, tracksuit, retro workout accessories.
+Unlocked by achievements and optional purchase; **never** a competitive
+advantage. (The brief's "Oakley-inspired" shades are named generically to
+avoid trademark issues — D-19.)
 
 ---
 
-## 8. Social (FRIENDS tab — Phase 3)
+## 12. Navigation (approved)
 
-- Persistent accounts, friends, private **friend leagues** and **family
-  leagues**, joined by **six-digit invitation codes**.
-- Rankings: weekly, monthly, annual, lifetime, daily average, personal
-  improvement; global leaderboards; cooperative walking challenges.
-- Each row shows the player's Gotchi sprite, username, current mood and the
-  relevant statistic.
-- **Only verified steps** (native health providers) appear on competitive
-  boards. Simulated steps never do.
-- **Privacy:** private profiles, optional leaderboard participation (off by
-  default for child accounts), never expose precise location or routes.
-  Steps are stored as daily totals only — no GPS is ever collected.
-- **[PROPOSED] Personal improvement** = this week's daily average ÷ the
-  player's average over the previous four completed weeks. D-10.
+`STEPHON · STATS · LEAGUES · HALL OF CHAD · CUSTOMIZE · TEXTS · SETTINGS`
+
+Seven bottom tabs on phones (icon + short label). **[PROPOSED]** If testing
+shows seven is cramped, SETTINGS moves to a gear on the device screen (D-11).
 
 ---
 
-## 9. Habitat (HOME tab)
-
-Each Gotchi lives in a customizable room: furniture on a tile grid, wallpaper,
-flooring, wearable hats/clothing, toys, decorations, plus additional habitats.
-Persistent inventory and placement system (Phase 4). The window in the room
-reflects today's mood (sky colour, weather, particles).
-
-## 10. Exploration (EXPLORE tab — Phase 6)
-
-Steps advance the Gotchi along a fictional route map (forests, beaches,
-mountains, snowy villages, deserts, magical islands). Rewards: treasure,
-cosmetics, rare eggs, souvenirs. **No GPS.** Distance = steps.
-
----
-
-## 11. Navigation
-
-`HOME · ACTIVITY · EXPLORE · SHOP · FRIENDS · COLLECTION` — bottom tab bar,
-portrait, thumb-reachable. Tabs not yet built show a friendly "coming soon"
-card naming the phase.
-
----
-
-## 12. Audience and tone
-
-- Children and adults. Copy is short, warm, readable at a 7-year-old level
-  where possible.
-- No guilt mechanics, no "your pet is sad because of you" messaging. Low
-  moods are sleepy or bored, never sick or crying.
-- Daily happiness capping at 20,000 avoids rewarding unhealthy extremes.
-- **[PROPOSED]** Child accounts (under 13) get restricted social features.
-  D-02 — this is the biggest open design/legal question.
+## 13. Safety rules (non-negotiable)
+- No body, weight, appearance, disability, illness or medical jokes.
+- No encouragement of unsafe exercise; never suggest walking through pain,
+  illness, injury, heat or at night alone; the 20K cap exists partly for this.
+- No inactivity roasts on stale/unavailable data, during rest/vacation/pause,
+  or in quiet hours.
+- If a player mentions injury, illness, pain or crisis, Stephon drops the bit
+  and responds kindly (`STEPHON_PERSONALITY.md` §6).

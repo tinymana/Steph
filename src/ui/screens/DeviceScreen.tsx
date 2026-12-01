@@ -1,0 +1,97 @@
+import { useEffect, useState } from 'react';
+import { MOOD_TIERS, moodProgress } from '../../domain/mood';
+import { game, useGame } from '../../game/store';
+import { Device } from '../device/Device';
+import { fmt } from '../format';
+
+const SIM_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_SIMULATED_STEPS === 'true';
+
+export function DeviceScreen() {
+  const { save, today, remark } = useGame();
+  // Keep him talking: a fresh remark every ~14 s if nothing else happened.
+  useEffect(() => {
+    const h = setTimeout(() => game.nextRemark(true), 14_000);
+    return () => clearTimeout(h);
+  }, [remark?.key]);
+  if (!save) return null;
+  const steps = save.steps[today] ?? 0;
+  const mp = moodProgress(steps);
+  const goal = save.settings.dailyGoal;
+
+  return (
+    <div className="screen device-screen">
+      <Device />
+
+      <section className="card progress-card">
+        <div className="tier-track" aria-label={`Tier ${mp.current.level + 1} of 8`}>
+          {MOOD_TIERS.map((t) => {
+            const fill = t.level < mp.current.level ? 1 : t.level === mp.current.level ? (mp.next ? mp.fraction : 1) : 0;
+            return (
+              <span key={t.id} className={`tier ${t.level === mp.current.level ? 'tier-now' : ''}`} title={`${t.name} · ${fmt(t.min)}+`}>
+                <span style={{ width: `${fill * 100}%` }} />
+              </span>
+            );
+          })}
+        </div>
+        <div className="progress-row">
+          <div>
+            <div className="label">Next mood</div>
+            <div className="value">{mp.next ? <><b className="num">{fmt(mp.stepsToNext)}</b> to {mp.next.name}</> : <>Maxed. Extra steps still count.</>}</div>
+          </div>
+          <div className="right">
+            <div className="label">Daily goal</div>
+            <div className="value"><b className="num">{fmt(Math.min(steps, goal))}</b> / {fmt(goal)}</div>
+          </div>
+        </div>
+        <div className="goal-bar"><span style={{ width: `${Math.min(1, steps / goal) * 100}%` }} /></div>
+      </section>
+
+      {SIM_ENABLED && <SimPanel />}
+      {SIM_ENABLED && <WalkFab />}
+    </div>
+  );
+}
+
+/** Floating walk toggle so you can watch the face transform without scrolling. */
+function WalkFab() {
+  const { walking } = useGame();
+  return (
+    <button className={`walk-fab ${walking ? 'on' : ''}`} onClick={() => game.toggleWalk()} aria-label={walking ? 'Stop simulated walk' : 'Start simulated walk'}>
+      <span>{walking ? '■' : '▶'}</span>
+      <small>{walking ? 'STOP' : 'WALK'}</small>
+    </button>
+  );
+}
+
+function SimPanel() {
+  const { walking, save } = useGame();
+  const [open, setOpen] = useState(true);
+  if (!save) return null;
+  return (
+    <section className="sim-panel">
+      <button className="sim-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span className="sim-badge">SIMULATED STEPS</span>
+        <span className="sim-title">Test controls</span>
+        <span aria-hidden>{open ? '▾' : '▸'}</span>
+      </button>
+      {open && (
+        <>
+          <div className="sim-grid">
+            <button className={`btn wide ${walking ? 'btn-live' : 'btn-hot'}`} onClick={() => game.toggleWalk()}>
+              {walking ? '■ Stop walking' : '▶ Go for a walk'}
+            </button>
+            <button className="btn" onClick={() => game.addSteps(500)}>+500</button>
+            <button className="btn" onClick={() => game.addSteps(2500)}>+2,500</button>
+            <button className="btn" onClick={() => game.addSteps(5000)}>+5,000</button>
+            <button className="btn half" onClick={() => game.nextDay()}>Next day</button>
+            <button className="btn half" onClick={() => game.seedHistory()}>Seed a year</button>
+            <button className={`btn wide ${save.sim.offline ? 'btn-live' : ''}`} onClick={() => game.toggleOffline()}>
+              {save.sim.offline ? 'Phone back online' : 'Phone stops syncing (stale data)'}
+            </button>
+          </div>
+          <p className="fine">Simulated steps never reach leaderboards or messages.</p>
+        </>
+      )}
+    </section>
+  );
+}
