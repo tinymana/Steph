@@ -576,7 +576,7 @@ class GameStore {
     sfx.play('shush');
     if (s.settings.haptics !== false) buzz.shush();
     this.cue(`shush${level}` as Cue['name']);
-    this.setSave({ ...s, shush: { until, level, day: today } });
+    this.setSave({ ...s, shush: { until, level, day: today }, flags: level >= 3 ? { ...s.flags, stormedOff: true } : s.flags });
     this.scheduleReplan(); // shushed means no nags either
     this.say(`shush${level}` as DialogueEvent, true);
   }
@@ -709,6 +709,11 @@ class GameStore {
     for (const n of got) this.log('nag', n.body);
   }
 
+  /** What the player has done, for cosmetic unlocks. */
+  progress() {
+    const s = this.state.save!;
+    return { steps: s.steps, peakTier: s.peakTier, goal: s.settings.dailyGoal, flags: s.flags };
+  }
   setStartScreen(startScreen: string) {
     const s = this.state.save;
     if (!s) return;

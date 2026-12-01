@@ -177,3 +177,42 @@ Gold Championship Edition (engraved gold).
 | Splash | 2732 × 2732, logo centred on `#120D1C` |
 | Store screenshots | iPhone 6.9" display size |
 | Trophy icons | 256 × 256 |
+
+## Device cases: ChatGPT image prompts (A-24)
+Cases are drawn in code (shape, LCD, buttons stay pixel-perfect); the art supplies the **finish** as a
+seamless texture tile that's laid over the case body. Optional full renders are for the store and site.
+
+**Texture tile (one per finish):**
+> Seamless, tileable square texture, 1024×1024, of the surface finish of a 1990s plastic keychain gadget
+> case: **[FINISH]**. Flat, straight-on, evenly lit, no perspective, no shadows, no objects, no text,
+> no logos. Fine real-world detail (moulding grain, subtle speckle, slight wear) so it reads at small
+> sizes. Colours bold and saturated, retro 1990s toy-store energy. The left/right and top/bottom edges
+> must tile with no visible seam.
+
+**Full render (marketing):**
+> Product photo of a retro 1990s keychain step-counter called "STEPHON STEP-COMMANDER 2000", front view,
+> centred, on a transparent background, 1024×1280. Rounded-square body (NOT egg-shaped), finish:
+> **[FINISH]**. Small keyring eyelet top-left with a metal ball chain, embossed brand plate "STEPHON" with
+> "STEP-COMMANDER 2000" underneath, a large blank pale-green LCD window (#A3B98A) with a dark bezel, four
+> oval red pill buttons labelled A, B, C, D in a row, and a small speaker grille of six slots below them.
+> Studio lighting, soft reflection, crisp edges. No characters on the screen, no other text.
+
+Finishes (✓ = already in the app as a colour; the rest are new):
+| Case | [FINISH] text | Unlock |
+|---|---|---|
+| ✓ Original Yellow | glossy sunflower-yellow ABS plastic | free |
+| ✓ Atomic Purple | translucent smoky purple plastic showing faint circuit-board shapes inside | free |
+| ✓ Neon Orange | glossy neon orange plastic | 1,000 lifetime steps |
+| ✓ Transparent Green | clear lime-green translucent plastic, visible screws and circuit board | 10,000 lifetime |
+| ✓ Retro Sports | white plastic with navy and red sport stripes like a 90s track jacket | goal on 10 days |
+| ✓ Matte Black | soft-touch matte black plastic with a subtle carbon sheen | 100,000 lifetime |
+| ✓ Chrome | mirror-polished chrome reflecting a sunset gym | 7-day goal streak |
+| ✓ Gold Championship | polished 24-karat gold with engraved laurel pattern | 1,000,000 lifetime |
+| Camo | military green camouflage moulded plastic | 30 days logged |
+| Woodgrain | 1970s faux walnut woodgrain vinyl | 50 days logged |
+| Synthwave Sunset | gradient sunset (purple → pink → orange) with neon grid lines | reach Ascended 10 days |
+| Marble Greek God | white Carrara marble with gold veins | 3,000,000 lifetime |
+| Carbon Fiber | woven carbon fibre with a glossy clear coat | 30-day goal streak |
+| Diamond Edition | faceted crystal pavé that sparkles | 5,000,000 lifetime |
+
+Avoid other brands' names and the egg-shaped virtual-pet silhouette (D-18).

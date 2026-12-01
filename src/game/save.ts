@@ -56,6 +56,8 @@ export interface StephonSave {
   /** Voice pack 2 bookkeeping: greetings done today, once-a-week/day moments. */
   greeted?: { day: LocalDate; parts: string[] };
   momentLog?: { beatLastWeek?: string; comeback?: LocalDate };
+  /** One-way achievements used by cosmetic unlocks. */
+  flags?: { stormedOff?: boolean };
 }
 
 export function newSave(

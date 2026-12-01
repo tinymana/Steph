@@ -4,7 +4,7 @@ import { START_ART } from '../startArt';
 
 export function TitleScreen() {
   const { save } = useGame();
-  const s = startScreenFor(save?.settings.startScreen, { steps: save?.steps ?? {}, peakTier: save?.peakTier ?? {} });
+  const s = startScreenFor(save?.settings.startScreen, { steps: save?.steps ?? {}, peakTier: save?.peakTier ?? {}, goal: save?.settings.dailyGoal ?? 10_000, flags: save?.flags });
   const b = s.button;
   return (
     <button className="title-screen" style={{ background: s.bg }} onClick={() => game.pressStart()} aria-label="Press start">

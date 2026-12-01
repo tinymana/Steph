@@ -3,6 +3,7 @@ import { moodForSteps, moodProgress } from '../../domain/mood';
 import { game, useGame } from '../../game/store';
 import { StephonLCD } from '../stephon/StephonLCD';
 import { SevenSeg } from './SevenSeg';
+import { shellUnlocked } from '../../domain/unlocks';
 
 function syncLabel(mins: number, offline: boolean) {
   if (offline || mins >= 180) return `SYNC ${Math.floor(mins / 60)}H AGO`;
@@ -34,7 +35,7 @@ export function Device() {
   const art = (save.settings.faceStyle ?? 'art') === 'art';
 
   return (
-    <div className={`device shell-${save.settings.shell}`}>
+    <div className={`device shell-${shellUnlocked(save.settings.shell, game.progress()) ? save.settings.shell : 'original_yellow'}`}>
       <span className="device-eyelet" aria-hidden />
       <div className="device-brand">
         <span className="brand-word">STEPHON</span>
