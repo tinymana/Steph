@@ -17,7 +17,7 @@ code from GitHub (branch `stephon`).
 3. **Sign the app in Xcode.**
    - In the left sidebar click **App** (the blue icon), then the **App** target.
    - Open **Signing & Capabilities**.
-   - **Team:** pick your Apple ID (shows as "Your Name (Personal Team)").
+   - **Team:** pick your paid Apple Developer team (not the one marked "Personal Team").
    - If Xcode says the bundle identifier is taken, change
      `com.tinymana.stephon` to something unique, like `com.yourname.stephon`.
    - **HealthKit** should already be listed under capabilities.
@@ -50,7 +50,7 @@ Then press ▶ Run in Xcode again.
   Personal Team, a paid Apple Developer membership is required. Push
   notifications, TestFlight and HealthKit background delivery need the paid
   membership in any case.
-- **Background updates** are switched off for now (that capability needs the paid
-  membership). Stephon updates when the app is open.
+- **Background updates** are on (HealthKit background delivery, needs the paid
+  membership's team selected in Signing). iOS wakes the app at most about hourly.
 - **Saves** live on the phone. Deleting the app deletes the save until online
   accounts are switched on.

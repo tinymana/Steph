@@ -7,9 +7,8 @@ iOS shell with a native plugin.
 ## 1. Plugin surface (custom Swift Capacitor plugin — D-12)
 
 **Implemented:** `native/stephon-healthkit/` (Swift, Swift Package Manager), JS
-side `src/providers/steps/HealthKitStepProvider.ts`. Entitlement: HealthKit only;
-the background-delivery entitlement is added once the paid Apple Developer
-membership exists. Run steps: `docs/IOS_SETUP.md`.
+side `src/providers/steps/HealthKitStepProvider.ts`. Entitlements: HealthKit + background delivery
+(paid Apple Developer membership, enrolled 2026-12-01). Run steps: `docs/IOS_SETUP.md`.
 
 ```
 isAvailable() → { available }
