@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------------------------------------------------------------- the device */
 .device {
   --shell: #f2c230; --shell-2: #d99a12; --shell-ink: #3a2400; --pill: #e2402a; --pill-2: #a61f12;
-  position: relative; align-self: center; width: calc(var(--lcd-w) + 64px); max-width: 100%;
+  position: relative; align-self: center; width: 100%; max-width: 520px;
   padding: 18px 20px 16px; border-radius: 44px 44px 56px 56px;
   background:
     radial-gradient(circle at 20% 15%, rgba(255,255,255,0.45), transparent 35%),
@@ -121,7 +121,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .device-brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; line-height: 1; }
 .brand-word { font-weight: 900; font-style: italic; font-size: 20px; letter-spacing: 0.04em; }
 .brand-model { font-size: 8px; font-weight: 800; letter-spacing: 0.24em; opacity: 0.7; margin-top: 3px; }
-.bezel { padding: 10px; border-radius: 18px; background: #2b2a33; box-shadow: inset 0 3px 8px rgba(0,0,0,0.6), 0 2px 0 rgba(255,255,255,0.35); }
+.bezel { padding: 8px; border-radius: 18px; background: #2b2a33; box-shadow: inset 0 3px 8px rgba(0,0,0,0.6), 0 2px 0 rgba(255,255,255,0.35); }
 .lcd { background: var(--lcd); border-radius: 8px; padding: 6px 8px 8px; color: var(--lcd-ink); font-family: 'VT323', ui-monospace, monospace;
   box-shadow: inset 0 0 18px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center; }
 .lcd-status { width: 100%; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1; min-height: 16px; }
@@ -141,6 +141,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sevenseg .seg-off { fill: rgba(29,42,23,0.08); }
 .lcd-mood { width: 100%; font-size: 18px; letter-spacing: 0.1em; border-top: 2px solid rgba(29,42,23,0.6); margin-top: 4px; padding-top: 2px; }
 .lcd-remark { width: 100%; margin: 2px 0 0; font-size: 21px; line-height: 1.02; min-height: 3.06em; text-align: left; animation: type-in 0.35s steps(6); }
+/* Full-screen Stephon: the face is the whole LCD, readouts float on top of him. */
+.lcd-full { position: relative; padding: 0 0 18px; overflow: hidden; display: block; }
+.lcd-full .lcd-face { display: block; width: 100%; margin: 0; cursor: pointer; }
+.lcd-full .lcd-canvas { width: 100%; height: auto; transform-origin: 50% 42%; transition: transform 0.18s steps(3); }
+.lcd-full .lcd-face.in-face .lcd-canvas { transform: scale(1.32); }
+@media (prefers-reduced-motion: reduce) { .lcd-full .lcd-canvas { transition: none; } .lcd-full .lcd-face.in-face .lcd-canvas { transform: none; } }
+.hud { position: absolute; pointer-events: none; line-height: 1; color: var(--lcd-ink); }
+.hud-tl { top: 6px; left: 7px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.hud-tl .lcd-foot { font-size: 13px; letter-spacing: 0.12em; }
+.hud-tr { top: 6px; right: 7px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 15px; text-align: right; }
+.hud-tr .lcd-tier { font-size: 20px; }
+.hud-tr .lcd-sync { flex: none; max-width: 5.5em; }
+.hud-tl, .hud-tr { padding: 2px 3px; background: rgba(163,185,138,0.72); border-radius: 3px; }
+.hud-bottom { left: 0; right: 0; bottom: 0; padding: 3px 8px 6px; background: rgba(163,185,138,0.86); border-top: 2px solid rgba(29,42,23,0.6); }
+.hud-bottom .lcd-mood { border: none; margin: 0; padding: 0; font-size: 14px; letter-spacing: 0.14em; opacity: 0.8; }
+.hud-bottom .lcd-remark { min-height: 2.04em; font-size: 20px; margin-top: 1px; }
+.hud-bottom .lcd-remark.long { font-size: 17px; }
 @keyframes type-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .device-buttons { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
 .pill { width: 70px; height: 40px; border: none; border-radius: 20px; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;

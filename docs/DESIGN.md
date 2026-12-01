@@ -44,6 +44,10 @@ almost impossible to impress, secretly supportive. Believes your achievements ar
 - **Screen:** monochrome green LCD, 64 × 48 logical pixels, 1-bit (on/off), faint
   "ghost" off-pixels visible like a real 90s display.
 - **Stephon on LCD:** same character simplified: pompadour, brows, sunglasses, jaw.
+- **Stephon owns the whole screen:** his face fills the LCD edge to edge. Battery +
+  step digits float top-left, tier + sync top-right, and the mood + his line sit in a
+  band over his shoulders (never over the chin). When he talks or gets poked he
+  leans into the glass (a quick 1.3× punch-in, off with reduced motion).
 - **Digits:** seven-segment LCD numbers with faint ghost segments.
 - **Device shell:** rounded-square plastic keychain gadget (NOT egg-shaped), keyring
   eyelet top-left, brand plate "STEPHON · STEP-COMMANDER 2000", three pill buttons

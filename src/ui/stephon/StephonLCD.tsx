@@ -53,13 +53,15 @@ export interface StephonLCDProps {
   idle?: boolean;
   /** Freeze on the base face (reduced motion, thumbnails). */
   still?: boolean;
+  /** Stretch to fill the parent's width (the device screen). */
+  fill?: boolean;
 }
 
 const LCD_BG = '#a3b98a';
 const LCD_GHOST = 'rgba(29, 42, 23, 0.07)';
 const LCD_ON = '#1d2a17';
 
-export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0, scale = 4, idle = true, still = false }: StephonLCDProps) {
+export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0, scale = 4, idle = true, still = false, fill = false }: StephonLCDProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [patch, setPatch] = useState<Patch>({});
   const [blink, setBlink] = useState(false);
@@ -143,7 +145,7 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
     const c = canvas.current;
     if (!c) return;
     const dpr = Math.min(3, window.devicePixelRatio || 1);
-    const px = scale * dpr;
+    const px = (fill ? 8 : scale) * dpr;
     c.width = LCD_W * px;
     c.height = LCD_H * px;
     const ctx = c.getContext('2d')!;
@@ -157,13 +159,13 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
         ctx.fillStyle = on ? (spec.invert ? LCD_BG : LCD_ON) : LCD_GHOST;
         ctx.fillRect(x * px, y * px, px - gap, px - gap);
       }
-  }, [spec, scale]);
+  }, [spec, scale, fill]);
 
   return (
     <canvas
       ref={canvas}
       className="lcd-canvas"
-      style={{ width: LCD_W * scale, height: LCD_H * scale }}
+      style={fill ? { width: '100%', height: 'auto' } : { width: LCD_W * scale, height: LCD_H * scale }}
       role="img"
       aria-label={`Stephon, tier ${tier + 1} of 8`}
     />

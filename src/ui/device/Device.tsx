@@ -4,11 +4,6 @@ import { game, useGame } from '../../game/store';
 import { StephonLCD } from '../stephon/StephonLCD';
 import { SevenSeg } from './SevenSeg';
 
-function lcdScale() {
-  const w = Math.min(window.innerWidth, 520);
-  return Math.max(3, Math.min(5, Math.floor((w - 100) / 64)));
-}
-
 function syncLabel(mins: number, offline: boolean) {
   if (offline || mins >= 180) return `SYNC ${Math.floor(mins / 60)}H AGO`;
   if (mins < 1) return 'SYNCED NOW';
@@ -19,12 +14,14 @@ function syncLabel(mins: number, offline: boolean) {
 /** The retro device: original rounded-square shell, LCD, segment digits and pill buttons. */
 export function Device() {
   const { save, today, remark, tapTick, tierUpTick } = useGame();
-  const [scale, setScale] = useState(lcdScale);
+  // Every time he talks (or you poke him) he leans right into the glass.
+  const [inFace, setInFace] = useState(false);
   useEffect(() => {
-    const on = () => setScale(lcdScale());
-    window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
-  }, []);
+    if (!remark?.key && !tapTick) return;
+    setInFace(true);
+    const h = setTimeout(() => setInFace(false), 1600);
+    return () => clearTimeout(h);
+  }, [remark?.key, tapTick]);
   if (!save) return null;
   const steps = save.steps[today] ?? 0;
   const tier = moodForSteps(steps);
@@ -35,31 +32,34 @@ export function Device() {
   const cells = Math.round(mp.dailyFraction * 4);
 
   return (
-    <div className={`device shell-${save.settings.shell}`} style={{ ['--lcd-w' as string]: `${64 * scale}px` }}>
+    <div className={`device shell-${save.settings.shell}`}>
       <span className="device-eyelet" aria-hidden />
       <div className="device-brand">
         <span className="brand-word">STEPHON</span>
         <span className="brand-model">STEP-COMMANDER 2000</span>
       </div>
       <div className="bezel">
-        <div className="lcd">
-          <div className="lcd-status">
+        {/* Stephon owns the whole screen; the readouts sit on top of him. */}
+        <div className="lcd lcd-full">
+          <button className={`lcd-face ${inFace ? 'in-face' : ''}`} onClick={() => game.poke()} aria-label="Poke Stephon">
+            <StephonLCD tier={tier.level} resting={resting} tapTick={tapTick} tierUpTick={tierUpTick} fill />
+          </button>
+          <div className="hud hud-tl">
             <span className="lcd-batt" aria-label={`Daily progress ${Math.round(mp.dailyFraction * 100)}%`}>
               {[0, 1, 2, 3].map((i) => <i key={i} className={i < cells ? 'on' : ''} />)}
             </span>
-            <span className={`lcd-sync ${stale ? 'blink' : ''}`}>{stale ? '! ' : ''}{syncLabel(mins, save.sim.offline)}</span>
-            {resting && <span className="lcd-tag">REST</span>}
-            <span className="lcd-tier">{tier.level + 1}/8</span>
-          </div>
-          <button className="lcd-face" onClick={() => game.poke()} aria-label="Poke Stephon">
-            <StephonLCD tier={tier.level} resting={resting} tapTick={tapTick} tierUpTick={tierUpTick} scale={scale} />
-          </button>
-          <div className="lcd-readout">
+            <SevenSeg value={steps} digits={5} height={22} label={`${steps} steps today`} />
             <span className="lcd-foot" aria-hidden>STEPS</span>
-            <SevenSeg value={steps} digits={5} height={Math.round(scale * 9)} label={`${steps} steps today`} />
           </div>
-          <div className="lcd-mood">{tier.name.toUpperCase()}</div>
-          <p className="lcd-remark" key={remark?.key} aria-live="polite">{remark?.text ?? '…'}</p>
+          <div className="hud hud-tr">
+            <span className="lcd-tier">{tier.level + 1}/8</span>
+            {resting && <span className="lcd-tag">REST</span>}
+            <span className={`lcd-sync ${stale ? 'blink' : ''}`}>{stale ? '! ' : ''}{syncLabel(mins, save.sim.offline)}</span>
+          </div>
+          <div className="hud hud-bottom">
+            <div className="lcd-mood">{tier.name.toUpperCase()}</div>
+            <p className={`lcd-remark ${(remark?.text.length ?? 0) > 64 ? 'long' : ''}`} key={remark?.key} aria-live="polite">{remark?.text ?? '…'}</p>
+          </div>
         </div>
       </div>
       <div className="device-buttons">
