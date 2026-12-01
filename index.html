@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEPHON</title>
+<meta name="description" content="STEPHON — 10,000 steps? Cute. A fitness tracker with an attitude problem, by Tiny Mana Studios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE    infomercial swagger over a night-gym poster; dry, confident, funny
+IDEA     a 1990s product box / infomercial for a keychain gadget that judges you
+PICTURE  the supplied key art, full-bleed, then a wall of his eight LCD faces
+COLOUR   deep violet night (dominant), sunset orange (support), hot gold (accent) — from the key art
+TYPE     Anton for poster headlines, Inter for reading, VT323 for LCD captions
+LAYOUT   nav → art → pitch band → mood wall → how it works → dev notes (feed + editor composer) → footer
+*/
+:root{color-scheme:dark;--bg:#160c28;--bg2:#21123a;--card:#2a1848;--line:rgba(255,255,255,.1);--ink:#fbf3ff;--ink2:#cbb8de;--ink3:#9a87b0;
+  --orange:#ff7a2f;--pink:#ff3d7f;--gold:#ffc93c;--lcd:#a3b98a;--lcdink:#1d2a17}
+:root[data-theme=light]{color-scheme:light;--bg:#fff6ea;--bg2:#ffe9d1;--card:#ffffff;--line:rgba(40,15,70,.12);--ink:#21103d;--ink2:#4c3a66;--ink3:#7a6894}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,88px) 0}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:24px}
+p{margin:0}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:62ch}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(22,12,40,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+:root[data-theme=light] .nav{background:rgba(255,246,234,.9)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.02em;text-decoration:none;
+  background:linear-gradient(180deg,var(--gold),var(--orange) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-8deg)}
+.nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:15px;padding:10px 0}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:800;
+  background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border:none;font-size:16px;cursor:pointer}
+.cta.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.cta:focus-visible,.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{background:#1e0e3c}
+.hero picture img{width:100%;height:auto;max-height:82vh;object-fit:cover;object-position:center top}
+.pitch{background:var(--orange);color:#1a0b05}
+.pitch .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(32px,4vw,56px)}
+.pitch h1{font-size:clamp(40px,6vw,64px);color:#1a0b05}
+.pitch p{font-size:18px;max-width:52ch;margin-top:14px}
+.pitch .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.pitch .cta{background:#1a0b05;color:var(--gold)}
+.pitch .cta.ghost{background:none;border-color:rgba(26,11,5,.35);color:#1a0b05}
+
+/* moods */
+.moods-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mood{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mood .screen{background:var(--lcd);border-radius:10px;padding:8px;box-shadow:inset 0 0 0 6px #2b2a33}
+.mood .screen img{width:100%;image-rendering:pixelated;border-radius:4px}
+.mood .lcdtxt{font-family:VT323,monospace;color:var(--lcdink);font-size:20px;line-height:1;margin-top:6px;min-height:2em}
+.mood b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.01em}
+.mood .range{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:14px;white-space:nowrap}
+.mood .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mood.ascend{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,60,.35)}
+
+/* how */
+.how{background:var(--bg2)}
+.how .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{border-top:4px solid var(--orange);padding-top:16px}
+.step:nth-child(2){border-color:var(--pink)}
+.step:nth-child(3){border-color:var(--gold)}
+.step p{color:var(--ink2);margin-top:8px}
+.quote{margin-top:36px;font-family:VT323,monospace;font-size:clamp(24px,3vw,32px);background:var(--lcd);color:var(--lcdink);padding:18px 22px;border-radius:14px;box-shadow:inset 0 0 0 8px #2b2a33;max-width:720px}
+
+/* dev notes */
+.notes-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}
+.notes-layout.editor{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.feed{display:flex;flex-direction:column;gap:18px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.note header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--ink3);font-size:14px}
+.tag{font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,122,47,.16);color:var(--orange)}
+.tag.Design{background:rgba(255,61,127,.16);color:var(--pink)}
+.tag.Art{background:rgba(255,201,60,.16);color:var(--gold)}
+.tag.Audio{background:rgba(163,185,138,.18);color:#bcd3a2}
+.note h3{margin:10px 0 10px;font-size:clamp(24px,3vw,30px)}
+.note .body p{color:var(--ink2);margin-top:10px;max-width:68ch;white-space:pre-wrap}
+.note .tools{display:flex;gap:10px;margin-top:16px}
+.note .tools button,.small{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink2);font:600 14px Inter,sans-serif;cursor:pointer}
+.small.danger{color:#ff8a8a;border-color:rgba(255,138,138,.4)}
+.empty,.status{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:24px;color:var(--ink2)}
+.composer{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.composer label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:var(--ink2)}
+.composer input,.composer select,.composer textarea{font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.composer textarea{min-height:220px;resize:vertical}
+.composer .row{display:flex;gap:10px;flex-wrap:wrap}
+.composer .hint{font-size:13px;color:var(--ink3)}
+.composer .err{color:#ff8a8a;font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(max-width:900px){.moods{grid-template-columns:repeat(2,minmax(0,1fr))}.notes-layout.editor{grid-template-columns:minmax(0,1fr)}.composer{position:static;order:-1}}
+@media(max-width:700px){.pitch .wrap{grid-template-columns:minmax(0,1fr)}.pitch .actions{justify-content:flex-start}.how .grid{grid-template-columns:minmax(0,1fr)}.nav nav a.hide-sm{display:none}}
+@media(max-width:420px){.nav nav{gap:12px}.nav nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="STEPHON home">STEPHON</a>
+    <nav aria-label="Sections">
+      <a href="#moods" class="hide-sm">Moods</a>
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#notes">Dev notes</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="STEPHON key art">
+    <picture>
+      <source media="(min-width: 700px)" srcset="hero-wide.webp">
+      <img src="hero-tall.webp" width="900" height="1599" alt="Stephon, a smug muscle-bound fitness bro in sunglasses, beside his LCD step-counter keychain at sunset. 10,000 steps? Cute.">
+    </picture>
+  </section>
+
+  <section class="pitch">
+    <div class="wrap">
+      <div>
+        <h1>A fitness tracker with an attitude problem.</h1>
+        <p>Stephon lives in a 1990s LCD keychain and watches every step you take. Walk more and he gets more muscular, more handsome and more insufferable. Even at 20,000 steps, he barely looks up.</p>
+      </div>
+      <div class="actions">
+        <a class="cta" href="https://claude.ai/artifact/AszMCX2NRkziGVK6rcc238">Play the prototype</a>
+        <a class="cta ghost" href="#notes">Read the dev notes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="moods">
+    <div class="wrap">
+      <div class="moods-head">
+        <h2>Eight moods. Zero approval.</h2>
+        <p class="lede">Your daily steps decide his face. His jaw grows with every tier. At 15,000 the sunglasses come out.</p>
+      </div>
+      <div class="moods" id="moodWall"></div>
+    </div>
+  </section>
+
+  <section class="band how" id="how">
+    <div class="wrap">
+      <h2>He is not your virtual pet. You are his project.</h2>
+      <div class="grid">
+        <div class="step"><h3>You walk</h3><p>Real steps from Apple Health drive his mood. Rest days are respected, nothing permanent is ever lost, and he never judges you on stale data.</p></div>
+        <div class="step"><h3>He judges</h3><p>Push notifications when you hit milestones, chat when you want to argue, and a weekly performance review in your inbox. Every number he quotes is real.</p></div>
+        <div class="step"><h3>You compete</h3><p>Private leagues with six-digit codes, competitive ranks from Couch Commander to Supreme Chad, and a Hall of Chad full of trophies you keep forever.</p></div>
+      </div>
+      <p class="quote">"You averaged 12,482 steps last week. Today you've done 846. Did you retire?"</p>
+    </div>
+  </section>
+
+  <section class="band" id="notes">
+    <div class="wrap">
+      <h2>Dev notes</h2>
+      <p class="lede" style="margin-top:12px">Straight from Tiny Mana Studios: what we built, what we broke, what Stephon said about it.</p>
+      <div class="notes-layout" id="notesLayout">
+        <div class="feed" id="feed" aria-live="polite"><div class="status">Loading notes…</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tiny Mana Studios. STEPHON is in development; art and sound in the prototype are placeholders.</span>
+    <span>Stephon is an original fictional character.</span>
+  </div>
+</footer>
+
+<template id="composerTpl">
+  <form class="composer" id="composer" novalidate>
+    <h3 id="composerTitle">Post a dev note</h3>
+    <label>Title<input id="fTitle" maxlength="90" required placeholder="Stephon learned to roll his eyes"></label>
+    <label>Tag
+      <select id="fTag"><option>Build</option><option>Design</option><option>Art</option><option>Audio</option><option>Business</option></select>
+    </label>
+    <label>Note<textarea id="fBody" maxlength="6000" required placeholder="What changed, what's next. Blank lines make paragraphs."></textarea></label>
+    <p class="err" id="fErr" hidden></p>
+    <div class="row">
+      <button class="cta" id="fSubmit" type="submit">Publish note</button>
+      <button class="small" id="fCancel" type="button" hidden>Cancel edit</button>
+    </div>
+    <p class="hint">Only you and editors see this form. Everyone with access reads the notes.</p>
+  </form>
+</template>
+
+<script>
+{
+  const MOODS = [
+    ['Disgusted', '0–999', 'Are your legs decorative?'],
+    ['Angry', '1,000–2,499', "I've seen Roombas with more ambition."],
+    ['Unimpressed', '2,500–4,999', 'Big day at the mailbox?'],
+    ['Skeptical', '5,000–7,499', 'Was that a warm-up?'],
+    ['Amused', '7,500–9,999', 'Look at you. Almost ambulatory.'],
+    ['Smug', '10,000–14,999', 'Congratulations on discovering legs.'],
+    ['Superior', '15,000–19,999', 'Not terrible. For a civilian.'],
+    ['Ascended Chad', '20,000+', 'Finally. A worthy acquaintance.'],
+  ];
+  document.getElementById('moodWall').innerHTML = MOODS.map(([name, range, line], i) => `
+    <article class="mood${i === 7 ? ' ascend' : ''}">
+      <div class="screen"><img src="mood-${i}.png" width="384" height="288" alt="Stephon's ${name} face on the LCD" loading="lazy"><div class="lcdtxt">${line}</div></div>
+      <div class="top"><b>${name}</b><span class="range">${range}</span></div>
+    </article>`).join('');
+
+  const feed = document.getElementById('feed');
+  const layout = document.getElementById('notesLayout');
+  let notes = [];
+  let canEdit = false;
+  let editingId = null;
+  let db = null;
+
+  const fmtDate = (ms) => new Date(ms).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+  function status(text) {
+    feed.replaceChildren();
+    const d = document.createElement('div');
+    d.className = 'status';
+    d.textContent = text;
+    feed.append(d);
+  }
+
+  function render() {
+    if (!notes.length) {
+      status(canEdit ? 'No notes yet. Write the first one.' : 'No dev notes yet. Check back soon.');
+      return;
+    }
+    feed.replaceChildren(...notes.map((n) => {
+      const a = document.createElement('article');
+      a.className = 'note';
+      const h = document.createElement('header');
+      const tag = document.createElement('span');
+      tag.className = 'tag ' + String(n.tag || 'Build').replace(/[^A-Za-z]/g, '');
+      tag.textContent = n.tag || 'Build';
+      const date = document.createElement('time');
+      date.textContent = typeof n.createdAt === 'number' ? fmtDate(n.createdAt) : '';
+      h.append(tag, date);
+      if (n.editedAt) { const e = document.createElement('span'); e.textContent = 'edited'; h.append(e); }
+      const t = document.createElement('h3');
+      t.textContent = n.title || 'Untitled';
+      const body = document.createElement('div');
+      body.className = 'body';
+      String(n.body || '').split(/\n\s*\n/).forEach((para) => {
+        const p = document.createElement('p');
+        p.textContent = para.trim();
+        if (p.textContent) body.append(p);
+      });
+      a.append(h, t, body);
+      if (canEdit) {
+        const tools = document.createElement('div');
+        tools.className = 'tools';
+        const edit = document.createElement('button');
+        edit.type = 'button'; edit.textContent = 'Edit';
+        edit.addEventListener('click', () => startEdit(n));
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'small danger'; del.textContent = 'Delete';
+        del.addEventListener('click', () => confirmDelete(del, n.id));
+        tools.append(edit, del);
+        a.append(tools);
+      }
+      return a;
+    }));
+  }
+
+  function confirmDelete(btn, id) {
+    if (btn.dataset.armed) {
+      btn.disabled = true;
+      db.doc('notes/' + id).delete().catch(() => { btn.disabled = false; btn.textContent = 'Could not delete'; });
+      return;
+    }
+    btn.dataset.armed = '1';
+    btn.textContent = 'Tap again to delete';
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Delete'; }, 4000);
+  }
+
+  function mountComposer() {
+    layout.classList.add('editor');
+    layout.append(document.getElementById('composerTpl').content.cloneNode(true));
+    const form = document.getElementById('composer');
+    const title = document.getElementById('fTitle');
+    const tag = document.getElementById('fTag');
+    const body = document.getElementById('fBody');
+    const err = document.getElementById('fErr');
+    const submit = document.getElementById('fSubmit');
+    const cancel = document.getElementById('fCancel');
+
+    startEdit = (n) => {
+      editingId = n.id;
+      title.value = n.title || '';
+      tag.value = n.tag || 'Build';
+      body.value = n.body || '';
+      document.getElementById('composerTitle').textContent = 'Edit note';
+      submit.textContent = 'Save changes';
+      cancel.hidden = false;
+      form.scrollIntoView({ block: 'nearest' });
+      title.focus();
+    };
+    const reset = () => {
+      editingId = null;
+      form.reset();
+      document.getElementById('composerTitle').textContent = 'Post a dev note';
+      submit.textContent = 'Publish note';
+      cancel.hidden = true;
+    };
+    cancel.addEventListener('click', reset);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const data = { title: title.value.trim(), tag: tag.value, body: body.value.trim() };
+      if (!data.title || !data.body) { err.textContent = 'A note needs a title and some words.'; err.hidden = false; return; }
+      submit.disabled = true;
+      try {
+        if (editingId) await db.doc('notes/' + editingId).update({ ...data, editedAt: Date.now() });
+        else await db.collection('notes').add({ ...data, createdAt: Date.now() });
+        reset();
+      } catch (x) {
+        err.textContent = x && x.code === 'quota_exceeded' ? 'The notes database is full. Delete some old notes first.' : 'Could not publish. Try again in a moment.';
+        err.hidden = false;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+
+  let startEdit = () => {};
+
+  async function boot() {
+    if (!window.claude || !window.claude.use) { status('Dev notes appear when this page is opened on claude.ai.'); return; }
+    db = await window.claude.use('db');
+    const user = await window.claude.use('user');
+    if (!db) { status('Sign in to Claude to read the dev notes.'); return; }
+    canEdit = user ? ((await user.canEdit()) ?? false) : false;
+    if (canEdit) mountComposer();
+    let loaded = false;
+    const timer = setTimeout(() => { if (!loaded) status("Notes can't be reached right now. They'll appear when the connection returns."); }, 10000);
+    db.collection('notes').orderBy('createdAt', 'desc').limit(100).onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); }
+      notes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (snap.docs.length || !snap.metadata.fromCache) render();
+    }, () => { clearTimeout(timer); status('Dev notes are unavailable right now.'); });
+  }
+  boot();
+}
+</script>
+</body>
+</html>
