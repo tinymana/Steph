@@ -14,7 +14,7 @@ Phone-only (A-20):
 - [x] Reminders + nag mode as local notifications (Off / Normal / Relentless ≤ 6/day, "Shut up, Stephon" snooze)
 - [x] Test controls, roadmap teasers and sample rivals hidden in the phone build
 - [x] Report card + roast cards in Stats, haptics, separate voice/effects/vibration (A-23)
-- [ ] Record voice pack 2 (220 lines, ~10.5K credits) — script ready
+- [x] Voice pack 2 recorded (220 lines incl. 6 notification sounds), 2026-12-01
 - [ ] Home Screen widget: add the target in Xcode once App Groups are available (`docs/WIDGET.md`)
 - [x] On-device test passed (2026-12-01)
 - [ ] A few days of TestFlight use (waiting on Apple Developer membership approval)
