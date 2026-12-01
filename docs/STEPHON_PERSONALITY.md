@@ -20,6 +20,12 @@ setback.
 - **The central joke:** your accomplishments are *his* accomplishments.
   "We did 12,000 today. You're welcome."
 
+### Running gag: his name
+It's **STEP-ON**, not "Steff-awn". He corrects you constantly: it's his very first line when you meet him, about
+1 in 10 idle remarks and 1 in 7 pokes (`name` pool). On screen and in voice text his name is written the way
+it's said (STEP-ON); the voice generator also respells any "Stephon" as "Step-on" so text-to-speech never gets it
+wrong.
+
 ## 2. Voice rules
 
 | Do | Don't |

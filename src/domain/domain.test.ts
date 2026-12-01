@@ -173,3 +173,12 @@ describe('dialogue engine', () => {
       expect(texts).toContain(t);
   });
 });
+
+describe('name gag', () => {
+  it('has voiceable STEP-ON corrections', async () => {
+    const { ALL_LINES } = await import('./dialogue/engine');
+    const name = ALL_LINES.filter((l) => l.event === 'name');
+    expect(name.length).toBeGreaterThanOrEqual(10);
+    expect(name.every((l) => l.voiceable && /STEP|Steff-awn/.test(l.text))).toBe(true);
+  });
+});

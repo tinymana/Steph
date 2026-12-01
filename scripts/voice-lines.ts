@@ -26,6 +26,7 @@ const EVENT_TAG: Record<string, string> = {
   shush3: '[furious]',
   shush4: '[dramatically]',
   unshush: '[sarcastically]',
+  name: '[exasperated]',
 };
 
 export interface VoiceLine extends Line {
@@ -47,6 +48,7 @@ export const VOICE_LINES: VoiceLine[] = ALL_LINES.filter((l) => l.voiceable).map
     ...l,
     mood: l.tier ? MOOD_TIERS.find((m) => m.id === l.tier)!.name : 'Any',
     steps: range(l.tier),
-    tagged: `${tag} ${l.text}`.trim(),
+    // Spell his name the way it's said so TTS never says "Steff-on" by accident.
+    tagged: `${tag} ${l.text.replace(/Stephon/g, 'Step-on')}`.trim(),
   };
 });

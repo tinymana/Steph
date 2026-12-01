@@ -13,7 +13,9 @@ export type Intensity = 'mild' | 'standard' | 'savage';
 export type DialogueEvent =
   | 'idle' | 'tap' | 'tierUp' | 'goalHit' | 'record' | 'rest' | 'stale' | 'morning'
   // SHHH! (GAME_DESIGN §3.4): he always gets the last word, then sulks.
-  | 'shush1' | 'shush2' | 'shush3' | 'shush4' | 'unshush' | 'sulk';
+  | 'shush1' | 'shush2' | 'shush3' | 'shush4' | 'unshush' | 'sulk'
+  // Running gag: it's STEP-ON, not Steff-awn. He corrects you constantly.
+  | 'name';
 
 /** Lines shown while he's shushed are text only: he is, technically, being quiet. */
 export const SILENT_EVENTS: readonly DialogueEvent[] = ['sulk'];
@@ -258,6 +260,23 @@ export const EVENT_POOLS: Record<Exclude<DialogueEvent, 'idle' | 'tap' | 'tierUp
       'I accept your apology. You didn’t give one. I accepted it anyway.',
       'Fine. I’ll talk. But I’m still mad. And still right.',
       'Silent treatment’s over. Your legs’ treatment starts now.',
+    ],
+  },
+  name: {
+    delivery: 'Exasperated. Has corrected this a thousand times. Hits STEP-ON hard, sneers at Steff-awn.',
+    lines: [
+      'It’s STEP-ON. Like stepping on things. Which you should try.',
+      'STEP-ON. Not Steff-awn. I’m a fitness icon, not a French pastry.',
+      'Steff-awn? Who’s that, some guy in a cardigan? It’s STEP-ON.',
+      'Say it with me. STEP. ON. Two things you’re bad at.',
+      'My name has the word STEP in it. That’s a hint.',
+      'Not Steff-awn. Not Stefan. Not Steve. STEP-ON. Write it on your shoes.',
+      'Every time someone says Steff-awn, a dumbbell cries.',
+      'STEP-ON. It’s not a name. It’s an instruction.',
+      'I didn’t build this jawline to be called Steff-awn.',
+      'Steff-awn is my accountant. I’m STEP-ON.',
+      'STEP. Then ON. Then you keep going. See how that works?',
+      'The P-H makes a P sound. My name, my rules. STEP-ON.',
     ],
   },
   sulk: {

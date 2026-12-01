@@ -22,7 +22,7 @@ console.log(`${VOICE_LINES.length} voiceable lines, ${chars} characters (${tagge
 // ---- docs/VOICE_SCRIPT.md: the readable version for the recording session ----
 const groups = new Map<string, typeof VOICE_LINES>();
 const label = (l: (typeof VOICE_LINES)[number]) =>
-  l.tier ? `${l.mood} (${l.steps} steps)` : ({ goalHit: 'Goal hit', record: 'Personal record', rest: 'Rest day', stale: 'Phone not syncing', morning: 'Morning', shush1: 'SHHH! #1: offended', shush2: 'SHHH! #2: formal complaint', shush3: 'SHHH! #3: storms off', shush4: 'SHHH! #4+: total collapse', unshush: 'Un-shushed: he’s back' } as Record<string, string>)[l.event] ?? l.event;
+  l.tier ? `${l.mood} (${l.steps} steps)` : ({ goalHit: 'Goal hit', record: 'Personal record', rest: 'Rest day', stale: 'Phone not syncing', morning: 'Morning', shush1: 'SHHH! #1: offended', shush2: 'SHHH! #2: formal complaint', shush3: 'SHHH! #3: storms off', shush4: 'SHHH! #4+: total collapse', unshush: 'Un-shushed: he’s back', name: 'Name corrections: it’s STEP-ON' } as Record<string, string>)[l.event] ?? l.event;
 for (const l of VOICE_LINES) {
   const k = label(l);
   groups.set(k, [...(groups.get(k) ?? []), l]);

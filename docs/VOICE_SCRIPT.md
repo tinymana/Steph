@@ -1,6 +1,6 @@
 # STEPHON: ElevenLabs voice script
 
-152 lines, 5828 characters (7566 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
+164 lines, 6476 characters (8382 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
 
 ## The voice
 
@@ -270,3 +270,20 @@ Paste the **tagged text** into ElevenLabs Text to Speech, download, and save it 
 - `any.unshush.04` [sarcastically] I accept your apology. You didn’t give one. I accepted it anyway.
 - `any.unshush.05` [sarcastically] Fine. I’ll talk. But I’m still mad. And still right.
 - `any.unshush.06` [sarcastically] Silent treatment’s over. Your legs’ treatment starts now.
+
+## Name corrections: it’s STEP-ON
+
+*Exasperated. Has corrected this a thousand times. Hits STEP-ON hard, sneers at Steff-awn.*
+
+- `any.name.01` [exasperated] It’s STEP-ON. Like stepping on things. Which you should try.
+- `any.name.02` [exasperated] STEP-ON. Not Steff-awn. I’m a fitness icon, not a French pastry.
+- `any.name.03` [exasperated] Steff-awn? Who’s that, some guy in a cardigan? It’s STEP-ON.
+- `any.name.04` [exasperated] Say it with me. STEP. ON. Two things you’re bad at.
+- `any.name.05` [exasperated] My name has the word STEP in it. That’s a hint.
+- `any.name.06` [exasperated] Not Steff-awn. Not Stefan. Not Steve. STEP-ON. Write it on your shoes.
+- `any.name.07` [exasperated] Every time someone says Steff-awn, a dumbbell cries.
+- `any.name.08` [exasperated] STEP-ON. It’s not a name. It’s an instruction.
+- `any.name.09` [exasperated] I didn’t build this jawline to be called Steff-awn.
+- `any.name.10` [exasperated] Steff-awn is my accountant. I’m STEP-ON.
+- `any.name.11` [exasperated] STEP. Then ON. Then you keep going. See how that works?
+- `any.name.12` [exasperated] The P-H makes a P sound. My name, my rules. STEP-ON.

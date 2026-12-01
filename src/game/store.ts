@@ -191,6 +191,8 @@ class GameStore {
     if (!force && (event === 'idle' || event === 'tap')) {
       if (this.isStale()) ev = 'stale';
       else if (this.isResting()) ev = 'rest';
+      // The name gag: every so often he stops to correct your pronunciation.
+      else if (Math.random() < (event === 'tap' ? 0.15 : 0.1)) ev = 'name';
     }
     const line = pickLine({
       tier: moodForSteps(this.stepsToday()).id,
@@ -312,7 +314,7 @@ class GameStore {
     this.adopt(save);
     this.setSave(save);
     this.set({ screen: 'game', tab: 'stephon' });
-    this.say('idle');
+    this.say('name', true); // first words: correct your pronunciation before you even try
   }
 
   async signUp(email: string, password: string, username: string) {
