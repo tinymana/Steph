@@ -149,6 +149,13 @@ vacation/pause, frequency, intensity, per-user and global caps. Full design:
 
 ## 8. Performance reviews & Stephon Wrapped (Phase 6)
 
+**Weekly roast email (A-15):** every Monday morning, your week in numbers (total,
+daily average, best day, vs last week, rank, where you finished among friends)
+and Stephon's verdict. He roasts you either way: a bad week gets "Did you retire?",
+a great week gets "You're improving. It's almost becoming inconvenient to insult
+you." Real numbers only; unsubscribe link in every email.
+
+
 Weekly / monthly / annual reviews: real numbers + an assessment line from a
 pool (or Claude, Pro). Personal-record celebrations. Shareable graphics (no
 phone numbers or locations). Optional SMS delivery. **Stephon Wrapped** each
@@ -185,7 +192,7 @@ stats. Optional leaderboard-change texts.
   share sheet with a link + six-digit code. Friend installs, taps the link, and is
   in your league/challenge. Nothing is uploaded.
 - **Find friends in contacts (opt-in):** uses Apple's contact picker, so the player
-  chooses which contacts to share (iOS limited access). Phone numbers/emails are
+  chooses which contacts to share (iOS limited access). Contacts' **email addresses** (A-15) are
   normalized and checked against STEPHON users who chose to be **discoverable**;
   matches show as "Dave is on STEPHON — challenge him?". The address book is never
   stored; unmatched entries are discarded immediately.

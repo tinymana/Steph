@@ -24,6 +24,7 @@ uses so work isn't blocked; none is final until approved.
 | **A-12** | **Messaging channels: launch with push notifications + in-app chat; email for weekly reviews and Stephon Wrapped.** Real SMS kept as a designed later upgrade, not built | Creative director, 2026-11-30 |
 | A-13 | Title screen uses supplied 9:16 key art (16:9 version for landscape) | Creative director, 2026-11-30 |
 | A-14 | No paid services activated without explicit approval | Brief §16 |
+| **A-15** | **Friends find each other by email** (opt-in discoverability; contacts' emails matched and discarded). Email is also the channel for weekly stats roasts | Creative director, 2026-12-01 |
 
 ## Open decisions
 
@@ -104,7 +105,7 @@ The GigaChad meme is based on real photographs of a real person. Use "Chad" as
 a generic archetype in copy (approved names like "Ascended Chad" are fine), but
 avoid the word "GigaChad" in marketing and never reference the source images.
 
-### 🔴 D-21 · Contacts: how friends find each other *(before Phase 5)*
+### 🟢 D-21 · Contacts: how friends find each other — **decided: email (A-15)**
 Requested: connect with phone contacts to challenge them. **Proposed:** invite
 link via share sheet by default; optional "Find friends in contacts" using iOS's
 limited contact picker, matching only users who opted to be discoverable. Being
@@ -144,3 +145,4 @@ Normal (2/day). Quiet hours, rest days, stale data and illness overrides always 
 - 2026-11-30 — A-12 channel decision: push + in-app chat, email for reviews/Wrapped.
 - 2026-11-30 — A-13 9:16 title art supplied.
 - 2026-12-01 — Requested: contacts + challenges (D-21, D-22) and nag mode (D-23).
+- 2026-12-01 — A-15: contact matching by email; weekly stats roast by email.
