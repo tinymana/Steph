@@ -20,7 +20,7 @@ Phone-only (A-20):
 - [ ] Privacy policy URL and support URL (pages written: `site/privacy.html`, `site/support.html`; need a public address)
 - [ ] App Privacy label: **Data Not Collected** (nothing leaves the phone in v1)
 - [ ] HealthKit use clearly visible in the app; no health data used for ads
-- [ ] Age rating 17+ (profanity, mature humor)
+- [ ] Age rating 13+ target (A-22; insult humor, mild profanity only in Savage)
 - ~~Sign in with Apple~~ / ~~account deletion~~: no accounts in v1; "Erase everything" in Settings wipes local data
 - [ ] Legal review: health data to AI/email providers (D-14), email law, trademark (D-18, D-20)
 

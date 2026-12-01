@@ -30,9 +30,8 @@ Everything below is ready to paste into App Store Connect. Character limits in b
 > No other brands' names in keywords (Apple rejects that).
 
 **Category**: Health & Fitness (secondary: Entertainment)
-**Support URL**: website `/support.html`  ·  **Marketing URL**: website home  ·  **Privacy Policy URL**: website `/privacy.html`
-These must be public web addresses. Either share the website artifact publicly, or host the `site/` folder on GitHub Pages.
-Replace `SUPPORT_EMAIL` in `site/privacy.html` and `site/support.html` first.
+**Support URL**: `https://www.stephon.fit/support.html`  ·  **Marketing URL**: `https://www.stephon.fit`  ·  **Privacy Policy URL**: `https://www.stephon.fit/privacy.html`
+Support email: `tinymanastudios@gmail.com`. The site is the `site/` folder, published by GitHub Pages from the `gh-pages` branch.
 
 **Copyright**: `© 2026 Tiny Mana Studios`
 
@@ -44,7 +43,7 @@ Answer honestly; Apple calculates the rating:
 - Profanity or Crude Humor: **Infrequent/Mild** (only in Savage intensity; insult-based humor everywhere)
 - Medical or Wellness topics: **Infrequent** (step counting, rest days)
 - Everything else: None. No user-generated content, no chat with strangers, no gambling, no web browsing.
-Then match the in-app age checkbox (currently "I'm 17 or older") to whatever rating Apple assigns.
+Target: **13+** (creative director, 2026-12-01). The in-app checkbox says "I'm 13 or older"; if Apple computes something higher, match the checkbox to it.
 
 ## App Review notes (paste into "Notes")
 > STEPHON reads daily step counts from Apple Health (HealthKit, read-only, steps only) and stores everything on the device. No account or login is needed. To see reactions without walking: open the Health app → Browse → Activity → Steps → Add Data and add e.g. 12,000 steps for today, then reopen STEPHON. Tap C (SHHH!) to silence him; A brings him back. Reminders are local notifications, never between 9 pm and 8 am.

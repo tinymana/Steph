@@ -1,4 +1,4 @@
-import { game, useGame, IS_NATIVE } from '../../game/store';
+import { game, useGame, PHONE_UI } from '../../game/store';
 import { COSMETICS, SHELLS } from '../device/shells';
 import { START_SCREENS, startScreenFor } from '../../domain/startScreens';
 import { START_ART } from '../startArt';
@@ -9,7 +9,7 @@ export function CustomizeScreen() {
   return (
     <div className="screen">
       <h1 className="display screen-title">Customize</h1>
-      <p className="screen-sub">{IS_NATIVE ? 'Make the keychain yours. Stephon stays the same. Perfect.' : 'Prototype: every shell is unlocked for review. Cosmetics never affect competition.'}</p>
+      <p className="screen-sub">{PHONE_UI ? 'Make the keychain yours. Stephon stays the same. Perfect.' : 'Prototype: every shell is unlocked for review. Cosmetics never affect competition.'}</p>
       <StartScreens />
       <h2 className="card-title section-gap">Device shell</h2>
       <div className="shell-grid">
@@ -17,11 +17,11 @@ export function CustomizeScreen() {
           <button key={s.id} className={`shell-card ${save.settings.shell === s.id ? 'on' : ''}`} onClick={() => game.setShell(s.id)}>
             <span className={`shell-swatch shell-${s.id}`}><i /></span>
             <span className="shell-name">{s.name}</span>
-            {!IS_NATIVE && <span className="fine">{s.unlock}</span>}
+            {!PHONE_UI && <span className="fine">{s.unlock}</span>}
           </button>
         ))}
       </div>
-      {!IS_NATIVE && <section className="card soon">
+      {!PHONE_UI && <section className="card soon">
         <div className="label">Stephon cosmetics · Phase 6</div>
         <div className="chips">{COSMETICS.map((c) => <span key={c} className="chip">{c}</span>)}</div>
       </section>}

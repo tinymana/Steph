@@ -1,7 +1,7 @@
 import { dayMonth } from '../../domain/dates';
 import { currentRank } from '../../domain/ranks';
 import { evaluateTrophies } from '../../domain/trophies';
-import { useGame, IS_NATIVE } from '../../game/store';
+import { useGame, PHONE_UI } from '../../game/store';
 import { compact, fmt } from '../format';
 
 const MORE = ['Personal records', 'Consistency', 'Competitive victories', 'Personal improvement', 'League championships', 'Annual accomplishments', 'Healthy recovery habits'];
@@ -34,7 +34,7 @@ export function HallScreen() {
           </li>
         ))}
       </ul>
-      {!IS_NATIVE && <section className="card soon">
+      {!PHONE_UI && <section className="card soon">
         <div className="label">Coming in Phase 6</div>
         <div className="chips">{MORE.map((m) => <span key={m} className="chip">{m}</span>)}</div>
       </section>}

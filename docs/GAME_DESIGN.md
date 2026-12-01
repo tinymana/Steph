@@ -20,7 +20,7 @@ about it.
 because it genuinely helps them stay active. The comedy should be good enough
 that users share screenshots of his texts.
 
-**Audience:** adults (17+ rating expected; occasional profanity). Not a
+**Audience:** 13+ (A-22; insult humor, mild profanity only in Savage). Not a
 children's virtual pet.
 
 ### Pillars

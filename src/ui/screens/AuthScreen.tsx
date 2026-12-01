@@ -50,7 +50,7 @@ export function AuthScreen() {
         {mode !== 'signin' && (
           <label className="check">
             <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} required />
-            <span>I’m 17 or older. Stephon has a mouth on him.</span>
+            <span>I’m 13 or older. Stephon has a mouth on him.</span>
           </label>
         )}
         {authError && <p className="form-error">{authError}</p>}

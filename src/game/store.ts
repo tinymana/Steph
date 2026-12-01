@@ -29,6 +29,8 @@ const SAVE_KEY = 'stephon.save.v1';
 const RECENT_MAX = 12;
 /** Running inside the iOS app (Capacitor) rather than a browser. */
 export const IS_NATIVE = Capacitor.isNativePlatform();
+/** Phone-app UI (no roadmap teasers). `?phoneui` previews it in a browser, e.g. for store screenshots. */
+export const PHONE_UI = IS_NATIVE || (typeof location !== 'undefined' && /[?&]phoneui\b/.test(location.search));
 
 export interface Remark {
   key: number;
