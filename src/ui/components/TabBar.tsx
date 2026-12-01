@@ -1,4 +1,4 @@
-import { game, type Tab } from '../../game/store';
+import { game, type Tab, IS_NATIVE } from '../../game/store';
 
 const I = {
   stephon: <><rect x="5" y="3" width="14" height="18" rx="4" /><rect x="8" y="6" width="8" height="7" rx="1" /><circle cx="9" cy="17" r="1" /><circle cx="15" cy="17" r="1" /></>,
@@ -13,7 +13,7 @@ const I = {
 const TABS: { id: Tab; label: string }[] = [
   { id: 'stephon', label: 'Stephon' },
   { id: 'stats', label: 'Stats' },
-  { id: 'leagues', label: 'Leagues' },
+  { id: 'leagues', label: IS_NATIVE ? 'Ranks' : 'Leagues' },
   { id: 'hall', label: 'Hall' },
   { id: 'customize', label: 'Style' },
   { id: 'texts', label: 'Texts' },

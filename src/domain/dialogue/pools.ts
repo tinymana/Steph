@@ -15,10 +15,12 @@ export type DialogueEvent =
   // SHHH! (GAME_DESIGN §3.4): he always gets the last word, then sulks.
   | 'shush1' | 'shush2' | 'shush3' | 'shush4' | 'unshush' | 'sulk'
   // Running gag: it's STEP-ON, not Steff-awn. He corrects you constantly.
-  | 'name';
+  | 'name'
+  // Notifications (text only): escalating nags when behind pace, and "you didn't open the app today".
+  | 'nag1' | 'nag2' | 'nag3' | 'absent';
 
 /** Lines shown while he's shushed are text only: he is, technically, being quiet. */
-export const SILENT_EVENTS: readonly DialogueEvent[] = ['sulk'];
+export const SILENT_EVENTS: readonly DialogueEvent[] = ['sulk', 'nag1', 'nag2', 'nag3', 'absent'];
 
 interface TierPool {
   /** Voice direction for actors / TTS. */
@@ -278,6 +280,22 @@ export const EVENT_POOLS: Record<Exclude<DialogueEvent, 'idle' | 'tap' | 'tierUp
       'STEP. Then ON. Then you keep going. See how that works?',
       'The P-H makes a P sound. My name, my rules. STEP-ON.',
     ],
+  },
+  nag1: {
+    delivery: 'Notification. Gentle-ish.',
+    lines: ['Hey. Quick walk? For me. Mostly for me.', 'Your legs called. They miss you.', 'Behind pace. Not a crisis. Yet.', 'A short walk now saves a lecture later.', 'Stand up. Stretch. Pretend you’re me.'],
+  },
+  nag2: {
+    delivery: 'Notification. Pushier.',
+    lines: ['Still behind. I’m starting to take this personally.', 'The couch has had enough of you.', 'Walk now and I’ll stop texting. Probably.', 'My jaw is clenching. You know what to do.', 'Ten minutes of walking. Or ten more of these.'],
+  },
+  nag3: {
+    delivery: 'Notification. Relentless.',
+    lines: ['Final warning. Then I start using your full name.', 'I’m not mad. I’m just going to keep doing this.', 'You’re making a keychain beg. Look at yourself.', 'Get up. Respectfully. Immediately.', 'Every hour you sit, a dumbbell sheds a tear.'],
+  },
+  absent: {
+    delivery: 'Notification when the app was not opened today.',
+    lines: ['You haven’t checked in today. Suspicious.', 'Haven’t seen you all day. Hiding? From me?', 'Open the app. I need to judge you.', 'No check-in today. I’m assuming the worst.'],
   },
   sulk: {
     delivery: 'Text only while shushed.',

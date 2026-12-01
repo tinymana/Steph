@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MOOD_TIERS, moodProgress } from '../../domain/mood';
-import { game, useGame } from '../../game/store';
+import { game, IS_NATIVE, useGame } from '../../game/store';
 import { Device } from '../device/Device';
 import { fmt } from '../format';
 
@@ -18,6 +18,7 @@ export function DeviceScreen() {
   const goal = save.settings.dailyGoal;
   const simulated = save.stepSource === 'simulated';
   const needsHealth = save.stepSource === 'healthkit' && !save.health?.asked;
+  const askNag = save.settings.nag === undefined && !needsHealth && (IS_NATIVE || simulated);
   const noHealthData = save.stepSource === 'healthkit' && save.health?.imported && Object.keys(save.steps).length === 0;
 
   return (
@@ -37,6 +38,17 @@ export function DeviceScreen() {
         </section>
       )}
       <Device />
+
+      {askNag && (
+        <section className="card health-card">
+          <h2 className="card-title">Let Stephon nag you?</h2>
+          <p className="fine">He’ll remind you when you’re behind: up to 2 a day, or 6 on Relentless. Never at night, never on rest days, and “Shut up, Stephon” works every time.</p>
+          <div className="seg-row">
+            <button className="btn btn-hot" onClick={() => void game.enableReminders(true)}>Yes, nag me</button>
+            <button className="btn" onClick={() => void game.enableReminders(false)}>No thanks</button>
+          </div>
+        </section>
+      )}
 
       <section className="card progress-card">
         <div className="tier-track" aria-label={`Tier ${mp.current.level + 1} of 8`}>

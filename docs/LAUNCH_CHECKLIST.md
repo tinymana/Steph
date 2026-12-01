@@ -3,28 +3,25 @@
 ## Accounts
 - [x] Apple Developer Program enrolled (2026-12-01)
 - [ ] App record created in App Store Connect (name STEPHON, bundle ID `com.tinymana.stephon`)
-- [ ] Supabase project (free tier for beta) — needs approval
-- [ ] Email sender domain (for weekly roast emails) — needs approval
-- [ ] APNs key created in the developer portal (Keys → Apple Push Notifications)
+- ~~Supabase project~~, ~~email domain~~, ~~APNs key~~: not needed for the phone-only v1 (A-20)
 
 ## Version 1 scope
+Phone-only (A-20):
 - [x] Stephon device, 8 moods, idles, dialogue, rest days
-- [x] Apple Health steps (built; first device run pending)
+- [x] Art pack (A-18), voice lines (164), SHHH! (A-19), STEP-ON name gag
+- [x] Apple Health steps (built; real-steps check on device pending)
 - [x] Stats, Hall of Chad, ranks
-- [ ] Online accounts (Sign in with Apple + email)
-- [ ] Push reminders + Nag mode (Off / Normal / Relentless ≤ 6/day, snooze)
-- [ ] Weekly roast email with the Quitters Link (unsubscribe)
-- [ ] Test controls removed from release builds
-- [ ] Final art (LCD sprites, icon), sound and voice lines
-- Later updates: friend challenges & leagues, chat with Stephon, Pro, cosmetics
+- [x] Reminders + nag mode as local notifications (Off / Normal / Relentless ≤ 6/day, "Shut up, Stephon" snooze)
+- [x] Test controls, roadmap teasers and sample rivals hidden in the phone build
+- [ ] Real-steps check on device, then a week of TestFlight use
+- Later updates (1.1+): accounts, friend challenges & leagues, weekly roast email + Quitters Link, chat, Pro, cosmetics, Apple Watch
 
 ## Apple requirements
-- [ ] Privacy policy URL and support URL (host on the STEPHON website)
-- [ ] App Privacy label: Health & Fitness (steps), contact info (email), identifiers (account)
+- [ ] Privacy policy URL and support URL (pages written: `site/privacy.html`, `site/support.html`; need a public address)
+- [ ] App Privacy label: **Data Not Collected** (nothing leaves the phone in v1)
 - [ ] HealthKit use clearly visible in the app; no health data used for ads
 - [ ] Age rating 17+ (profanity, mature humor)
-- [ ] Sign in with Apple offered if any other social login is offered
-- [ ] Account deletion inside the app
+- ~~Sign in with Apple~~ / ~~account deletion~~: no accounts in v1; "Erase everything" in Settings wipes local data
 - [ ] Legal review: health data to AI/email providers (D-14), email law, trademark (D-18, D-20)
 
 ## Beta

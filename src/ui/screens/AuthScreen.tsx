@@ -55,7 +55,7 @@ export function AuthScreen() {
         )}
         {authError && <p className="form-error">{authError}</p>}
         <button className="btn btn-hot" disabled={busy}>{busy ? 'One moment…' : mode === 'signin' ? 'Sign in' : 'Meet Stephon'}</button>
-        {!isCloudEnabled && <p className="fine">Progress saves on this device. Online accounts arrive when the Supabase project is connected.</p>}
+        {!isCloudEnabled && <p className="fine">Everything stays on this phone. No account, no sign-up, no spam. He has standards.</p>}
       </form>
     </div>
   );

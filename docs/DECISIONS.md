@@ -25,6 +25,8 @@ uses so work isn't blocked; none is final until approved.
 | A-13 | Title screen uses supplied 9:16 key art (16:9 version for landscape) | Creative director, 2026-11-30 |
 | A-14 | No paid services activated without explicit approval | Brief §16 |
 | **A-16** | **Nag mode Relentless capped at 6 reminders/day** with snooze; unsubscribe copy is salty but the link is always clear, one-click and immediate | Creative director, 2026-12-01 |
+| **A-21** | **Start screens**: new default "Neon Gym" art + 4 LCD start screens as cosmetics (Customize → Start screen). Free: Neon Gym, Night Shift. Earned (proposed rules): The Flex = reach Smug once; Original LCD = 7 days of steps; Victory Pose = reach Ascended once. Never taken away | Creative director supplied art, 2026-12-01 (unlock rules proposed by Claude) |
+| **A-20** | **Version 1 is phone-only**: no accounts, servers or email. Steps, saves and everything else stay on the iPhone; reminders/nag mode use local notifications. Accounts, friends, leagues, chat and the weekly roast email move to updates. Apple Watch: later | Creative director, 2026-12-01 |
 | **A-18** | **Supplied LCD art pack is Stephon's default look** (16 batches, 1,106 64×48 sprites): mood portraits, idles, reactions, night/holiday/daydream scenes, SHHH scenes. Procedural face kept as "Classic pixel" (Settings) | Creative director supplied art, 2026-12-01 |
 | **A-19** | **SHHH! button**: he gets the last word, then sulks silently 15/30/60 min; same-day shushes escalate (offended → formal complaint → storms off → collapse). A brings him back; never a penalty | Creative director, 2026-12-01 |
 | **A-17** | **Giga form is fully squared**: at 20K every shape on Stephon (head, hair, jaw, eyes, shades, mouth, nose, ears, shoulders, laurel, aura) is built from right angles only | Creative director, 2026-12-01 |
@@ -152,3 +154,4 @@ Normal (2/day). Quiet hours, rest days, stale data and illness overrides always 
 - 2026-12-01 — A-15: contact matching by email; weekly stats roast by email.
 - 2026-12-01 — A-16: Relentless cap 6/day; salty-but-clear unsubscribe.
 - 2026-12-01 — A-17 squared Giga (classic face); A-18 art pack default; A-19 SHHH!.
+- 2026-12-01 — A-20 phone-only v1 → TestFlight, then App Store. Apple Watch noted for later.

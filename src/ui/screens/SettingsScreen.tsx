@@ -40,8 +40,8 @@ export function SettingsScreen() {
           <span>Rest day today<small>No roasting about activity. Nothing permanent is lost.</small></span>
           <input type="checkbox" checked={resting} onChange={() => game.toggleRest()} />
         </label>
-        <p className="fine">Vacation mode and pausing messages arrive with Phase 4.</p>
       </section>
+      <RemindersCard />
       <section className="card">
         <h2 className="card-title">Stephon’s look</h2>
         <div className="seg-row" role="radiogroup" aria-label="Stephon’s look">
@@ -77,5 +77,34 @@ export function SettingsScreen() {
       </section>
       <p className="fine center">STEPHON prototype · Tiny Mana Studios · placeholder art and sound</p>
     </div>
+  );
+}
+
+function RemindersCard() {
+  const { save, nextReminder, notifPermission } = useGame();
+  if (!save) return null;
+  const mode = save.settings.nag ?? 'off';
+  const snoozed = save.nagSnoozeUntil && Date.parse(save.nagSnoozeUntil) > Date.now();
+  const next = nextReminder ? new Date(nextReminder).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : null;
+  return (
+    <section className="card">
+      <h2 className="card-title">Reminders</h2>
+      <div className="seg-row" role="radiogroup" aria-label="Reminders">
+        {([['off', 'Off'], ['normal', 'Normal'], ['relentless', 'Relentless']] as const).map(([id, label]) => (
+          <button key={id} role="radio" aria-checked={mode === id} className={`btn ${mode === id ? 'btn-hot' : ''}`} onClick={() => void game.setNagMode(id)}>{label}</button>
+        ))}
+      </div>
+      <p className="fine">
+        {mode === 'off' && 'No nudges. He’ll still roast you in the app.'}
+        {mode === 'normal' && 'Up to 2 nudges a day when you’re behind pace.'}
+        {mode === 'relentless' && 'A nudge about every 2 hours when you’re behind (max 6 a day), getting ruder as the day goes on.'}
+        {' '}Never 9 pm–8 am, never on rest days or while he’s shushed.
+      </p>
+      {notifPermission === 'denied' && mode !== 'off' && <p className="fine">Notifications are off for STEPHON in iOS Settings → Notifications. Turn them on there so he can reach you.</p>}
+      {mode !== 'off' && (
+        <p className="fine">{snoozed ? 'Shut up until tomorrow.' : next ? `Next one: ${next} (only if you’re still behind).` : 'Nothing planned right now.'}</p>
+      )}
+      {mode !== 'off' && !snoozed && <button className="btn" onClick={() => game.shutUpNags()}>Shut up, Stephon (until tomorrow)</button>}
+    </section>
   );
 }

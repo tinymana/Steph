@@ -3,6 +3,15 @@
 Each phase ends with a playable build and creative-director review. Order
 follows the brief; the core character comes first.
 
+## 🚀 Version 1 — phone-only launch (A-20, decided 2026-12-01)
+Everything on the iPhone, nothing on a server: Stephon device + art pack + voice + SHHH!, Apple Health steps,
+stats, ranks, Hall of Chad, rest days, reminders and nag mode as **local notifications**. No accounts → no
+sign-in, no account deletion flow, App Privacy label "Data Not Collected". Roadmap teasers and sample data are
+hidden in the phone build. Then TestFlight → App Store.
+
+**Version 1.1+**: accounts (Supabase), friends/challenges/leagues, weekly roast email + Quitters Link, chat with
+Stephon, Pro, cosmetics (batch 8 costumes), Apple Watch.
+
 ## 🎭 Phase 1 — Stephon prototype (this PR)
 - [x] Title screen (9:16 key art, live PRESS START)
 - [x] Retro LCD device (original shell shape, buttons, segmented digits, battery, sync label)

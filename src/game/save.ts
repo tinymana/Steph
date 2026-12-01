@@ -1,4 +1,5 @@
 import type { Intensity } from '../domain/dialogue/pools';
+import type { NagMode } from '../domain/reminders';
 import type { LocalDate, StepHistory, StepSource } from '../domain/types';
 
 export type ShellId =
@@ -13,7 +14,7 @@ export interface ShushState { until: string; level: number; day: LocalDate; /** 
 export interface InboxItem {
   id: string;
   at: string; // ISO
-  kind: 'milestone' | 'goal' | 'record' | 'morning' | 'rest';
+  kind: 'milestone' | 'goal' | 'record' | 'morning' | 'rest' | 'nag';
   body: string;
   lineId?: string;
 }
@@ -30,6 +31,10 @@ export interface StephonSave {
     dailyGoal: number; intensity: Intensity; muted: boolean; shell: ShellId;
     /** 'art' = the supplied LCD art pack (default); 'classic' = procedural pixel face. */
     faceStyle?: FaceStyle;
+    /** Reminders & nag mode (local notifications). Undefined until he's asked. */
+    nag?: NagMode;
+    /** Chosen start screen (cosmetic; falls back to the default if not unlocked). */
+    startScreen?: string;
   };
   restDays: LocalDate[];
   sim: { dayOffset: number; offline: boolean };
@@ -42,6 +47,8 @@ export interface StephonSave {
   /** Apple Health connection state (iOS app only). */
   health?: { asked: boolean; imported: boolean };
   shush?: ShushState | null;
+  /** "Shut up, Stephon": no nags before this time (ISO). */
+  nagSnoozeUntil?: string | null;
 }
 
 export function newSave(

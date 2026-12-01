@@ -17,6 +17,8 @@ import { Clock } from './clock';
 import { newSave, type FaceStyle, type InboxItem, type ShellId, type StephonSave } from './save';
 import { sfx, type SfxKey } from './sfx';
 import { loadVoiceManifest, playVoice, stopVoice } from './voice';
+import { planReminders, type NagMode } from '../domain/reminders';
+import { applyReminderPlan, collectDelivered, notifPermission, requestNotifPermission, setupNotificationActions, type NotifPermission } from './notifications';
 
 export type Tab = 'stephon' | 'stats' | 'leagues' | 'hall' | 'customize' | 'texts' | 'settings';
 export type Screen = 'loading' | 'title' | 'auth' | 'game';
@@ -58,6 +60,9 @@ export interface GameState {
   /** True while Stephon is saying something (mouth/bob animation). */
   talking: boolean;
   cue: Cue | null;
+  /** Next planned reminder (ISO) — shown in Settings. */
+  nextReminder: string | null;
+  notifPermission: NotifPermission;
   walking: boolean;
   toast: { id: number; text: string } | null;
   welcome: Welcome | null;
@@ -81,13 +86,14 @@ class GameStore {
   private recent: string[] = [];
   private seq = 0;
   private talkTimer: ReturnType<typeof setTimeout> | null = null;
+  private replanTimer: ReturnType<typeof setTimeout> | null = null;
   private sulkTick = 0;
   private started = false;
 
   constructor() {
     this.state = {
       screen: 'loading', tab: 'stephon', save: null, today: this.clock.today(), now: Date.now(),
-      remark: null, tapTick: 0, tierUpTick: 0, talking: false, cue: null, walking: false, toast: null, welcome: null,
+      remark: null, tapTick: 0, tierUpTick: 0, talking: false, cue: null, nextReminder: null, notifPermission: 'unsupported', walking: false, toast: null, welcome: null,
       busy: false, authError: null, syncError: null,
     };
     if (typeof document !== 'undefined') {
@@ -267,6 +273,9 @@ class GameStore {
       this.provider = this.sim;
     }
     this.set({ save, today: this.clock.today() });
+    void setupNotificationActions(() => this.shutUpNags());
+    void notifPermission().then((p) => this.set({ notifPermission: p }));
+    this.scheduleReplan();
   }
 
   /** iOS: show Apple's permission sheet, then import history. */
@@ -364,6 +373,8 @@ class GameStore {
       this.setSave({ ...this.state.save, lastOpenedOn: today });
     }
     void this.syncSteps();
+    void this.collectNags();
+    this.scheduleReplan();
   }
 
   /**
@@ -396,6 +407,7 @@ class GameStore {
     };
     this.setSave(next);
     if (changed.length === 0) return;
+    this.scheduleReplan(); // steps moved: drop nags you've already walked off
 
     const before = s.steps[today] ?? 0;
     const after = history[today] ?? 0;
@@ -526,6 +538,7 @@ class GameStore {
     sfx.play('shush');
     this.cue(`shush${level}` as Cue['name']);
     this.setSave({ ...s, shush: { until, level, day: today } });
+    this.scheduleReplan(); // shushed means no nags either
     this.say(`shush${level}` as DialogueEvent, true);
   }
 
@@ -550,6 +563,7 @@ class GameStore {
     const today = this.clock.today();
     const resting = s.restDays.includes(today);
     this.setSave({ ...s, restDays: resting ? s.restDays.filter((d) => d !== today) : [...s.restDays, today] });
+    this.scheduleReplan();
     sfx.play(resting ? 'button' : 'rest');
     if (resting) this.say('idle');
     else {
@@ -575,12 +589,92 @@ class GameStore {
     if (!s) return;
     const g = Math.min(50_000, Math.max(1_000, Math.round(goal / 500) * 500));
     this.setSave({ ...s, settings: { ...s.settings, dailyGoal: g } });
+    this.scheduleReplan();
   }
   setShell(shell: ShellId) {
     const s = this.state.save;
     if (!s) return;
     sfx.play('button');
     this.setSave({ ...s, settings: { ...s.settings, shell } });
+  }
+  // ---- reminders & nag mode (local notifications, A-20) ---------------------------
+  /** First ask: "Let Stephon nag you?" → iOS permission. */
+  async enableReminders(yes: boolean) {
+    const s = this.state.save;
+    if (!s) return;
+    let mode: NagMode = 'off';
+    if (yes) {
+      const ok = IS_NATIVE ? await requestNotifPermission() : true;
+      mode = ok ? 'normal' : 'off';
+      this.set({ notifPermission: await notifPermission() });
+    }
+    this.setSave({ ...this.state.save!, settings: { ...this.state.save!.settings, nag: mode } });
+    this.scheduleReplan();
+    if (yes && mode !== 'off') this.say('nag1', true);
+  }
+  async setNagMode(nag: NagMode) {
+    const s = this.state.save;
+    if (!s) return;
+    sfx.play('button');
+    if (nag !== 'off' && IS_NATIVE && (await notifPermission()) !== 'granted') {
+      const ok = await requestNotifPermission();
+      this.set({ notifPermission: await notifPermission() });
+      if (!ok) nag = 'off';
+    }
+    this.setSave({ ...this.state.save!, settings: { ...this.state.save!.settings, nag } });
+    this.scheduleReplan();
+  }
+  /** "Shut up, Stephon" (notification button or Settings): no more nags today. He's offended, obviously. */
+  shutUpNags() {
+    const s = this.state.save;
+    if (!s) return;
+    const end = new Date(this.clock.now());
+    end.setHours(23, 59, 59, 0);
+    this.setSave({ ...s, nagSnoozeUntil: end.toISOString() });
+    this.scheduleReplan();
+    this.cue('shush1');
+    const line = this.say('shush1', true);
+    if (line) this.log('nag', `You told me to shut up. ${line.text}`, line.id);
+  }
+  /** Rebuild the notification plan (debounced: steps, settings and shushes all call this). */
+  scheduleReplan() {
+    if (this.replanTimer) clearTimeout(this.replanTimer);
+    this.replanTimer = setTimeout(() => void this.replanReminders(), 800);
+  }
+  private async replanReminders() {
+    const s = this.state.save;
+    if (!s) return;
+    const today = this.clock.today();
+    const quiet = [s.nagSnoozeUntil ?? '', this.isShushed() ? s.shush!.until : ''].filter(Boolean).sort().pop() ?? null;
+    const plan = planReminders({
+      mode: s.settings.nag ?? 'off',
+      now: this.clock.now(),
+      stepsToday: this.stepsToday(),
+      goal: s.settings.dailyGoal,
+      restingToday: s.restDays.includes(today),
+      restingTomorrow: s.restDays.includes(addDays(today, 1)),
+      quietUntil: quiet,
+    });
+    const used: string[] = [];
+    const tier = moodForSteps(this.stepsToday()).id;
+    await applyReminderPlan(plan, (r) => {
+      const line = pickLine({ tier, event: r.kind, intensity: s.settings.intensity, facts: {}, recent: used });
+      if (line) used.push(line.id);
+      return line?.text ?? 'Walk. Now. Please.';
+    }).catch(() => undefined);
+    this.set({ nextReminder: plan[0]?.at.toISOString() ?? null });
+  }
+  /** Nags that fired while the app was closed go into the Texts inbox. */
+  private async collectNags() {
+    const got = await collectDelivered().catch(() => []);
+    for (const n of got) this.log('nag', n.body);
+  }
+
+  setStartScreen(startScreen: string) {
+    const s = this.state.save;
+    if (!s) return;
+    sfx.play('button');
+    this.setSave({ ...s, settings: { ...s.settings, startScreen } });
   }
   setFaceStyle(faceStyle: FaceStyle) {
     const s = this.state.save;
