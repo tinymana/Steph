@@ -73,6 +73,27 @@ Every tier also has lines for: **tap** (you poked him), **tier-up** (milestone),
 - **Leaderboard:** fictional rivalry about league-mates' usernames only, using
   stats the player is authorised to see.
 
+## 5a. Email footer & unsubscribe (A-16)
+
+Salty, but the opt-out must stay obvious and one click: the link text always
+contains the word **Unsubscribe**, it works without logging in, and it takes
+effect immediately. No guilt-trip confirmation steps, no "are you sure?" loops.
+
+**Footer lines (rotate):**
+- "Can't handle the truth? **Unsubscribe**. I'll still know."
+- "Too real? **Unsubscribe**. Your legs will miss me more than you will."
+- "**Unsubscribe** if you must. Quitters usually do."
+- "Want this to stop? **Unsubscribe**. Or, wild idea, walk more."
+
+**Unsubscribe page (after one click — already unsubscribed):**
+> **Fine. You're unsubscribed.**
+> No more weekly emails. I'll be here in the app, judging you in silence.
+> Changed your mind? [Resubscribe] (I knew you would.)
+
+The confirmation states plainly that it worked; the joke never obscures it.
+Push and in-app settings are unaffected. Mild intensity uses: "Not feeling it?
+**Unsubscribe** anytime."
+
 ## 6. Hard safety overrides (any intensity)
 
 When a player's message indicates **injury, pain, illness, medical issues,

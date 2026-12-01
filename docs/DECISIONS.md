@@ -24,6 +24,7 @@ uses so work isn't blocked; none is final until approved.
 | **A-12** | **Messaging channels: launch with push notifications + in-app chat; email for weekly reviews and Stephon Wrapped.** Real SMS kept as a designed later upgrade, not built | Creative director, 2026-11-30 |
 | A-13 | Title screen uses supplied 9:16 key art (16:9 version for landscape) | Creative director, 2026-11-30 |
 | A-14 | No paid services activated without explicit approval | Brief §16 |
+| **A-16** | **Nag mode Relentless capped at 6 reminders/day** with snooze; unsubscribe copy is salty but the link is always clear, one-click and immediate | Creative director, 2026-12-01 |
 | **A-15** | **Friends find each other by email** (opt-in discoverability; contacts' emails matched and discarded). Email is also the channel for weekly stats roasts | Creative director, 2026-12-01 |
 
 ## Open decisions
@@ -117,7 +118,7 @@ books; never message contacts automatically (spam/consent rules and App Review).
 Proposed launch set: 1v1 duels (day / weekend / week), races (first to N steps),
 weekly league challenges. Co-op challenges later.
 
-### 🟡 D-23 · Nag mode ("Stephon constantly reminds you")
+### 🟢 D-23 · Nag mode — **decided: Relentless max 6/day (A-16)**
 Requested by creative director. Conflicts with the brief's caps (1–3 pushes/day)
 and push-fatigue risk (R-08). **Proposed:** opt-in "Relentless" level (≈ every 2
 waking hours when behind pace, max 6/day) with a one-tap snooze; default stays
@@ -146,3 +147,4 @@ Normal (2/day). Quiet hours, rest days, stale data and illness overrides always 
 - 2026-11-30 — A-13 9:16 title art supplied.
 - 2026-12-01 — Requested: contacts + challenges (D-21, D-22) and nag mode (D-23).
 - 2026-12-01 — A-15: contact matching by email; weekly stats roast by email.
+- 2026-12-01 — A-16: Relentless cap 6/day; salty-but-clear unsubscribe.
