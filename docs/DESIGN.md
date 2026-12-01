@@ -86,7 +86,7 @@ Signature gradient: `linear-gradient(135deg, #FF7A2F, #FF3D7F)`.
 | 7,500–9,999 | Amused | Half smirk, wider jaw | "Look at you. Almost ambulatory." |
 | 10,000–14,999 | Smug | Big smirk, square jaw, thick neck | "Congratulations on discovering legs." |
 | 15,000–19,999 | Superior | Sunglasses on, chin up, huge jaw | "Not terrible. For a civilian." |
-| 20,000+ | Ascended Chad | Greek-god form, laurel wreath, radiating LCD aura | "Finally. A worthy acquaintance." |
+| 20,000+ | Ascended Chad (Giga Stephon) | **Everything squared**: box head, flat-top, slab jaw, square shades/eyes/mouth/nose/ears, flat shoulders, square laurel, square aura frames marching outward | "Finally. A worthy acquaintance." |
 
 The jaw, cheekbones and neck get bigger with every tier. Same character every time.
 
@@ -129,7 +129,7 @@ Gold Championship Edition (engraved gold).
 
 | Do | Don't |
 |---|---|
-| Keep Stephon's sunglasses, pompadour, jaw and towel consistent | Copy real photos, celebrities or the "GigaChad" meme image |
+| Keep Stephon's sunglasses, pompadour, jaw and towel consistent (Giga form: all of it squared — no curves, no diagonals) | Copy real photos, celebrities or the "GigaChad" meme image |
 | Use the synthwave sunset palette for marketing | Use cute pastels, collectible animals or kids' game styling |
 | Show the in-app device as a rounded-square gadget | Copy Tamagotchi's egg shape or three round buttons (pending decision D-18 for marketing art) |
 | Pixel art with crisp outlines | Smooth vector/3D renders for in-app LCD |

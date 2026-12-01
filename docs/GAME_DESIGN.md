@@ -63,7 +63,7 @@ benefits cap at **20,000**; extra steps still count everywhere else.
 | 7,500–9,999 | **Amused** | Half smirk, wider jaw | "Look at you. Almost ambulatory." |
 | 10,000–14,999 | **Smug** | Big smirk, square jaw, thick neck | "Congratulations on discovering legs." |
 | 15,000–19,999 | **Superior** | **Sunglasses on**, huge jaw, cheekbones | "Not terrible. For a civilian." |
-| 20,000+ | **Ascended Chad** | Greek-god form, laurel, **animated LCD aura** | "Finally. A worthy acquaintance." |
+| 20,000+ | **Ascended Chad** | Greek-god form, laurel, **animated LCD aura** — and **everything squared** (A-17) | "Finally. A worthy acquaintance." |
 
 **Physical progression:** jawline width, cheekbone definition and neck width
 increase with each tier (8 face builds, one per tier — same character).

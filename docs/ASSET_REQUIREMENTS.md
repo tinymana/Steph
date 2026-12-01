@@ -36,8 +36,10 @@ in code.
 | Milestone (tier-up) animation | 12–20 |
 
 Tier builds: **Disgusted** (narrow jaw) → … → **Superior** (sunglasses, huge
-jaw, cheekbones) → **Ascended Chad** (Greek-god: laurel, heroic chin, animated
-LCD aura of radiating segments).
+jaw, cheekbones) → **Ascended Chad / Giga Stephon** (Greek-god: laurel, heroic
+chin, animated LCD aura). **Everything in the Giga form is squared** (A-17):
+box head, flat-top, slab jaw, square eyes/shades/mouth/nose/ears, flat
+shoulders, square laurel and square aura frames. No curves, no diagonals.
 
 ## 4. Device
 - Shell art for 8 editions: Original Yellow, Atomic Purple, Transparent Green

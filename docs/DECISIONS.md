@@ -25,6 +25,7 @@ uses so work isn't blocked; none is final until approved.
 | A-13 | Title screen uses supplied 9:16 key art (16:9 version for landscape) | Creative director, 2026-11-30 |
 | A-14 | No paid services activated without explicit approval | Brief §16 |
 | **A-16** | **Nag mode Relentless capped at 6 reminders/day** with snooze; unsubscribe copy is salty but the link is always clear, one-click and immediate | Creative director, 2026-12-01 |
+| **A-17** | **Giga form is fully squared**: at 20K every shape on Stephon (head, hair, jaw, eyes, shades, mouth, nose, ears, shoulders, laurel, aura) is built from right angles only | Creative director, 2026-12-01 |
 | **A-15** | **Friends find each other by email** (opt-in discoverability; contacts' emails matched and discarded). Email is also the channel for weekly stats roasts | Creative director, 2026-12-01 |
 
 ## Open decisions
