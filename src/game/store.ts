@@ -18,7 +18,11 @@ import { newSave, type FaceStyle, type InboxItem, type ShellId, type StephonSave
 import { sfx, type SfxKey } from './sfx';
 import { loadVoiceManifest, playVoice, stopVoice } from './voice';
 import { planReminders, type NagMode } from '../domain/reminders';
-import { applyReminderPlan, collectDelivered, notifPermission, requestNotifPermission, setupNotificationActions, type NotifPermission } from './notifications';
+import { goalStreak, greetingFor, isComeback, thousandCrossed, weekVsLast, type GreetPart } from '../domain/moments';
+import { THOUSANDS } from '../domain/dialogue/packs';
+import { buzz } from './haptics';
+import { moodFaces, updateWidget } from './widget';
+import { applyReminderPlan, collectDelivered, installNotificationSounds, notifPermission, requestNotifPermission, setupNotificationActions, type NotifPermission } from './notifications';
 
 export type Tab = 'stephon' | 'stats' | 'leagues' | 'hall' | 'customize' | 'texts' | 'settings';
 export type Screen = 'loading' | 'title' | 'auth' | 'game';
@@ -90,6 +94,7 @@ class GameStore {
   private talkTimer: ReturnType<typeof setTimeout> | null = null;
   private replanTimer: ReturnType<typeof setTimeout> | null = null;
   private sulkTick = 0;
+  private lastSaidAt = 0;
   private started = false;
 
   constructor() {
@@ -192,7 +197,7 @@ class GameStore {
   }
 
   /** Pick and show a line. Rest and stale data override roasting (STEPHON_PERSONALITY §5). */
-  private say(event: DialogueEvent, force = false) {
+  private say(event: DialogueEvent, force = false, key?: string) {
     const s = this.state.save;
     if (!s) return null;
     let ev = event;
@@ -208,15 +213,18 @@ class GameStore {
       intensity: s.settings.intensity,
       facts: this.facts(),
       recent: this.recent,
+      key: ev === event ? key : undefined,
     });
     if (!line) return null;
+    this.lastSaidAt = Date.now();
+    this.pushWidget(line.text);
     this.recent = [line.id, ...this.recent].slice(0, RECENT_MAX);
     this.set({ remark: { key: ++this.seq, id: line.id, text: line.text } });
     // Shushed: text only. Except the shush comeback itself: he always gets the last word.
     const quiet = this.isShushed() && !ev.startsWith('shush');
     const stopTalking = () => { if (this.talkTimer) clearTimeout(this.talkTimer); this.talkTimer = null; this.set({ talking: false }); };
     if (this.talkTimer) clearTimeout(this.talkTimer);
-    if (!quiet && line.voiceable && playVoice(line.id, s.settings.muted, stopTalking)) {
+    if (!quiet && line.voiceable && playVoice(line.id, s.settings.muted || !!s.settings.voiceOff, stopTalking)) {
       this.set({ talking: true });
       this.talkTimer = setTimeout(stopTalking, 8000); // safety net
     } else if (!quiet && line.text.length > 3) {
@@ -276,6 +284,7 @@ class GameStore {
     }
     this.set({ save, today: this.clock.today() });
     void setupNotificationActions(() => this.shutUpNags());
+    void installNotificationSounds().then(() => this.scheduleReplan());
     void notifPermission().then((p) => this.set({ notifPermission: p }));
     this.scheduleReplan();
   }
@@ -297,7 +306,7 @@ class GameStore {
 
   pressStart() {
     sfx.unlock();
-    sfx.muted = this.state.save?.settings.muted ?? false;
+    sfx.muted = (this.state.save?.settings.muted || this.state.save?.settings.sfxOff) ?? false;
     sfx.play('button');
     if (this.state.save) this.enterGame();
     else this.set({ screen: 'auth' });
@@ -309,7 +318,7 @@ class GameStore {
     const welcome = this.welcomeFor(s, today);
     this.setSave({ ...s, lastOpenedOn: today, lastSyncAt: s.sim.offline ? s.lastSyncAt : new Date().toISOString() });
     this.set({ screen: 'game', today, welcome });
-    void this.syncSteps().then(() => this.say(welcome ? 'morning' : 'idle', !!welcome));
+    void this.syncSteps().then(() => { if (!this.greet()) this.say(welcome ? 'morning' : 'idle', !!welcome); });
   }
 
   private welcomeFor(s: StephonSave, today: LocalDate): Welcome | null {
@@ -374,7 +383,7 @@ class GameStore {
       this.set({ today, welcome: this.welcomeFor(this.state.save, today) });
       this.setSave({ ...this.state.save, lastOpenedOn: today });
     }
-    void this.syncSteps();
+    void this.syncSteps().then(() => this.greet());
     void this.collectNags();
     this.scheduleReplan();
   }
@@ -410,6 +419,7 @@ class GameStore {
     this.setSave(next);
     if (changed.length === 0) return;
     this.scheduleReplan(); // steps moved: drop nags you've already walked off
+    this.pushWidget();
 
     const before = s.steps[today] ?? 0;
     const after = history[today] ?? 0;
@@ -421,6 +431,7 @@ class GameStore {
       this.setSave(next);
       this.set({ tierUpTick: this.state.tierUpTick + 1 });
       sfx.play(tier === 7 ? 'ascended' : (`tier_${tier}` as SfxKey));
+      if (s.settings.haptics !== false) buzz.win();
       const line = this.say('tierUp', true);
       this.toast(MOOD_TIERS[tier].name.toUpperCase());
       if (line && tier >= 5) this.log('milestone', line.text, line.id);
@@ -428,8 +439,30 @@ class GameStore {
     }
     const goal = s.settings.dailyGoal;
     if (before < goal && after >= goal) {
-      const line = this.say('goalHit', true);
+      if (s.settings.haptics !== false) buzz.win();
+      const streak = goalStreak(history, goal, today);
+      const key = streak === 30 ? 'streak30' : streak === 7 ? 'streak7' : streak === 3 ? 'streak3' : null;
+      const line = key ? this.say('moment', true, key) : this.say('goalHit', true);
       if (line) this.log('goal', line.text, line.id);
+      return;
+    }
+    // Pack 2 moments, at most one per sync, rarest first.
+    const log = next.momentLog ?? {};
+    if (log.comeback !== today && before < 5000 && isComeback(history, today)) {
+      this.setSave({ ...next, momentLog: { ...log, comeback: today } });
+      this.say('moment', true, 'comeback');
+      return;
+    }
+    const wk = weekVsLast(history, today);
+    const beforeWeek = wk.thisWeek - (after - before);
+    if (wk.lastWeek > 0 && log.beatLastWeek !== wk.weekId && beforeWeek <= wk.lastWeek && wk.thisWeek > wk.lastWeek) {
+      this.setSave({ ...next, momentLog: { ...log, beatLastWeek: wk.weekId } });
+      this.say('moment', true, 'beatLastWeek');
+      return;
+    }
+    const k = thousandCrossed(before, after, Object.keys(THOUSANDS).map(Number));
+    if (k) {
+      this.say('thousand', true, String(k).padStart(2, '0'));
       return;
     }
     const prevBest = Math.max(0, ...Object.entries(s.steps).filter(([d]) => d < today).map(([, v]) => v));
@@ -519,8 +552,11 @@ class GameStore {
       return;
     }
     sfx.play('poke');
+    if (this.state.save?.settings.haptics !== false) buzz.poke();
     this.set({ tapTick: this.state.tapTick + 1 });
-    this.say('tap');
+    // Pack 2: a lot of pokes just get a grunt, a laugh or a scoff.
+    if (!this.isStale() && !this.isResting() && Math.random() < 0.4) this.say('grunt', true);
+    else this.say('tap');
   }
 
   /**
@@ -538,6 +574,7 @@ class GameStore {
     const until = new Date(this.clock.now().getTime() + SHUSH_MINUTES[level - 1] * 60_000).toISOString();
     stopVoice();
     sfx.play('shush');
+    if (s.settings.haptics !== false) buzz.shush();
     this.cue(`shush${level}` as Cue['name']);
     this.setSave({ ...s, shush: { until, level, day: today } });
     this.scheduleReplan(); // shushed means no nags either
@@ -678,6 +715,61 @@ class GameStore {
     sfx.play('button');
     this.setSave({ ...s, settings: { ...s.settings, startScreen } });
   }
+  /** Keep the Home Screen widget in step (no-op until the widget exists). */
+  private pushWidget(line?: string) {
+    const s = this.state.save;
+    if (!s) return;
+    const steps = this.stepsToday();
+    const mp = moodProgress(steps);
+    void updateWidget(
+      { steps, goal: s.settings.dailyGoal, tier: mp.current.level, mood: mp.current.name, toNext: mp.next ? mp.stepsToNext : undefined, line },
+      () => moodFaces((s.settings.faceStyle ?? 'art') === 'art'),
+    );
+  }
+
+  /** Say a specific recorded line now (e.g. the report card verdict). */
+  playLine(id: string, text: string) {
+    const s = this.state.save;
+    if (!s) return;
+    sfx.play('button');
+    this.set({ remark: { key: ++this.seq, id, text } });
+    playVoice(id, s.settings.muted || !!s.settings.voiceOff);
+  }
+
+  /** An art scene just started: sometimes he narrates it (pack 2), never over another line. */
+  sceneLine(key: string) {
+    const s = this.state.save;
+    if (!s || this.state.screen !== 'game' || this.state.tab !== 'stephon' || this.isShushed()) return;
+    if (this.isStale() && key !== 'sleepWaiting') return;
+    if (this.isResting() && key !== 'rest') return;
+    if (Date.now() - this.lastSaidAt < 9000 || Math.random() > 0.45) return;
+    this.say('scene', true, key);
+  }
+  /** Holiday / weekday / time-of-day hello, once each per day. Returns true if he said one. */
+  private greet(): boolean {
+    const s = this.state.save;
+    if (!s || this.isShushed() || this.isResting()) return false;
+    const today = this.clock.today();
+    const done = (s.greeted?.day === today ? s.greeted.parts : []) as GreetPart[];
+    const g = greetingFor(this.clock.now(), done);
+    if (!g) return false;
+    this.setSave({ ...this.state.save!, greeted: { day: today, parts: [...done, g.part] } });
+    return !!this.say(g.event, true, g.key);
+  }
+  setAudio(which: 'voice' | 'sfx' | 'haptics', on: boolean) {
+    const s = this.state.save;
+    if (!s) return;
+    const settings = { ...s.settings };
+    if (which === 'voice') { settings.voiceOff = !on; if (!on) stopVoice(); }
+    if (which === 'sfx') settings.sfxOff = !on;
+    if (which === 'haptics') settings.haptics = on;
+    if (on && settings.muted) settings.muted = false; // turning one on lifts the old master mute
+    sfx.muted = !!(settings.muted || settings.sfxOff);
+    this.setSave({ ...s, settings });
+    if (which === 'sfx' && on) sfx.play('button');
+    if (which === 'haptics' && on) buzz.tap();
+  }
+
   setFaceStyle(faceStyle: FaceStyle) {
     const s = this.state.save;
     if (!s) return;

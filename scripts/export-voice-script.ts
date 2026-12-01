@@ -9,9 +9,9 @@ import { VOICE_LINES } from './voice-lines';
 
 const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
 const csv = [
-  'id,file,mood,steps_today,event,intensity,characters,text,tagged_text,delivery',
+  'id,file,pack,mood,steps_today,event,intensity,characters,text,tagged_text,delivery',
   ...VOICE_LINES.map((l) =>
-    [l.id, `${l.id}.mp3`, l.mood, l.steps, l.event, l.intensity, l.text.length, q(l.text), q(l.tagged), q(l.delivery)].join(','),
+    [l.id, `${l.id}.mp3`, l.pack, l.mood, l.steps, l.event, l.intensity, l.text.length, q(l.text), q(l.tagged), q(l.delivery)].join(','),
   ),
 ].join('\n');
 writeFileSync('docs/VOICE_SCRIPT.csv', csv + '\n');
@@ -21,8 +21,14 @@ console.log(`${VOICE_LINES.length} voiceable lines, ${chars} characters (${tagge
 
 // ---- docs/VOICE_SCRIPT.md: the readable version for the recording session ----
 const groups = new Map<string, typeof VOICE_LINES>();
+const NICE: Record<string, string> = { scene: 'Scene', moment: 'Moment' };
 const label = (l: (typeof VOICE_LINES)[number]) =>
-  l.tier ? `${l.mood} (${l.steps} steps)` : ({ goalHit: 'Goal hit', record: 'Personal record', rest: 'Rest day', stale: 'Phone not syncing', morning: 'Morning', shush1: 'SHHH! #1: offended', shush2: 'SHHH! #2: formal complaint', shush3: 'SHHH! #3: storms off', shush4: 'SHHH! #4+: total collapse', unshush: 'Un-shushed: he’s back', name: 'Name corrections: it’s STEP-ON' } as Record<string, string>)[l.event] ?? l.event;
+  l.event === 'scene' || l.event === 'moment' ? `Pack 2 · ${NICE[l.event]}: ${l.key}`
+  : l.event === 'grunt' ? 'Pack 2 · Grunts & laughs'
+  : l.event === 'thousand' ? 'Pack 2 · Every 1,000 steps'
+  : l.event === 'notify' ? 'Pack 2 · Notification sounds'
+  : l.id.includes('.idle.x.') ? `Pack 2 · More ${l.mood} roasts`
+  : l.tier ? `${l.mood} (${l.steps} steps)` : ({ goalHit: 'Goal hit', record: 'Personal record', rest: 'Rest day', stale: 'Phone not syncing', morning: 'Morning', shush1: 'SHHH! #1: offended', shush2: 'SHHH! #2: formal complaint', shush3: 'SHHH! #3: storms off', shush4: 'SHHH! #4+: total collapse', unshush: 'Un-shushed: he’s back', name: 'Name corrections: it’s STEP-ON' } as Record<string, string>)[l.event] ?? l.event;
 for (const l of VOICE_LINES) {
   const k = label(l);
   groups.set(k, [...(groups.get(k) ?? []), l]);

@@ -101,6 +101,21 @@ changes steps, moods or unlocks. The art's own 20K portrait is not squared; the 
   comes back on his own. Poking while he sulks gets a side-eye and "I'm not talking to you."
 - Never a penalty: steps, moods, trophies and streaks are untouched. Global sound off stays in Settings.
 
+### 3.5 Voice pack 2 & stats with opinions (A-23)
+- **Pokes:** ~40% get a grunt/laugh ("Pfft.", "Bruh.") instead of a full line.
+- **Scene voices:** when an art scene starts he sometimes narrates it (≤45%, never within 9 s of another
+  line, never while shushed; only rest/sleep scenes on rest days or stale data).
+- **Every 1,000 steps** (1–20K, 25K, 30K) gets its own line; tier-ups, goal hits and records take priority.
+- **Moments:** goal streaks of 3/7/30 days (instead of the goal line), beating last week's total (once a
+  week), comebacks (5K after two days under 2.5K, once a day), and one greeting per app open:
+  holiday (Christmas Eve/Day, New Year's Day, Halloween, Valentine's) → Monday/Friday/Sunday → morning /
+  lunch / evening, each once a day.
+- **Notification sounds:** recorded clips (notify.*.wav) are copied to Library/Sounds and used for nags.
+- **Stats:** weekly **report card** (last full week; the current week on Sundays) graded on average per
+  recorded day vs goal (A ≥ 100%, B ≥ 80%, C ≥ 60%, D ≥ 40%, F), a voiced verdict, and a shareable
+  1080×1350 image. **Roast cards** from the last 8 weeks: best/worst weekday, 4-week trend, goal-hit rate,
+  weekend vs weekday, biggest day. Missing days never count as zero.
+
 ### 3.2 Rest, vacation and pauses
 Designated rest days / vacation / pause switch his pool to recovery lines
 ("Even Greek gods take Sundays off."). Inactivity roasts are suppressed. Rest

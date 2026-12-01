@@ -26,6 +26,9 @@ import { moodForSteps } from '../../domain/mood';
 import { BarChart, LineChart, type BarDatum } from '../components/Charts';
 import { CalendarGrid } from '../components/CalendarGrid';
 import { compact, fmt } from '../format';
+import { reportCard, roastCards } from '../../domain/insights';
+import { reportCardImage, shareImage } from '../share';
+import { hasVoice } from '../../game/voice';
 
 function shift(kind: PeriodKind, anchor: LocalDate, dir: -1 | 1): LocalDate {
   return kind === 'week' ? addDays(anchor, 7 * dir) : kind === 'month' ? addMonths(anchor, dir) : addYears(anchor, dir);
@@ -99,6 +102,9 @@ export function StatsScreen() {
         <Stat label="Best day" value={bd ? fmt(bd.steps) : '—'} sub={bd ? shortLabel(bd.date) : 'Walk to set one'} />
         <Stat label="Best week" value={bw ? fmt(bw.total) : '—'} sub={bw ? `Week of ${dayMonth(bw.start)}` : 'Walk to set one'} />
       </div>
+
+      <ReportCardView />
+      <RoastCards />
 
       <section className="card">
         <div className="segmented" role="tablist" aria-label="Period">
@@ -188,5 +194,63 @@ function Stat({ label, value, sub, accent }: { label: string; value: string; sub
       <div className="pixel stat-value">{value}</div>
       {sub && <div className="stat-sub">{sub}</div>}
     </div>
+  );
+}
+
+function ReportCardView() {
+  const { save, today } = useGame();
+  const [busy, setBusy] = useState(false);
+  if (!save) return null;
+  const [y, m, d] = today.split('-').map(Number);
+  const card = reportCard(save.steps, save.settings.dailyGoal, today, new Date(y, m - 1, d).getDay() === 0);
+  const art = (save.settings.faceStyle ?? 'art') === 'art';
+  const share = async () => {
+    setBusy(true);
+    try {
+      const img = await reportCardImage(card, art);
+      await shareImage(img, `stephon-report-${card.start}.png`, `My STEPHON report card: ${card.grade ?? '?'}. stephon.fit`);
+    } finally { setBusy(false); }
+  };
+  return (
+    <section className="card report">
+      <div className="report-head">
+        <div>
+          <div className="label">{card.live ? 'Report card · this week' : 'Report card · last week'}</div>
+          <div className="fine">{dayMonth(card.start)} – {dayMonth(card.end)}</div>
+        </div>
+        <div className={`report-grade grade-${card.grade ?? 'none'}`} aria-label={`Grade ${card.grade ?? 'none'}`}>{card.grade ?? '–'}</div>
+      </div>
+      <div className="report-stats">
+        <span><b className="num">{card.average !== null ? fmt(card.average) : '—'}</b>avg / day</span>
+        <span><b className="num">{card.goalDays}/{card.recordedDays}</b>goal days</span>
+        <span><b className="num">{card.change !== null ? `${card.change > 0 ? '+' : ''}${card.change}%` : '—'}</b>vs week before</span>
+      </div>
+      <p className="report-verdict">“{card.verdict}”</p>
+      <div className="seg-row">
+        {card.verdictId && hasVoice(card.verdictId) && <button className="btn" onClick={() => game.playLine(card.verdictId!, card.verdict)}>Hear his verdict</button>}
+        <button className="btn btn-hot" disabled={busy || card.recordedDays === 0} onClick={() => void share()}>{busy ? 'Making it…' : 'Share'}</button>
+      </div>
+    </section>
+  );
+}
+
+function RoastCards() {
+  const { save, today } = useGame();
+  if (!save) return null;
+  const cards = roastCards(save.steps, save.settings.dailyGoal, today);
+  if (!cards.length) return <section className="card"><div className="label">Stephon’s analysis</div><p className="fine">Give me a week of steps and I’ll have opinions. Many opinions.</p></section>;
+  return (
+    <section className="roasts" aria-label="Stephon’s analysis">
+      <div className="label">Stephon’s analysis</div>
+      <div className="roast-strip">
+        {cards.map((c) => (
+          <article key={c.id} className="roast-card">
+            <b className="roast-stat">{c.stat}</b>
+            <span className="fine">{c.label}</span>
+            <p>{c.roast}</p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }

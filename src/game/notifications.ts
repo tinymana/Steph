@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { Directory, Filesystem } from '@capacitor/filesystem';
 import type { PlannedReminder } from '../domain/reminders';
 
 /**
@@ -37,6 +38,34 @@ export async function setupNotificationActions(onShutUp: () => void) {
   });
 }
 
+/*
+ * Notification sounds (voice pack 2): iOS plays custom alert sounds only from the app
+ * bundle or Library/Sounds, as WAV/CAF. The recorded clips ship in public/voice as
+ * notify.<name>.wav; on launch we copy them to Library/Sounds once.
+ */
+const SOUND_FOR: Record<PlannedReminder['kind'], string> = { nag1: 'psst', nag2: 'hey', nag3: 'getup', absent: 'ahem' };
+const installed = new Set<string>();
+export async function installNotificationSounds() {
+  if (!native()) return;
+  for (const name of new Set(Object.values(SOUND_FOR).concat(['legs', 'steps']))) {
+    const file = `notify.${name}.wav`;
+    try {
+      await Filesystem.stat({ path: `Sounds/${file}`, directory: Directory.Library });
+      installed.add(name);
+      continue;
+    } catch { /* not there yet */ }
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}voice/${file}`);
+      if (!res.ok) continue;
+      const buf = new Uint8Array(await res.arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      await Filesystem.writeFile({ path: `Sounds/${file}`, directory: Directory.Library, data: btoa(bin), recursive: true });
+      installed.add(name);
+    } catch { /* keep the default sound */ }
+  }
+}
+
 /** Replace every pending Stephon reminder with this plan. */
 export async function applyReminderPlan(plan: PlannedReminder[], textFor: (r: PlannedReminder, i: number) => string) {
   if (!native()) return;
@@ -50,6 +79,7 @@ export async function applyReminderPlan(plan: PlannedReminder[], textFor: (r: Pl
       body: textFor(r, i),
       schedule: { at: r.at, allowWhileIdle: true },
       actionTypeId: 'NAG',
+      sound: installed.has(SOUND_FOR[r.kind]) ? `notify.${SOUND_FOR[r.kind]}.wav` : undefined,
       extra: { kind: r.kind },
     })),
   });

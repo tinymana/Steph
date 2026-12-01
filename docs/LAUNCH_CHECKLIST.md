@@ -13,6 +13,9 @@ Phone-only (A-20):
 - [x] Stats, Hall of Chad, ranks
 - [x] Reminders + nag mode as local notifications (Off / Normal / Relentless ≤ 6/day, "Shut up, Stephon" snooze)
 - [x] Test controls, roadmap teasers and sample rivals hidden in the phone build
+- [x] Report card + roast cards in Stats, haptics, separate voice/effects/vibration (A-23)
+- [ ] Record voice pack 2 (220 lines, ~10.5K credits) — script ready
+- [ ] Home Screen widget: add the target in Xcode once App Groups are available (`docs/WIDGET.md`)
 - [x] On-device test passed (2026-12-01)
 - [ ] A few days of TestFlight use (waiting on Apple Developer membership approval)
 - Later updates (1.1+): accounts, friend challenges & leagues, weekly roast email + Quitters Link, chat, Pro, cosmetics, Apple Watch

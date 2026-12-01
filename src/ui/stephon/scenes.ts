@@ -71,6 +71,19 @@ const A = {
 };
 const poses = (mood: string): ArtFrame[] => seq(`b10/poses/${mood}`, 6, 650);
 
+/** Which voice-pack scene pool goes with a scene (he says a line when it starts, sometimes). */
+const SCENE_KEY = new WeakMap<ArtFrame[], string>();
+const tagScene = (key: string, ...scenes: ArtFrame[][]) => scenes.forEach((s) => SCENE_KEY.set(s, key));
+tagScene('knock', A.knock); tagScene('protest', A.protest); tagScene('checkWatch', A.checkWatch); tagScene('phoneCall', A.phoneCall);
+tagScene('coffee', A.coffee); tagScene('texting', A.texting); tagScene('statsSad', A.statsSad); tagScene('thumbsUp', A.thumbsUp);
+tagScene('slowClap', A.slowClap); tagScene('popcorn', A.popcorn); tagScene('sleepWaiting', A.sleepWaiting); tagScene('playDead', A.playDead);
+tagScene('mirror', A.mirror, A.mirror6); tagScene('shades', A.shades); tagScene('towel', A.towel); tagScene('hydrate', A.hydrate);
+tagScene('jawFlex', A.jawFlex, A.jawMax); tagScene('victory', A.victory); tagScene('throne', A.throne); tagScene('muscles', A.muscles);
+tagScene('leaderboard', A.lbVictory);
+export function sceneKeyOf(frames: ArtFrame[]): string | undefined {
+  return SCENE_KEY.get(frames);
+}
+
 const TIER_IDLES: ArtFrame[][][] = [
   [A.lookAway, A.headShake, A.checkWatch, A.knock, A.protest, A.phoneCall],
   [A.headShake, A.jawFlex, A.knock, A.protest, A.statsSad, A.checkWatch],
@@ -91,9 +104,11 @@ const DAYDREAMS: ArtFrame[][] = [
   ...['autographs', 'paparazzi_fans', 'podcast_interview', 'press_conference', 'self_interview', 'personal_trainer', 'rival_fitness_bros'].map((c) => seq(`b13/${c}`, 6, 420)),
 ];
 
+tagScene('daydream', ...DAYDREAMS);
 const NIGHT: ArtFrame[][] = ['late_night_tv', 'fridge_raid', 'midnight_stats', 'snoring', 'bathrobe', 'sleeping_mask', 'lights_out', 'dreaming_of_himself', 'meditation', 'autobiography'].map((n) => seq(`b15/${n}`, 6, 450));
 const MORNING: ArtFrame[][] = [seq('b15/morning_bedhead', 6, 400), seq('b06/wake_stretch/wake_stretch', 6, 320), seq('b09/alarm_clock/alarm_clock', 6, 300)];
 const REST: ArtFrame[][] = [seq('b06/sleep/sleep', 7, 520), list(['b03/rest/eyes_close', 'b03/rest/lay_back', 'b03/rest/relax', 'b03/rest/zzz_1', 'b03/rest/zzz_2', 'b03/rest/zzz_1', 'b03/rest/zzz_2'], 520), seq('b15/meditation', 6, 520)];
+tagScene('night', ...NIGHT); tagScene('morning', ...MORNING); tagScene('rest', ...REST);
 const SULK: ArtFrame[][] = [
   [['b09/protest/protest_06', 2200]], // the "…" sign
   [['b03/expressions/judging', 1400]],

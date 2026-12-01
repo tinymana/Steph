@@ -41,6 +41,11 @@ export function sprite(name: string): Uint8Array | null {
   return g;
 }
 
+/** The packed 1-bit sprite as base64 (for the widget). */
+export function packedSprite(name: string): string | null {
+  return packed?.[name] ?? null;
+}
+
 export function spriteNames(): string[] {
   return packed ? Object.keys(packed) : [];
 }

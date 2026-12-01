@@ -35,6 +35,10 @@ export interface StephonSave {
     nag?: NagMode;
     /** Chosen start screen (cosmetic; falls back to the default if not unlocked). */
     startScreen?: string;
+    /** Separate switches under the master `muted` (Settings → Sound). */
+    voiceOff?: boolean;
+    sfxOff?: boolean;
+    haptics?: boolean;
   };
   restDays: LocalDate[];
   sim: { dayOffset: number; offline: boolean };
@@ -49,6 +53,9 @@ export interface StephonSave {
   shush?: ShushState | null;
   /** "Shut up, Stephon": no nags before this time (ISO). */
   nagSnoozeUntil?: string | null;
+  /** Voice pack 2 bookkeeping: greetings done today, once-a-week/day moments. */
+  greeted?: { day: LocalDate; parts: string[] };
+  momentLog?: { beatLastWeek?: string; comeback?: LocalDate };
 }
 
 export function newSave(

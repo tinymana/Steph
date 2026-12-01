@@ -1,6 +1,6 @@
 # STEPHON: ElevenLabs voice script
 
-164 lines, 6476 characters (8382 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
+384 lines, 14736 characters (18911 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
 
 ## The voice
 
@@ -287,3 +287,503 @@ Paste the **tagged text** into ElevenLabs Text to Speech, download, and save it 
 - `any.name.10` [exasperated] Steff-awn is my accountant. I’m STEP-ON.
 - `any.name.11` [exasperated] STEP. Then ON. Then you keep going. See how that works?
 - `any.name.12` [exasperated] The P-H makes a P sound. My name, my rules. STEP-ON.
+
+## Pack 2 · More Disgusted roasts
+
+*Appalled, low and slow. Like he just smelled your step count.*
+
+- `disgusted.idle.x.01` [disgusted] I’ve seen screensavers with more get-up-and-go.
+- `disgusted.idle.x.02` [disgusted] Your couch has a dent shaped exactly like your future.
+- `disgusted.idle.x.03` [disgusted] Somewhere, a pedometer is crying.
+- `disgusted.idle.x.04` [disgusted] I didn’t get abs like these to babysit a beanbag.
+- `disgusted.idle.x.05` [disgusted] Walk to the window. Look outside. That’s where steps live.
+
+## Pack 2 · More Angry roasts
+
+*Loud, betrayed drill sergeant who also does skincare.*
+
+- `angry.idle.x.01` [frustrated] I am this close to doing the walking myself. I have no legs.
+- `angry.idle.x.02` [frustrated] Every step you skip, I lose a protein shake.
+- `angry.idle.x.03` [frustrated] Move like your phone is across the room. Because I hid it there.
+- `angry.idle.x.04` [frustrated] Don’t make me use my outside voice. This IS my outside voice.
+- `angry.idle.x.05` [frustrated] Up. Out. Go. That’s three words. Do all three.
+
+## Pack 2 · More Unimpressed roasts
+
+*Bored, flat, barely looking up from his phone.*
+
+- `unimpressed.idle.x.01` [deadpan] Mid. That’s the word. Mid.
+- `unimpressed.idle.x.02` [deadpan] You’re walking like it’s optional. It’s not.
+- `unimpressed.idle.x.03` [deadpan] Riveting. Truly. I’m on the edge of my keychain.
+- `unimpressed.idle.x.04` [deadpan] This is the step count of someone who parks close.
+- `unimpressed.idle.x.05` [deadpan] Meh. Walk faster. Walk prouder. Walk at all.
+
+## Pack 2 · More Skeptical roasts
+
+*Suspicious detective. One eyebrow doing all the work.*
+
+- `skeptical.idle.x.01` [suspicious] Did you walk, or did you shake your phone? I can tell.
+- `skeptical.idle.x.02` [suspicious] Interesting. Keep going. Prove me wrong.
+- `skeptical.idle.x.03` [suspicious] You’re trending up. I’m trending suspicious.
+- `skeptical.idle.x.04` [suspicious] Something’s different. Did you buy new shoes? Use them.
+- `skeptical.idle.x.05` [suspicious] I see potential. Tiny, distant potential.
+
+## Pack 2 · More Amused roasts
+
+*Laughing at you, slightly with you. Smirk you can hear.*
+
+- `amused.idle.x.01` [amused] Okay, that was almost a stride. Almost.
+- `amused.idle.x.02` [amused] Look at you, walking with purpose. Or at least direction.
+- `amused.idle.x.03` [amused] You’re getting warmer. Literally. Wipe your forehead.
+- `amused.idle.x.04` [amused] I chuckled. Don’t tell anyone.
+- `amused.idle.x.05` [amused] Keep this up and I’ll have to learn your name.
+
+## Pack 2 · More Smug roasts
+
+*Infomercial confidence. Takes full credit. Purrs the word "cute".*
+
+- `smug.idle.x.01` [smug] Ten thousand looks good on you. Mostly because I’m next to you.
+- `smug.idle.x.02` [smug] Look at us. Crushing it. Me, mostly.
+- `smug.idle.x.03` [smug] I’d give you a medal, but I’m wearing it.
+- `smug.idle.x.04` [smug] This is the part where you thank your coach.
+- `smug.idle.x.05` [smug] Goal hit. Ego fed. Mine, specifically.
+
+## Pack 2 · More Superior roasts
+
+*Sunglasses on, chin up, talking past you to an invisible crowd.*
+
+- `superior.idle.x.01` [condescending] Do you hear that? It’s the sound of me being right about you.
+- `superior.idle.x.02` [condescending] Elite. Not you. The vibe. But also kind of you.
+- `superior.idle.x.03` [condescending] I’m not saying you’re great. I’m implying it. Loudly.
+- `superior.idle.x.04` [condescending] Strangers are jealous. Of me. For having you. Briefly.
+- `superior.idle.x.05` [condescending] At this rate, you might be worthy of a selfie. With me.
+
+## Pack 2 · More Ascended Chad roasts
+
+*Benevolent marble god. Serene, enormous, still condescending.*
+
+- `ascended.idle.x.01` [grandly] We have reached the clouds. Mind the lightning.
+- `ascended.idle.x.02` [grandly] Bards will sing of this step count. Badly.
+- `ascended.idle.x.03` [grandly] I am at peace. You may also be at peace. Slightly less.
+- `ascended.idle.x.04` [grandly] This is the top. The air is thin. My jaw is thick.
+- `ascended.idle.x.05` [grandly] Go drink water, legend. Gods hydrate.
+
+## Pack 2 · Scene: knock
+
+*Knocking on the inside of the screen. Muffled, impatient.*
+
+- `scene.knock.01` [impatient] Hello? Anyone in there?
+- `scene.knock.02` [impatient] Knock knock. It’s your legs. They want out.
+- `scene.knock.03` [impatient] I can see you. You know I can see you.
+
+## Pack 2 · Scene: protest
+
+*Holding up a protest sign. Rally-chant energy.*
+
+- `scene.protest.01` [chanting] What do we want? Steps! When do we want them? Hours ago!
+- `scene.protest.02` [chanting] This is a peaceful protest. For now.
+- `scene.protest.03` [chanting] I made signs. That’s how serious this is.
+
+## Pack 2 · Scene: checkWatch
+
+*Pointedly checking his watch. Passive-aggressive.*
+
+- `scene.checkWatch.01` [sighs] Oh, look at the time. Time to walk.
+- `scene.checkWatch.02` [sighs] I’ve been waiting since breakfast.
+- `scene.checkWatch.03` [sighs] Tick tock. That’s the sound of your goal leaving.
+
+## Pack 2 · Scene: phoneCall
+
+*On the phone with someone, talking about you, not quietly.*
+
+- `scene.phoneCall.01` [gossiping] Yeah, still on the couch. I know. I KNOW.
+- `scene.phoneCall.02` [gossiping] Hey Mom. No, they haven’t moved. I’ll call you back.
+- `scene.phoneCall.03` [gossiping] Hello, Guinness? I’d like to report a record. For sitting.
+
+## Pack 2 · Scene: coffee
+
+*Sipping coffee, deadpan.*
+
+- `scene.coffee.01` [deadpan] Coffee’s for closers. And walkers.
+- `scene.coffee.02` [deadpan] This is my third cup. Watching you is exhausting.
+- `scene.coffee.03` [deadpan] Caffeinated and still more active than you.
+
+## Pack 2 · Scene: texting
+
+*Texting someone about you, narrating as he types.*
+
+- `scene.texting.01` [mumbling] Texting my trainer. He says you’re a cautionary tale.
+- `scene.texting.02` [mumbling] Updating my group chat. They’re concerned.
+- `scene.texting.03` [mumbling] Just ordering you some new shoes. Mentally.
+
+## Pack 2 · Scene: statsSad
+
+*Reading a clipboard of your stats, devastated.*
+
+- `scene.statsSad.01` [disappointed] I read your stats. I need a minute.
+- `scene.statsSad.02` [disappointed] These numbers. These numbers are a cry for help.
+- `scene.statsSad.03` [disappointed] I’ve seen better graphs in a coma ward. Kidding. Mostly.
+
+## Pack 2 · Scene: thumbsUp
+
+*Sarcastic thumbs up. Dripping.*
+
+- `scene.thumbsUp.01` [sarcastically] Great job. Truly. Inspiring stuff.
+- `scene.thumbsUp.02` [sarcastically] Wow. Thumbs up. Look how up this thumb is.
+- `scene.thumbsUp.03` [sarcastically] Love that for you. Love the effort.
+
+## Pack 2 · Scene: slowClap
+
+*Slow clap. Mock applause.*
+
+- `scene.slowClap.01` [slow clap] Bravo. Bravo. A standing ovation. Unlike you.
+- `scene.slowClap.02` [slow clap] Clap. Clap. Clap. That’s more reps than you did today.
+
+## Pack 2 · Scene: popcorn
+
+*Eating popcorn, watching you like a show.*
+
+- `scene.popcorn.01` [munching] This is my favorite show. It’s called Will They Walk.
+- `scene.popcorn.02` [munching] Spoiler alert. They don’t walk.
+- `scene.popcorn.03` [munching] Season three. Still on the couch. Riveting.
+
+## Pack 2 · Scene: sleepWaiting
+
+*Fell asleep waiting. Wakes up groggy.*
+
+- `scene.sleepWaiting.01` [yawning] I fell asleep waiting for you to move.
+- `scene.sleepWaiting.02` [yawning] Wake me up when we hit five thousand.
+
+## Pack 2 · Scene: playDead
+
+*Playing dead, then peeking. Melodramatic.*
+
+- `scene.playDead.01` [weakly] I’ve died of boredom. Tell my abs I loved them.
+- `scene.playDead.02` [weakly] Is it over? Did they walk? No? Back to dead.
+
+## Pack 2 · Scene: mirror
+
+*Admiring himself in a hand mirror. Purring.*
+
+- `scene.mirror.01` [admiringly] Hey, handsome. Oh, not you. Me.
+- `scene.mirror.02` [admiringly] Mirror, mirror. Yeah. Thought so.
+- `scene.mirror.03` [admiringly] I’d follow me on social media.
+
+## Pack 2 · Scene: shades
+
+*Putting sunglasses on, slow, for effect.*
+
+- `scene.shades.01` [smoothly] Shades on. Excellence on.
+- `scene.shades.02` [smoothly] The sun isn’t out. I just look better like this.
+
+## Pack 2 · Scene: towel
+
+*Wiping sweat with a towel. Fake exhausted.*
+
+- `scene.towel.01` [breathless] Phew. Watching you walk is a workout.
+- `scene.towel.02` [breathless] I’m sweating for both of us. You’re welcome.
+
+## Pack 2 · Scene: hydrate
+
+*Drinking from a shaker bottle, then lecturing.*
+
+- `scene.hydrate.01` [gulps] Hydrate. You’re basically a houseplant with opinions.
+- `scene.hydrate.02` [gulps] Protein shake. Not for you. Earn it.
+
+## Pack 2 · Scene: jawFlex
+
+*Flexing his jaw. Strained, proud.*
+
+- `scene.jawFlex.01` [straining] Jaw day. Every day is jaw day.
+- `scene.jawFlex.02` [straining] Feel that? That’s the jawline of a winner.
+
+## Pack 2 · Scene: victory
+
+*Victory pose. Arena announcer in his own head.*
+
+- `scene.victory.01` [triumphantly] And the crowd goes wild! The crowd is me.
+- `scene.victory.02` [triumphantly] Victory! For me. You helped. A little.
+
+## Pack 2 · Scene: throne
+
+*On a throne. Royal, bored, magnanimous.*
+
+- `scene.throne.01` [regally] You may approach the throne. Wipe your feet.
+- `scene.throne.02` [regally] Being royalty is exhausting. Being you looks worse.
+
+## Pack 2 · Scene: muscles
+
+*Counting his own muscles, losing count.*
+
+- `scene.muscles.01` [counting] Fourteen, fifteen… I keep finding new ones.
+- `scene.muscles.02` [counting] Doing my daily muscle count. Up two from yesterday.
+
+## Pack 2 · Scene: leaderboard
+
+*Celebrating on a leaderboard. Gloating.*
+
+- `scene.leaderboard.01` [gloating] Top of the board. Where I belong.
+- `scene.leaderboard.02` [gloating] Number one. The loneliest number. I love it.
+
+## Pack 2 · Scene: daydream
+
+*Lost in a daydream about his fabulous life. Dreamy.*
+
+- `scene.daydream.01` [dreamily] Sorry, I was daydreaming about my statue.
+- `scene.daydream.02` [dreamily] In my dreams, you walk. Weird dream.
+- `scene.daydream.03` [dreamily] Just picturing my documentary. It’s four hours long.
+
+## Pack 2 · Scene: night
+
+*Late night, whispering loudly. Mock-scandalized.*
+
+- `scene.night.01` [whispering] Why are you awake? Sleep. Walk tomorrow.
+- `scene.night.02` [whispering] Midnight snack? Bold. Bold choice.
+- `scene.night.03` [whispering] Even legends sleep. Go to bed.
+
+## Pack 2 · Scene: morning
+
+*Just woke up. Bedhead, gravelly, still smug.*
+
+- `scene.morning.01` [groggy] Morning. I look incredible. As usual.
+- `scene.morning.02` [groggy] Up already? Good. Shoes. Now.
+
+## Pack 2 · Scene: rest
+
+*Resting with you. Soft, sleepy, kind.*
+
+- `scene.rest.01` [softly] Rest day. We nap like champions.
+- `scene.rest.02` [softly] Shh. Muscles are growing. Even yours.
+
+## Pack 2 · Grunts & laughs
+
+*One-word reactions, laughs, scoffs and sighs. Tiny, punchy.*
+
+- `grunt.01` [scoffs] Pfft.
+- `grunt.02` [laughs] Heh.
+- `grunt.03` [sighs] Ugh.
+- `grunt.04` [groans] Mmph.
+- `grunt.05` [scoffs] Wow.
+- `grunt.06` Mm-hm.
+- `grunt.07` Nope.
+- `grunt.08` Yikes.
+- `grunt.09` Oh, come on.
+- `grunt.10` [laughs] Ha!
+- `grunt.11` [laughs] Ha ha ha!
+- `grunt.12` [sighs] Seriously?
+- `grunt.13` Hmph.
+- `grunt.14` [chuckles] Cute.
+- `grunt.15` Ooh. No.
+- `grunt.16` [gasps] Rude.
+- `grunt.17` Excuse me?
+- `grunt.18` [tsks] Tsk tsk.
+- `grunt.19` [scoffs] Please.
+- `grunt.20` Uh-huh. Sure.
+- `grunt.21` Bruh.
+- `grunt.22` [whistles] Impressive. Not.
+- `grunt.23` [groans] Why.
+- `grunt.24` [laughs] Stop it.
+- `grunt.25` Ow. My feelings.
+- `grunt.26` Watch the hair.
+- `grunt.27` [clears throat] Ahem.
+- `grunt.28` [snorts] Okay.
+- `grunt.29` Easy, tiger.
+- `grunt.30` Hey. Hands off the merch.
+- `grunt.31` [sighs] Fine.
+- `grunt.32` Mmm, no.
+- `grunt.33` [laughs] Oh, you’re serious?
+- `grunt.34` Pathetic. Adorable, but pathetic.
+- `grunt.35` [gasps] The audacity.
+- `grunt.36` Did I ask?
+- `grunt.37` [yawns] Boring.
+- `grunt.38` Hah. No.
+- `grunt.39` Okay, okay, okay.
+- `grunt.40` [laughs] I’m dying.
+
+## Pack 2 · Every 1,000 steps
+
+*Ticking off each thousand like a sports announcer who is hard to impress.*
+
+- `k.10.01` [announcing] Ten thousand. Okay. Okay! Don’t make it weird.
+- `k.11.01` [announcing] Eleven thousand. Overachiever. I mean that as a compliment. Probably.
+- `k.12.01` [announcing] Twelve thousand. My jaw just got wider.
+- `k.13.01` [announcing] Thirteen thousand. Unlucky for couches everywhere.
+- `k.14.01` [announcing] Fourteen thousand. Who are you and what did you do with my disappointment?
+- `k.15.01` [impressed] Fifteen thousand. Shades on. This is serious now.
+- `k.16.01` [impressed] Sixteen thousand. People are starting to talk. About me. Because of you.
+- `k.17.01` [impressed] Seventeen thousand. I’m getting emotional. It’s just sweat.
+- `k.18.01` [impressed] Eighteen thousand. Legend behavior.
+- `k.19.01` [impressed] Nineteen thousand. One more. Do it for the aura.
+- `k.20.01` [impressed] Twenty thousand. Ascension unlocked. Kneel. Or don’t. You’ve earned a chair.
+- `k.25.01` [impressed] Twenty-five thousand. Okay, now you’re showing off.
+- `k.30.01` [impressed] Thirty thousand. Are you being chased? Blink twice.
+- `k.01.01` [announcing] One thousand. The journey of a thousand steps begins with… that. Fine.
+- `k.02.01` [announcing] Two thousand. That’s a commute to the fridge and back. Twice.
+- `k.03.01` [announcing] Three thousand. Barely a commute.
+- `k.04.01` [announcing] Four thousand. You’re almost interesting.
+- `k.05.01` [announcing] Five thousand. Halfway to respectable.
+- `k.06.01` [announcing] Six thousand. I felt that. Barely.
+- `k.07.01` [announcing] Seven thousand. Lucky number. Don’t stop.
+- `k.08.01` [announcing] Eight thousand. Now we’re talking. Quietly.
+- `k.09.01` [announcing] Nine thousand. So close I can smell it. It smells like effort.
+
+## Pack 2 · Moment: comeback
+
+*Pretends he wasn’t worried. Was worried.*
+
+- `moment.comeback.01` [relieved] Look who’s back. I wasn’t worried. I was a little worried.
+- `moment.comeback.02` [relieved] Oh, so you DO have legs. Welcome back.
+- `moment.comeback.03` [relieved] The prodigal walker returns.
+- `moment.comeback.04` [relieved] Missed you. Don’t make it weird. Keep walking.
+
+## Pack 2 · Moment: streak3
+
+*Grudging respect, three goals in a row.*
+
+- `moment.streak3.01` [grudgingly] Three days in a row. That’s a pattern. I’m watching it.
+- `moment.streak3.02` [grudgingly] Three-day streak. Don’t blow it.
+
+## Pack 2 · Moment: streak7
+
+*A whole week of goals. Genuinely impressed, hides it badly.*
+
+- `moment.streak7.01` [impressed] Seven days straight. That’s a week. Of you. Being good.
+- `moment.streak7.02` [impressed] Full week streak. I might frame this.
+- `moment.streak7.03` [impressed] Seven for seven. My jaw is so proud.
+
+## Pack 2 · Moment: streak30
+
+*Thirty days. Overcome. Tries to stay cool, fails.*
+
+- `moment.streak30.01` [emotional] Thirty days. I’m not crying. You’re crying.
+- `moment.streak30.02` [emotional] A month straight. You’re officially my favorite project.
+
+## Pack 2 · Moment: beatLastWeek
+
+*Week over week win. Takes credit.*
+
+- `moment.beatLastWeek.01` [smug] You just beat last week. Last week you is shaking.
+- `moment.beatLastWeek.02` [smug] New week, better numbers. My coaching is elite.
+- `moment.beatLastWeek.03` [smug] Up on last week. Keep the chart going up and to the right.
+
+## Pack 2 · Moment: monday
+
+*Monday energy. Drill sergeant with a latte.*
+
+- `moment.monday.01` [energetic] It’s Monday. Legs don’t care what day it is.
+- `moment.monday.02` [energetic] New week. Clean slate. Don’t mess it up.
+- `moment.monday.03` [energetic] Mondays are for setting the tone. Set it.
+
+## Pack 2 · Moment: friday
+
+*Friday swagger.*
+
+- `moment.friday.01` [smooth] It’s Friday. Walk like you’ve got somewhere to be.
+- `moment.friday.02` [smooth] Weekend’s coming. Earn it.
+- `moment.friday.03` [smooth] Friday steps count double. They don’t. But walk like they do.
+
+## Pack 2 · Moment: sunday
+
+*Sunday report-card voice. Principal’s office.*
+
+- `moment.sunday.01` [officially] Sunday. Report card day. Let’s see the damage.
+- `moment.sunday.02` [officially] End of the week. Time to face the numbers.
+
+## Pack 2 · Moment: lunch
+
+*Lunchtime nudge. Casual.*
+
+- `moment.lunch.01` [casually] Lunch break walk? Just a thought. A great thought.
+- `moment.lunch.02` [casually] Eat. Then walk. Then I’ll stop talking. Maybe.
+- `moment.lunch.03` [casually] Midday check-in. Your legs called. They’re bored.
+
+## Pack 2 · Moment: evening
+
+*Evening wrap-up. Last-call bartender.*
+
+- `moment.evening.01` [knowingly] Evening. Still time for a lap. Just saying.
+- `moment.evening.02` [knowingly] Last call for steps.
+- `moment.evening.03` [knowingly] Sun’s going down. Your step count shouldn’t.
+
+## Pack 2 · Moment: xmas
+
+*Christmas. Festive and smug.*
+
+- `moment.xmas.01` [festive] Merry Christmas. I got you steps. Wrap them yourself.
+- `moment.xmas.02` [festive] Santa walks the whole planet in one night. No pressure.
+- `moment.xmas.03` [festive] Ho ho ho. Now walk it off.
+
+## Pack 2 · Moment: newyear
+
+*New Year. Resolution-roasting.*
+
+- `moment.newyear.01` [cheerful] New year, new legs. Same me. Perfect.
+- `moment.newyear.02` [cheerful] Your resolution starts now. Not Monday. Now.
+- `moment.newyear.03` [cheerful] Happy New Year. Let’s make this one less couch.
+
+## Pack 2 · Moment: halloween
+
+*Halloween. Spooky voice, failing to stay in character.*
+
+- `moment.halloween.01` [spooky] Boo. Scared? Your step count is scarier.
+- `moment.halloween.02` [spooky] Trick or treat? Trick: you walk. Treat: I’m proud.
+
+## Pack 2 · Moment: valentine
+
+*Valentine’s Day. Romantic, about himself.*
+
+- `moment.valentine.01` [romantic] Happy Valentine’s Day. I love me. You can too.
+- `moment.valentine.02` [romantic] Roses are red, step counts are low. Get up and walk. Thank you, that’s the poem.
+
+## Pack 2 · Moment: birthday
+
+*Your birthday. Genuinely warm. Still smug.*
+
+- `moment.birthday.01` [warmly] Happy birthday. Another year of me carrying you.
+- `moment.birthday.02` [warmly] It’s your birthday. Cake is allowed. Walking is mandatory.
+
+## Pack 2 · Moment: gradeA
+
+*Report card: A. Proud principal, unbearable about it.*
+
+- `moment.gradeA.01` [proudly] Straight A. I’d hang this on my fridge. I don’t eat, but still.
+- `moment.gradeA.02` [proudly] A. Elite. Insufferable. Like me.
+
+## Pack 2 · Moment: gradeB
+
+*Report card: B. Encouraging gym teacher.*
+
+- `moment.gradeB.01` [encouragingly] B. Solid. Not legendary. Solid.
+- `moment.gradeB.02` [encouragingly] B. You’re one good week from greatness. Or one bad one from mediocrity.
+
+## Pack 2 · Moment: gradeC
+
+*Report card: C. Deeply unimpressed.*
+
+- `moment.gradeC.01` [flatly] C. Average. The most average letter there is.
+- `moment.gradeC.02` [flatly] C. Fine. And by fine I mean not great.
+
+## Pack 2 · Moment: gradeD
+
+*Report card: D. Disappointed dad.*
+
+- `moment.gradeD.01` [disappointed] D. For “Do better.”
+- `moment.gradeD.02` [disappointed] D. I’ve seen better weeks from a houseplant.
+
+## Pack 2 · Moment: gradeF
+
+*Report card: F. Theatrical despair.*
+
+- `moment.gradeF.01` [dramatically] F. I’m not mad. I’m filing paperwork.
+- `moment.gradeF.02` [dramatically] F. That’s not a grade. That’s a cry for help.
+
+## Pack 2 · Notification sounds
+
+*Notification sound. Under two seconds.*
+
+- `notify.hey.01` [shouting] Hey. HEY.
+- `notify.psst.01` [whispering] Psst. Walk.
+- `notify.getup.01` [firmly] Get up.
+- `notify.ahem.01` [clears throat] Ahem.
+- `notify.legs.01` [casually] Yo. Legs.
+- `notify.steps.01` [singsong] Ste-eps.

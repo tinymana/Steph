@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { baseSpec, faceGrid, LCD_H, LCD_W, type FaceSpec } from './face';
-import { cueScene, moodPortrait, pickIdle, sulkPortrait, tapReaction, tierUpScene, type ArtFrame, type CueName } from './scenes';
+import { cueScene, moodPortrait, pickIdle, sceneKeyOf, sulkPortrait, tapReaction, tierUpScene, type ArtFrame, type CueName } from './scenes';
 import { sprite, useSprites } from './sprites';
 
 type Patch = Partial<FaceSpec>;
@@ -67,6 +67,8 @@ export interface StephonLCDProps {
   cue?: { key: number; name: CueName } | null;
   /** He's speaking right now. */
   talking?: boolean;
+  /** An idle art scene with a voice pool just started (scene key). */
+  onScene?: (key: string) => void;
 }
 
 const BLANK = new Uint8Array(LCD_W * LCD_H);
@@ -84,7 +86,7 @@ const LCD_BG = '#a3b98a';
 const LCD_GHOST = 'rgba(29, 42, 23, 0.07)';
 const LCD_ON = '#1d2a17';
 
-export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0, scale = 4, idle = true, still = false, fill = false, art = false, stale = false, shushLevel = 0, cue = null, talking = false }: StephonLCDProps) {
+export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0, scale = 4, idle = true, still = false, fill = false, art = false, stale = false, shushLevel = 0, cue = null, talking = false, onScene }: StephonLCDProps) {
   const artReady = useSprites(art);
   const useArt = art && artReady;
   const [artFrame, setArtFrame] = useState<ArtFrame | null>(null);
@@ -94,6 +96,8 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
   const [blink, setBlink] = useState(false);
   const [aura, setAura] = useState(0);
   const playing = useRef(false);
+  const onSceneRef = useRef(onScene);
+  onSceneRef.current = onScene;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const reduced = still || (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -129,7 +133,12 @@ export function StephonLCD({ tier, resting = false, tapTick = 0, tierUpTick = 0,
     const loop = () => {
       h = setTimeout(() => {
         if (!playing.current) {
-          if (useArt) playArt(pickIdle({ tier, resting, stale, shushLevel, date: new Date() }));
+          if (useArt) {
+            const scene = pickIdle({ tier, resting, stale, shushLevel, date: new Date() });
+            playArt(scene);
+            const key = sceneKeyOf(scene);
+            if (key) onSceneRef.current?.(key);
+          }
           else if (!resting && !shushLevel) {
             const set = TIER_IDLES[tier];
             play(IDLES[set[Math.floor(Math.random() * set.length)]]);

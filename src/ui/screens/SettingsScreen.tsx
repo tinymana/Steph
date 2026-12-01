@@ -55,8 +55,16 @@ export function SettingsScreen() {
       <section className="card">
         <h2 className="card-title">Sound</h2>
         <label className="toggle-row">
-          <span>Sound effects and voice<small>Or press C (SHHH!) on the device to shut him up for a while. He’ll take it personally.</small></span>
-          <input type="checkbox" checked={!save.settings.muted} onChange={() => game.toggleMute()} />
+          <span>Stephon’s voice<small>Or press C (SHHH!) on the device to shut him up for a while. He’ll take it personally.</small></span>
+          <input type="checkbox" checked={!save.settings.muted && !save.settings.voiceOff} onChange={(e) => game.setAudio('voice', e.target.checked)} />
+        </label>
+        <label className="toggle-row">
+          <span>Sound effects<small>Beeps, boops and fanfares.</small></span>
+          <input type="checkbox" checked={!save.settings.muted && !save.settings.sfxOff} onChange={(e) => game.setAudio('sfx', e.target.checked)} />
+        </label>
+        <label className="toggle-row">
+          <span>Vibration<small>A buzz when you poke him, shush him or level up.</small></span>
+          <input type="checkbox" checked={save.settings.haptics !== false} onChange={(e) => game.setAudio('haptics', e.target.checked)} />
         </label>
       </section>
       <section className="card">

@@ -369,3 +369,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .start-card.locked img { filter: grayscale(1) brightness(0.45); }
 .start-card:disabled { opacity: 1; }
 .section-gap { margin-top: 6px; }
+
+/* report card + roast cards (Stats) */
+.report-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.report-grade { font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1; width: 84px; height: 84px; display: grid; place-items: center;
+  border-radius: 18px; background: var(--lcd); color: var(--lcd-ink); box-shadow: inset 0 0 0 5px #2b2a33; }
+.report-grade.grade-A { box-shadow: inset 0 0 0 5px #2b2a33, 0 0 0 3px var(--gold); }
+.report-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 6px; }
+.report-stats span { display: flex; flex-direction: column; font-size: 12px; color: var(--ink-2); }
+.report-stats b { font-size: 20px; color: var(--ink); }
+.report-verdict { font-family: Anton, Impact, sans-serif; font-size: 20px; line-height: 1.2; color: var(--gold, #ffc93c); margin: 6px 0 10px; }
+.roasts { margin: 4px 0 14px; }
+.roast-strip { display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.roast-card { flex: 0 0 72%; max-width: 300px; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.roast-stat { font-family: Anton, Impact, sans-serif; font-size: 30px; font-weight: 400; line-height: 1.05; }
+.roast-card p { margin: 6px 0 0; font-size: 15px; line-height: 1.35; }

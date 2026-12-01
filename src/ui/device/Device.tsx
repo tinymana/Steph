@@ -45,7 +45,7 @@ export function Device() {
         <div className="lcd lcd-full">
           <button className={`lcd-face ${inFace ? 'in-face' : ''}`} onClick={() => game.poke()} aria-label="Poke Stephon">
             <StephonLCD tier={tier.level} resting={resting} tapTick={tapTick} tierUpTick={tierUpTick} fill
-              art={art} stale={stale} shushLevel={shushLevel} cue={cue} talking={talking} />
+              art={art} stale={stale} shushLevel={shushLevel} cue={cue} talking={talking} onScene={(k) => game.sceneLine(k)} />
           </button>
           <div className="hud hud-tl">
             <span className="lcd-batt" aria-label={`Daily progress ${Math.round(mp.dailyFraction * 100)}%`}>

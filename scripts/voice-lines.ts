@@ -33,7 +33,11 @@ export interface VoiceLine extends Line {
   mood: string;
   steps: string;
   tagged: string;
+  /** 1 = original 164 lines, 2 = voice pack 2. */
+  pack: 1 | 2;
 }
+
+const PACK2 = new Set(['scene', 'grunt', 'thousand', 'moment', 'notify']);
 
 const range = (tier: string | null) => {
   if (!tier) return 'any';
@@ -43,12 +47,13 @@ const range = (tier: string | null) => {
 };
 
 export const VOICE_LINES: VoiceLine[] = ALL_LINES.filter((l) => l.voiceable).map((l) => {
-  const tag = (l.tier ? TIER_TAG[l.tier] : EVENT_TAG[l.event]) ?? '';
+  const tag = l.tag ?? (l.tier ? TIER_TAG[l.tier] : EVENT_TAG[l.event]) ?? '';
+  const words = (l.voiceText ?? l.text).replace(/Stephon/g, 'Step-on'); // say it right: Step-on
   return {
     ...l,
     mood: l.tier ? MOOD_TIERS.find((m) => m.id === l.tier)!.name : 'Any',
     steps: range(l.tier),
-    // Spell his name the way it's said so TTS never says "Steff-on" by accident.
-    tagged: `${tag} ${l.text.replace(/Stephon/g, 'Step-on')}`.trim(),
+    tagged: l.voiceText ? words : `${tag} ${words}`.trim(),
+    pack: PACK2.has(l.event) || l.id.includes('.idle.x.') ? 2 : 1,
   };
 });

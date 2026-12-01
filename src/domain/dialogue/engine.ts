@@ -1,5 +1,6 @@
 import { MOOD_TIERS, type MoodId } from '../mood';
 import { EVENT_POOLS, SILENT_EVENTS, TIER_POOLS, type DialogueEvent, type Intensity } from './pools';
+import { GRUNTS, MOMENTS, NOTIFY_SOUNDS, SCENE_POOLS, THOUSANDS, TIER_EXTRA, type KeyedPool } from './packs';
 
 export interface Line {
   id: string;
@@ -10,6 +11,25 @@ export interface Line {
   delivery: string;
   /** True when the line contains no live numbers, so it can be pre-recorded. */
   voiceable: boolean;
+  /** Keyed pools (pack 2): which scene / thousand / moment / sound. */
+  key?: string;
+  /** Exact text for TTS when it differs from the screen text (inline [tags]). */
+  voiceText?: string;
+  /** ElevenLabs acting tag for the whole line. */
+  tag?: string;
+}
+
+const stripTags = (t: string) => t.replace(/\[[^\]]*\]\s*/g, '').trim();
+function keyed(out: Line[], event: DialogueEvent, prefix: string, pools: Record<string, KeyedPool>) {
+  for (const [key, p] of Object.entries(pools)) {
+    p.lines.forEach((raw, i) => {
+      const text = stripTags(raw);
+      out.push({
+        id: `${prefix}${key}.${pad(i)}`, text, event, tier: null, intensity: 'all', delivery: p.delivery, voiceable: true, key,
+        voiceText: raw !== text ? raw : undefined, tag: p.tag || undefined,
+      });
+    });
+  }
 }
 
 const pad = (n: number) => String(n + 1).padStart(2, '0');
@@ -33,6 +53,17 @@ function build(): Line[] {
       out.push({ id: `any.${event.toLowerCase()}.${pad(i)}`, text, event: event as DialogueEvent, tier: null, intensity: 'all', delivery: pool.delivery, voiceable: !hasPlaceholder(text) && !SILENT_EVENTS.includes(event as DialogueEvent) }),
     );
   }
+  for (const tier of MOOD_TIERS)
+    (TIER_EXTRA[tier.id] ?? []).forEach((text, i) =>
+      out.push({ id: `${tier.id}.idle.x.${pad(i)}`, text, event: 'idle', tier: tier.id, intensity: 'all', delivery: TIER_POOLS[tier.id].delivery, voiceable: true }),
+    );
+  keyed(out, 'scene', 'scene.', SCENE_POOLS);
+  GRUNTS.lines.forEach((raw, i) =>
+    out.push({ id: `grunt.${pad(i)}`, text: stripTags(raw) || raw, event: 'grunt', tier: null, intensity: 'all', delivery: GRUNTS.delivery, voiceable: true, voiceText: raw }),
+  );
+  keyed(out, 'thousand', 'k.', Object.fromEntries(Object.entries(THOUSANDS).map(([k, v]) => [String(k).padStart(2, '0'), v])));
+  keyed(out, 'moment', 'moment.', MOMENTS);
+  keyed(out, 'notify', 'notify.', NOTIFY_SOUNDS);
   return out;
 }
 
@@ -70,17 +101,20 @@ export interface PickOptions {
   facts: Facts;
   recent?: readonly string[];
   rng?: () => number;
+  /** For keyed events (scene, thousand, moment, notify). */
+  key?: string;
 }
 
 /**
  * Choose a line: matching event/tier/intensity, every placeholder backed by a
  * real fact, avoiding recently used ids where possible.
  */
-export function pickLine({ tier, event, intensity, facts, recent = [], rng = Math.random }: PickOptions) {
+export function pickLine({ tier, event, intensity, facts, recent = [], rng = Math.random, key }: PickOptions) {
   const usesTier = event === 'idle' || event === 'tap' || event === 'tierUp';
   const candidates = ALL_LINES.filter(
     (l) =>
       l.event === event &&
+      (key === undefined || l.key === key) &&
       (!usesTier || l.tier === tier) &&
       (l.intensity === 'all' || l.intensity === intensity),
   )

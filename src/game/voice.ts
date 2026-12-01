@@ -40,6 +40,11 @@ export function playVoice(lineId: string, muted: boolean, onEnd?: () => void): b
   }
 }
 
+/** Is this line recorded (listed in the manifest)? */
+export function hasVoice(lineId: string) {
+  return !!available?.has(lineId);
+}
+
 /** Stop him mid-sentence (SHHH!). */
 export function stopVoice() {
   current?.pause();

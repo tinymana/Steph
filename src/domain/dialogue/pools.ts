@@ -17,7 +17,9 @@ export type DialogueEvent =
   // Running gag: it's STEP-ON, not Steff-awn. He corrects you constantly.
   | 'name'
   // Notifications (text only): escalating nags when behind pace, and "you didn't open the app today".
-  | 'nag1' | 'nag2' | 'nag3' | 'absent';
+  | 'nag1' | 'nag2' | 'nag3' | 'absent'
+  // Voice pack 2 (keyed pools in packs.ts): pick with `key`.
+  | 'scene' | 'grunt' | 'thousand' | 'moment' | 'notify';
 
 /** Lines shown while he's shushed are text only: he is, technically, being quiet. */
 export const SILENT_EVENTS: readonly DialogueEvent[] = ['sulk', 'nag1', 'nag2', 'nag3', 'absent'];
@@ -183,7 +185,7 @@ export const TIER_POOLS: Record<MoodId, TierPool> = {
 };
 
 /** Tier-independent events. */
-export const EVENT_POOLS: Record<Exclude<DialogueEvent, 'idle' | 'tap' | 'tierUp'>, { delivery: string; lines: string[] }> = {
+export const EVENT_POOLS: Record<Exclude<DialogueEvent, 'idle' | 'tap' | 'tierUp' | 'scene' | 'grunt' | 'thousand' | 'moment' | 'notify'>, { delivery: string; lines: string[] }> = {
   goalHit: {
     delivery: 'Grudging. Pretends it was his idea.',
     lines: ['Goal hit: {goal}. I set it low on purpose.', 'You hit your goal. I’m prouder of me for motivating you.', 'Goal achieved. Write that down. I already took credit.'],

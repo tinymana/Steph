@@ -6,6 +6,7 @@
  * Options (env):
  *   ELEVEN_MODEL   eleven_v4 (default) | eleven_v3 | eleven_multilingual_v2 | eleven_flash_v2_5
  *   ONLY           only ids starting with this, e.g. ONLY=any.shush   (great for a test run)
+ *   PACK           1 or 2: only that voice pack (PACK=2 = the 210 new lines)
  *   LIMIT          stop after N new files, e.g. LIMIT=3
  *   FORCE=1        re-record files that already exist (costs credits again)
  *   DRY=1          print what would be generated and the character cost, call nothing
@@ -16,6 +17,7 @@
  * skipped, so re-running after a hiccup never double-spends credits.
  * Your API key is read from the environment only; it is never written anywhere.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { VOICE_LINES } from './voice-lines';
 
@@ -23,6 +25,7 @@ const KEY = process.env.ELEVENLABS_API_KEY ?? '';
 const VOICE = process.env.ELEVENLABS_VOICE_ID ?? '';
 const MODEL = process.env.ELEVEN_MODEL ?? 'eleven_v4';
 const ONLY = process.env.ONLY ?? '';
+const PACK = process.env.PACK ? Number(process.env.PACK) : 0;
 const LIMIT = Number(process.env.LIMIT ?? Infinity);
 const FORCE = process.env.FORCE === '1';
 const DRY = process.env.DRY === '1';
@@ -31,7 +34,7 @@ const tags = /eleven_v[34]/.test(MODEL); // v3/v4 read [audio tags]; older model
 
 mkdirSync(OUT, { recursive: true });
 const MANIFEST_ONLY = process.env.MANIFEST_ONLY === '1';
-const todo = MANIFEST_ONLY ? [] : VOICE_LINES.filter((l) => l.id.startsWith(ONLY) && (FORCE || !existsSync(`${OUT}/${l.id}.mp3`))).slice(0, LIMIT);
+const todo = MANIFEST_ONLY ? [] : VOICE_LINES.filter((l) => l.id.startsWith(ONLY) && (!PACK || l.pack === PACK) && (FORCE || !existsSync(`${OUT}/${l.id}.mp3`))).slice(0, LIMIT);
 const cost = todo.reduce((a, l) => a + (tags ? l.tagged : l.text).length, 0);
 console.log(`${todo.length} lines to generate with ${MODEL}, ~${cost} characters (≈ credits on most plans).`);
 
@@ -62,6 +65,18 @@ for (const l of todo) {
   }
   writeFileSync(`${OUT}/${l.id}.mp3`, Buffer.from(await res.arrayBuffer()));
   console.log(`✓ ${++done}/${todo.length} ${l.id}`);
+}
+
+// Notification sounds must be WAV/CAF on iOS: convert notify.* if ffmpeg is installed.
+for (const f of readdirSync(OUT).filter((f) => f.startsWith('notify.') && f.endsWith('.mp3'))) {
+  const wav = `${OUT}/${f.replace(/\.mp3$/, '.wav')}`;
+  if (existsSync(wav)) continue;
+  try {
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', `${OUT}/${f}`, '-ac', '1', '-ar', '44100', '-c:a', 'pcm_s16le', wav]);
+  } catch {
+    console.log(`(Couldn't convert ${f} to WAV: install ffmpeg with "brew install ffmpeg", or send me the mp3.)`);
+    break;
+  }
 }
 
 const lines = readdirSync(OUT).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort();
