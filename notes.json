@@ -1,0 +1,16 @@
+[
+ {
+  "id": "dev-note-001",
+  "tag": "Build",
+  "createdAt": 1796106300000,
+  "title": "Dev note #1: Stephon wakes up",
+  "body": "The first playable STEPHON prototype is in. You can walk from 0 to 20,000 simulated steps and watch Stephon go through all eight moods, from Disgusted to Ascended Chad.\n\nHe idles on his own, reacts when you tap him, and only ever quotes real numbers. Rest days are respected and he never judges you on stale data.\n\nNext up: the real iPhone, with Apple Health steps driving his face."
+ },
+ {
+  "id": "dev-note-002",
+  "tag": "Build",
+  "createdAt": 1796160000000,
+  "title": "Dev note #2: He talks now. You can SHHH him. He hates that.",
+  "body": "Big day. Stephon now runs on a real iPhone with Apple Health steps, and he looks like himself: over a thousand hand-made LCD frames, from watch-checking and glass-knocking at low steps to the mirror, the shades and the throne at the top.\n\nHe also talks. Every line is voiced, including a dozen where he corrects your pronunciation. It's STEP-ON.\n\nAnd you can finally shut him up. Press SHHH! and he gets the last word, then sulks. Do it twice in a day and he files a formal complaint. Three times and he storms off the screen.\n\nVersion 1 will be phone-only: no account, nothing leaves your iPhone. Next stop: TestFlight, then the App Store."
+ }
+]
