@@ -75,15 +75,18 @@ Every tier also has lines for: **tap** (you poked him), **tier-up** (milestone),
 
 ## 5a. Email footer & unsubscribe (A-16)
 
-Salty, but the opt-out must stay obvious and one click: the link text always
-contains the word **Unsubscribe**, it works without logging in, and it takes
+Salty, but the opt-out must stay obvious and one click: the link always shows
+the word **unsubscribe**, it works without logging in, and it takes
 effect immediately. No guilt-trip confirmation steps, no "are you sure?" loops.
 
-**Footer lines (rotate):**
-- "Can't handle the truth? **Unsubscribe**. I'll still know."
-- "Too real? **Unsubscribe**. Your legs will miss me more than you will."
-- "**Unsubscribe** if you must. Quitters usually do."
-- "Want this to stop? **Unsubscribe**. Or, wild idea, walk more."
+**Footer link (A-16):** the link is called the **Quitters Link**, always with the
+plain word next to it so it's unmistakable: **Quitters Link (unsubscribe)**.
+
+**Footer lines (rotate), each ending in the link:**
+- "Can't handle the truth? Hit the **Quitters Link (unsubscribe)**. I'll still know."
+- "Too real? There's the **Quitters Link (unsubscribe)**. Your legs will miss me more than you will."
+- "Quitters usually click here: **Quitters Link (unsubscribe)**."
+- "Want this to stop? **Quitters Link (unsubscribe)**. Or, wild idea, walk more."
 
 **Unsubscribe page (after one click — already unsubscribed):**
 > **Fine. You're unsubscribed.**
