@@ -9,11 +9,12 @@
 Phone-only (A-20):
 - [x] Stephon device, 8 moods, idles, dialogue, rest days
 - [x] Art pack (A-18), voice lines (164), SHHH! (A-19), STEP-ON name gag
-- [x] Apple Health steps (built; real-steps check on device pending)
+- [x] Apple Health steps (confirmed on the creative director's iPhone, 2026-12-01)
 - [x] Stats, Hall of Chad, ranks
 - [x] Reminders + nag mode as local notifications (Off / Normal / Relentless ≤ 6/day, "Shut up, Stephon" snooze)
 - [x] Test controls, roadmap teasers and sample rivals hidden in the phone build
-- [ ] Real-steps check on device, then a week of TestFlight use
+- [x] On-device test passed (2026-12-01)
+- [ ] A few days of TestFlight use (waiting on Apple Developer membership approval)
 - Later updates (1.1+): accounts, friend challenges & leagues, weekly roast email + Quitters Link, chat, Pro, cosmetics, Apple Watch
 
 ## Apple requirements
@@ -31,6 +32,6 @@ Phone-only (A-20):
 
 ## Listing
 - [ ] Subtitle, description, keywords, category Health & Fitness
-- [ ] iPhone screenshots (largest required size) + optional preview video
+- [x] iPhone 6.9" screenshots, 7 captioned (`art/appstore/`, 1320×2868); optional preview video later
 - [ ] App icon 1024 (final art)
 - [ ] Submit for review
