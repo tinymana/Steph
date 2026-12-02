@@ -8,3 +8,6 @@ dist-preview
 *.tsbuildinfo
 # art source atlases stay in the supplied zips
 art/**/source_atlas.png
+
+# stray preview screenshots
+/*.png
