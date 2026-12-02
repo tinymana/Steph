@@ -22,6 +22,9 @@ Phone-only (A-20):
 
 - [ ] Set `TESTING_BUILD = false` in src/game/store.ts (hides "Preview everything") before the App Store build
 
+- [ ] Sign the Paid Apps agreement, add bank + tax details (App Store Connect → Business)
+- [ ] Set the price to $1.99 (Pricing and Availability); no in-app purchases (A-26)
+
 ## Apple requirements
 - [ ] Privacy policy URL and support URL (pages written: `site/privacy.html`, `site/support.html`; need a public address)
 - [ ] App Privacy label: **Data Not Collected** (nothing leaves the phone in v1)

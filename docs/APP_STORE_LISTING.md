@@ -2,6 +2,10 @@
 
 Everything below is ready to paste into App Store Connect. Character limits in brackets.
 
+## Price
+
+**$1.99**, paid download, everything included. No in-app purchases, no ads, no subscription (A-26). App Store Connect → Pricing and Availability → $1.99.
+
 ## Listing copy
 
 **Name** [30]: `STEPHON`
