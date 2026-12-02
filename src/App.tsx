@@ -6,7 +6,7 @@ import { CustomizeScreen } from './ui/screens/CustomizeScreen';
 import { DeviceScreen } from './ui/screens/DeviceScreen';
 import { HallScreen } from './ui/screens/HallScreen';
 import { LeaguesScreen } from './ui/screens/LeaguesScreen';
-import { Toast, WelcomeModal } from './ui/screens/Overlays';
+import { ImagePreview, Toast, WelcomeModal } from './ui/screens/Overlays';
 import { SettingsScreen } from './ui/screens/SettingsScreen';
 import { StatsScreen } from './ui/screens/StatsScreen';
 import { TextsScreen } from './ui/screens/TextsScreen';
@@ -42,6 +42,7 @@ export function App() {
       </main>
       <TabBar active={tab} />
       <Toast />
+      <ImagePreview />
       <WelcomeModal />
     </div>
   );

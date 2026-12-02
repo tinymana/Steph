@@ -141,20 +141,37 @@ function roundRect(x: CanvasRenderingContext2D, X: number, Y: number, w: number,
   x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
 }
 
-/** Open the share sheet with an image (phone) or share/download it (browser). */
-export async function shareImage(dataUrl: string, name: string, text: string) {
-  const base64 = dataUrl.split(',')[1];
-  if (Capacitor.isNativePlatform()) {
-    const f = await Filesystem.writeFile({ path: name, data: base64, directory: Directory.Cache });
-    await Share.share({ title: 'STEPHON', text, files: [f.uri] });
-    return;
+type PreviewListener = (p: { src: string; name: string } | null) => void;
+let previewListener: PreviewListener | null = null;
+/** ImagePreview (Overlays.tsx) subscribes here; shown when the share sheet isn't available. */
+export const onImagePreview = (l: PreviewListener | null) => { previewListener = l; };
+export const closeImagePreview = () => previewListener?.(null);
+
+/**
+ * Open the share sheet with an image (phone) or share it (browser). Anywhere that can't
+ * (the prototype preview, a browser without file sharing, an error), the image opens in a
+ * full-screen preview to long-press or right-click and save, so the button never does nothing.
+ */
+export async function shareImage(dataUrl: string, name: string, text: string): Promise<'shared' | 'preview'> {
+  const fallback = () => { previewListener?.({ src: dataUrl, name }); return 'preview' as const; };
+  const cancelled = (e: unknown) => /cancel|abort/i.test(String((e as { message?: string; name?: string })?.message ?? (e as { name?: string })?.name ?? e));
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const base64 = dataUrl.split(',')[1];
+      const f = await Filesystem.writeFile({ path: name, data: base64, directory: Directory.Cache });
+      await Share.share({ title: 'STEPHON', text, files: [f.uri] });
+      return 'shared';
+    }
+    const blob = await (await fetch(dataUrl)).blob();
+    const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], text });
+      return 'shared';
+    }
+    return fallback();
+  } catch (e) {
+    if (cancelled(e)) return 'shared'; // you closed the share sheet: that's a choice, not a failure
+    console.warn('[share]', e);
+    return fallback();
   }
-  const blob = await (await fetch(dataUrl)).blob();
-  const file = new File([blob], name, { type: 'image/png' });
-  if (navigator.canShare?.({ files: [file] })) {
-    await navigator.share({ files: [file], text }).catch(() => undefined);
-    return;
-  }
-  const a = document.createElement('a');
-  a.href = dataUrl; a.download = name; a.click();
 }

@@ -414,3 +414,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dare-won { border-color: rgba(120, 220, 120, 0.6); }
 .dare-won .goal-bar span { background: #5fd36a; }
 .dare-lost { opacity: 0.75; }
+
+.img-preview { position: fixed; inset: 0; z-index: 60; background: rgba(8, 5, 14, 0.92); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
+.img-preview img { max-width: min(92vw, 520px); max-height: 70dvh; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); -webkit-touch-callout: default; user-select: auto; }

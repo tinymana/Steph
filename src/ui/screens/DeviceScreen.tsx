@@ -101,8 +101,8 @@ function ShareRoast() {
       const steps = save.steps[today] ?? 0;
       const shell = shellUnlocked(save.settings.shell, game.progress()) ? save.settings.shell : 'original_yellow';
       const img = await roastImage({ text: remark.text, tier: moodForSteps(steps).level, art: (save.settings.faceStyle ?? 'art') === 'art', steps, tex: texUrl(shell), shell });
-      await shareImage(img, `stephon-roast-${today}.png`, `Stephon on my ${fmt(steps)} steps today. stephon.fit`);
-      game.shared();
+      const how = await shareImage(img, `stephon-roast-${today}.png`, `Stephon on my ${fmt(steps)} steps today. stephon.fit`);
+      if (how === 'shared') game.shared();
     } finally { setBusy(false); }
   };
   return (
