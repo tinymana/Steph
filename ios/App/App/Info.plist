@@ -20,6 +20,19 @@
 	<string>APPL</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.tinymana.stephon.duel</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>stephon</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSGKFriendListUsageDescription</key>
+	<string>STEPHON shows how your Game Center friends' weekly steps compare to yours. Stephon will have opinions.</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>

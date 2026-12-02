@@ -31,7 +31,7 @@
 [playfully] Daily dare. It’s on the screen. Don’t embarrass me.
 [playfully] I made you a dare. You’re welcome.
 
-===== PACK 3 (still to record) · BLOCK 2 of 3 (31 lines, 1953 characters) =====
+===== PACK 3 (still to record) · BLOCK 2 of 3 (31 lines, 1938 characters) =====
 
 [playfully] Today’s dare is ready. Accept it. You don’t have a choice.
 [playfully] New dare. Small. Doable. Like a warm-up for your dignity.
@@ -45,8 +45,28 @@
 [disappointed] That dare is gone. We don’t talk about that dare.
 [delighted] Post it. Let the world see what I deal with.
 [delighted] Share it. Tag me. I’m basically an influencer now.
+[announcing] A challenger approaches. Let’s see what they’ve got.
+[announcing] Someone sent you a duel. Bold of them. Let’s look.
+[announcing] Duel received. I’ve already picked a side. It’s mine.
+[gloating] You’re ahead. Send it back and let them suffer.
+[gloating] Look at that. You’re winning. I trained you. You’re welcome.
+[gloating] Ahead in the duel. Don’t get comfortable. Comfortable is how couches win.
+[disappointed] You’re behind. To them. Walk. Now.
+[disappointed] They’re beating you. I can’t be seen like this. Move.
+[disappointed] Losing the duel. Their Step-on is laughing at me. I can feel it.
+[hyped] Duel sent. Now back it up.
+[hyped] Challenge issued. If you lose, I never knew you.
+[smug] Number one among your friends. Low bar. Still. Number one.
+[smug] Top of the board. Take a screenshot. I already did.
+[smug] First place. Your friends should be embarrassed. Tell them I said so.
+[frustrated] Your friends are out-walking you. Your friends.
+[frustrated] Someone you know is ahead. Fix it.
+[frustrated] I checked the leaderboard. I wish I hadn’t.
 [smug] The classic. Like me. Timeless.
 [amused] Atomic Purple. Very 1998. I was huge in 1998.
+
+===== PACK 3 (still to record) · BLOCK 3 of 3 (29 lines, 1870 characters) =====
+
 [nostalgic] Arcade Speckle. I look like a bowling alley carpet. Respect.
 [squinting] Neon Orange. Hunters can see us now. Good. Keep moving.
 [dizzy] Checkerboard. Bold. I’m getting dizzy. Walk it off for me.
@@ -64,9 +84,6 @@
 [groovy] Neon Swirl. Groovy. Don’t say groovy back.
 [gasps] Holographic. I’m every color. I’m a rare trading card.
 [giddy] Rainbow Jelly. I look delicious. Do not lick the phone.
-
-===== PACK 3 (still to record) · BLOCK 3 of 3 (12 lines, 800 characters) =====
-
 [relaxed] Aloha Shirt. Vacation mode. Steps are still mandatory.
 [smooth] Tropic Tapes. Boombox on. Walk to the beat.
 [smooth] Synthwave Sunset. Cue the saxophone. Walk into it slowly.

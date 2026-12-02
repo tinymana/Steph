@@ -23,6 +23,11 @@ import { THOUSANDS } from '../domain/dialogue/packs';
 import { LIFETIME_MARKS } from '../domain/dialogue/pack3';
 import { judgeDare, makeDare } from '../domain/dare';
 import { siriPack } from '../domain/siri';
+import { compareDuel, duelLink, myCard, parseDuel } from '../domain/duel';
+import { sumRange, weekStart } from '../domain/moments';
+import { App as CapApp } from '@capacitor/app';
+import { gcAuthenticate, gcFriendsWeekly, gcShowLeaderboard, gcSubmitWeekly, standings, type GCEntry } from './gameCenter';
+import { Share } from '@capacitor/share';
 import { setSiriLines } from '../providers/steps/HealthKitStepProvider';
 import { SHELL_UNLOCKS } from '../domain/unlocks';
 import { START_SCREENS } from '../domain/startScreens';
@@ -88,6 +93,8 @@ export interface GameState {
   busy: boolean;
   authError: string | null;
   syncError: string | null;
+  /** Game Center: signed in?, and this week's friends board (null = not loaded / not available). */
+  gc?: { ok: boolean; name: string; entries: GCEntry[] | null; error?: boolean };
 }
 
 class GameStore {
@@ -298,6 +305,7 @@ class GameStore {
     }
     this.set({ save, today: this.clock.today() });
     void setupNotificationActions(() => this.shutUpNags());
+    this.listenForDuels();
     void installNotificationSounds().then(() => this.scheduleReplan());
     void notifPermission().then((p) => this.set({ notifPermission: p }));
     this.scheduleReplan();
@@ -333,7 +341,10 @@ class GameStore {
     this.setSave({ ...s, lastOpenedOn: today, lastSyncAt: s.sim.offline ? s.lastSyncAt : new Date().toISOString() });
     this.set({ screen: 'game', today, welcome });
     this.syncSiri();
+    this.listenForDuels();
+    if (IS_NATIVE && !this.state.gc) void gcAuthenticate(false).then((r) => { this.set({ gc: { ok: r.authenticated, name: r.name, entries: null } }); if (r.authenticated) void this.gcRefresh(true); });
     void this.syncSteps().then(() => {
+      if (this.pendingDuel) { this.flushDuel(); return; }
       const greeted = this.greet();
       const dared = this.checkDare(true, !greeted);
       if (!greeted && !dared && !this.countOpen()) this.say(welcome ? 'morning' : 'idle', !!welcome);
@@ -356,6 +367,8 @@ class GameStore {
     this.set({ screen: 'game', tab: 'stephon' });
     this.say('name', true); // first words: correct your pronunciation before you even try
     this.checkDare(true, false); // day one gets a dare too (quietly: he's busy with your name)
+    this.listenForDuels();
+    setTimeout(() => this.flushDuel(), 4000); // a duel link that brought them here: after his intro
     this.syncSiri();
   }
 
@@ -447,6 +460,7 @@ class GameStore {
     this.pushWidget();
     this.checkUnlocks();
     this.checkDare(false, true, 3500);
+    void this.gcRefresh(false);
 
     const before = s.steps[today] ?? 0;
     const after = history[today] ?? 0;
@@ -856,6 +870,99 @@ class GameStore {
     }
     return false;
   }
+  // ---- duels: Stephon vs Stephon, by link (A-28) ------------------------------------
+  private pendingDuel: string | null = null;
+  private duelListening = false;
+  /** stephon://duel#… (app) or ?duel= / #duel= (web prototype). Held until you're in the game. */
+  private listenForDuels() {
+    if (this.duelListening) return;
+    this.duelListening = true;
+    if (IS_NATIVE) {
+      void CapApp.addListener('appUrlOpen', ({ url }) => { this.pendingDuel = url; this.flushDuel(); });
+      void CapApp.getLaunchUrl().then((u) => { if (u?.url) { this.pendingDuel = u.url; this.flushDuel(); } }).catch(() => undefined);
+    } else if (typeof location !== 'undefined' && /duel/.test(location.search + location.hash)) {
+      this.pendingDuel = location.href;
+    }
+  }
+  private flushDuel() {
+    if (!this.pendingDuel || this.state.screen !== 'game' || !this.state.save) return;
+    const url = this.pendingDuel;
+    this.pendingDuel = null;
+    this.receiveDuel(url);
+  }
+  /** A duel link arrived (opened or pasted). Returns false if it wasn't one. */
+  receiveDuel(input: string): boolean {
+    const s = this.state.save;
+    if (!s) { this.pendingDuel = input; return true; }
+    const card = parseDuel(input);
+    if (!card) { this.toast('THAT’S NOT A DUEL LINK'); return false; }
+    if (card.n.toLowerCase() === s.account.username.toLowerCase() && !card.r) { this.toast('THAT’S YOUR OWN DUEL. SEND IT TO SOMEONE.'); return false; }
+    const id = `${card.n.toLowerCase()}|${card.w}`;
+    const duels = [{ id, card, at: new Date().toISOString() }, ...(s.duels ?? []).filter((d) => d.id !== id)].slice(0, 12);
+    this.setSave({ ...s, duels });
+    this.set({ tab: 'stephon' });
+    this.toast(`DUEL FROM ${card.n.toUpperCase()}`);
+    const r = compareDuel(s.steps, card, this.clock.today());
+    this.say('moment', true, !r.current ? 'duelNew' : r.lead > 0 ? 'duelAhead' : r.lead < 0 ? 'duelBehind' : 'duelNew');
+    return true;
+  }
+  removeDuel(id: string) {
+    const s = this.state.save;
+    if (s) this.setSave({ ...s, duels: (s.duels ?? []).filter((d) => d.id !== id) });
+  }
+  /** Share your week as a duel link (optionally as a reply to someone). */
+  async shareDuel(replyTo?: string) {
+    const s = this.state.save;
+    if (!s) return;
+    const today = this.clock.today();
+    const card = myCard(s.steps, today, weekStart(today), s.account.username, replyTo);
+    const total = card.d.reduce((a, v) => a + v, 0).toLocaleString('en-US');
+    const url = duelLink(card);
+    const text = replyTo
+      ? `${replyTo}, your duel has been answered: ${total} steps this week. Stephon says hi. Rudely.`
+      : `I challenge you to a STEPHON duel: ${total} steps this week. Beat that.`;
+    try {
+      if (IS_NATIVE) await Share.share({ title: 'STEPHON duel', text, url });
+      else if (navigator.share) await navigator.share({ title: 'STEPHON duel', text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); this.toast('DUEL LINK COPIED'); }
+      this.say('moment', true, 'duelSent');
+    } catch (e) {
+      if (!/cancel|abort/i.test(String((e as Error)?.message ?? e))) {
+        try { await navigator.clipboard.writeText(`${text} ${url}`); this.toast('DUEL LINK COPIED'); } catch { this.toast('COULDN’T SHARE. TRY AGAIN.'); }
+      }
+    }
+  }
+  // ---- Game Center weekly friends board (A-28) -------------------------------------------
+  private gcLastRefresh = 0;
+  /** Submit this week's total and reload friends. `force` skips the 10-minute throttle. */
+  async gcRefresh(force: boolean) {
+    const s = this.state.save;
+    if (!IS_NATIVE || !s || !this.state.gc?.ok) return;
+    if (!force && Date.now() - this.gcLastRefresh < 10 * 60_000) return;
+    this.gcLastRefresh = Date.now();
+    const today = this.clock.today();
+    const week = sumRange(s.steps, weekStart(today), today);
+    await gcSubmitWeekly(week);
+    const entries = await gcFriendsWeekly();
+    this.set({ gc: { ...this.state.gc!, entries, error: entries === null } });
+    if (!entries) return;
+    // Stephon reacts when your place among friends changes (once per change, per week).
+    const st = standings(entries);
+    if (st.friends < 1 || st.myRank < 1) return;
+    const wk = weekStart(today);
+    const last = this.state.save!.gcLast;
+    if (last?.week === wk && last.rank === st.myRank) return;
+    this.setSave({ ...this.state.save!, gcLast: { week: wk, rank: st.myRank } });
+    if (last?.week === wk && Date.now() - this.lastSaidAt > 4000) this.say('moment', true, st.myRank === 1 ? 'lbFirst' : st.myRank > last.rank ? 'lbBehind' : 'lbFirst');
+  }
+  /** Ranks tab: sign in (shows Apple's sheet if needed), then load the board. */
+  async gcSignIn() {
+    const r = await gcAuthenticate(true);
+    this.set({ gc: { ok: r.authenticated, name: r.name, entries: this.state.gc?.entries ?? null } });
+    if (r.authenticated) await this.gcRefresh(true);
+    else this.toast('GAME CENTER ISN’T AVAILABLE YET');
+  }
+  gcOpen() { void gcShowLeaderboard(); }
   /** Count today's opens; on the 6th, 12th and 20th he notices. */
   private countOpen(): boolean {
     const s = this.state.save;

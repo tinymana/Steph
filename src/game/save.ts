@@ -2,6 +2,7 @@ import type { Intensity } from '../domain/dialogue/pools';
 import type { NagMode } from '../domain/reminders';
 import type { LocalDate, StepHistory, StepSource } from '../domain/types';
 import type { Dare } from '../domain/dare';
+import type { DuelCard } from '../domain/duel';
 
 export type ShellId =
   | 'original_yellow' | 'atomic_purple' | 'transparent_green' | 'matte_black'
@@ -71,6 +72,10 @@ export interface StephonSave {
   /** Today's daily dare (A-27) and the running tally. */
   dare?: Dare;
   dareStats?: { won: number; lost: number };
+  /** Duels received from friends (A-28), newest first. */
+  duels?: { id: string; card: DuelCard; at: string }[];
+  /** Your last place on the Game Center friends board, so he only comments when it changes. */
+  gcLast?: { week: LocalDate; rank: number };
   /** App opens today, for the "you keep opening me" line. */
   opens?: { day: LocalDate; n: number };
   /** One-way achievements used by cosmetic unlocks. */

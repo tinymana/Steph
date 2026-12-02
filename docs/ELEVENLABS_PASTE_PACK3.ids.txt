@@ -42,8 +42,26 @@ moment.dareLost.03
 moment.dareLost.04
 moment.shared.01
 moment.shared.02
+moment.duelNew.01
+moment.duelNew.02
+moment.duelNew.03
+moment.duelAhead.01
+moment.duelAhead.02
+moment.duelAhead.03
+moment.duelBehind.01
+moment.duelBehind.02
+moment.duelBehind.03
+moment.duelSent.01
+moment.duelSent.02
+moment.lbFirst.01
+moment.lbFirst.02
+moment.lbFirst.03
+moment.lbBehind.01
+moment.lbBehind.02
+moment.lbBehind.03
 case.original_yellow.01
 case.atomic_purple.01
+# block 3
 case.arcade_speckle.01
 case.neon_orange.01
 case.checkerboard.01
@@ -61,7 +79,6 @@ case.midnight_glitter.01
 case.neon_swirl.01
 case.holographic.01
 case.rainbow_jelly.01
-# block 3
 case.aloha_shirt.01
 case.tropic_tapes.01
 case.synthwave_sunset.01

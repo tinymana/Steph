@@ -1,6 +1,6 @@
 # STEPHON: ElevenLabs voice script
 
-486 lines, 20266 characters (25573 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
+503 lines, 21128 characters (26628 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
 
 ## The voice
 
@@ -963,6 +963,53 @@ Paste the **tagged text** into ElevenLabs Text to Speech, download, and save it 
 
 - `moment.shared.01` [delighted] Post it. Let the world see what I deal with.
 - `moment.shared.02` [delighted] Share it. Tag me. I’m basically an influencer now.
+
+## Pack 3 · Moment: duelNew
+
+*A friend just sent you a duel link. Ringside announcer.*
+
+- `moment.duelNew.01` [announcing] A challenger approaches. Let’s see what they’ve got.
+- `moment.duelNew.02` [announcing] Someone sent you a duel. Bold of them. Let’s look.
+- `moment.duelNew.03` [announcing] Duel received. I’ve already picked a side. It’s mine.
+
+## Pack 3 · Moment: duelAhead
+
+*You are ahead in a duel. Gloating on your behalf.*
+
+- `moment.duelAhead.01` [gloating] You’re ahead. Send it back and let them suffer.
+- `moment.duelAhead.02` [gloating] Look at that. You’re winning. I trained you. You’re welcome.
+- `moment.duelAhead.03` [gloating] Ahead in the duel. Don’t get comfortable. Comfortable is how couches win.
+
+## Pack 3 · Moment: duelBehind
+
+*You are behind in a duel. Disappointed coach at halftime.*
+
+- `moment.duelBehind.01` [disappointed] You’re behind. To them. Walk. Now.
+- `moment.duelBehind.02` [disappointed] They’re beating you. I can’t be seen like this. Move.
+- `moment.duelBehind.03` [disappointed] Losing the duel. Their Step-on is laughing at me. I can feel it.
+
+## Pack 3 · Moment: duelSent
+
+*You just sent a duel. Trash-talking hype man.*
+
+- `moment.duelSent.01` [hyped] Duel sent. Now back it up.
+- `moment.duelSent.02` [hyped] Challenge issued. If you lose, I never knew you.
+
+## Pack 3 · Moment: lbFirst
+
+*You are top of your friends this week. Pretends it’s no big deal.*
+
+- `moment.lbFirst.01` [smug] Number one among your friends. Low bar. Still. Number one.
+- `moment.lbFirst.02` [smug] Top of the board. Take a screenshot. I already did.
+- `moment.lbFirst.03` [smug] First place. Your friends should be embarrassed. Tell them I said so.
+
+## Pack 3 · Moment: lbBehind
+
+*Friends are ahead of you this week. Sporty disappointment.*
+
+- `moment.lbBehind.01` [frustrated] Your friends are out-walking you. Your friends.
+- `moment.lbBehind.02` [frustrated] Someone you know is ahead. Fix it.
+- `moment.lbBehind.03` [frustrated] I checked the leaderboard. I wish I hadn’t.
 
 ## Pack 3 · Device cases
 

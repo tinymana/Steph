@@ -27,6 +27,9 @@ Phone-only (A-20):
 
 - [ ] On the phone, test "Hey Siri, ask STEPHON how I'm doing" (Shortcuts app shows it under STEPHON)
 
+- [ ] Game Center: capability + `stephon.weekly.steps` recurring leaderboard (docs/GAME_CENTER.md)
+- [ ] Test a duel link phone-to-phone (Stephon tab → Duels)
+
 ## Apple requirements
 - [ ] Privacy policy URL and support URL (pages written: `site/privacy.html`, `site/support.html`; need a public address)
 - [ ] App Privacy label: **Data Not Collected** (nothing leaves the phone in v1)

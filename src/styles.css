@@ -417,3 +417,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .img-preview { position: fixed; inset: 0; z-index: 60; background: rgba(8, 5, 14, 0.92); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
 .img-preview img { max-width: min(92vw, 520px); max-height: 70dvh; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); -webkit-touch-callout: default; user-select: auto; }
+
+.duels-card { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.duels-card > .fine { margin: 0; }
+.duel-paste { display: flex; gap: 8px; }
+.duel-paste input { flex: 1; min-width: 0; padding: 10px; border-radius: 10px; background: var(--card-2, #241a33); color: inherit; border: 1px solid var(--line); font: inherit; }
+.duel { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.duel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; background: none; border: none; color: inherit; padding: 0; text-align: left; font: inherit; cursor: pointer; }
+.duel-bars > div { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
+.duel-bars span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duel-bars i { display: block; height: 10px; border-radius: 5px; background: var(--gold, #ffc93c); min-width: 2px; }
+.duel-bars i.them { background: #b78cff; }
+.duel-days { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.duel-days th, .duel-days td { padding: 3px 2px; }
+.duel-days tbody th { text-align: left; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.duel-days td.win { color: var(--gold, #ffc93c); font-weight: 800; }
+.btn.link { background: none; border: none; text-decoration: underline; opacity: 0.7; }
+
+.gc-quip { font-family: 'Anton', Impact, sans-serif; color: var(--gold, #ffc93c); font-size: 18px; margin: 4px 0 8px; }

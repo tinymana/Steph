@@ -159,6 +159,35 @@ export const MOMENTS3: Record<string, KeyedPool> = {
     'Post it. Let the world see what I deal with.',
     'Share it. Tag me. I’m basically an influencer now.',
   ]),
+  duelNew: pool('A friend just sent you a duel link. Ringside announcer.', '[announcing]', [
+    'A challenger approaches. Let’s see what they’ve got.',
+    'Someone sent you a duel. Bold of them. Let’s look.',
+    'Duel received. I’ve already picked a side. It’s mine.',
+  ]),
+  duelAhead: pool('You are ahead in a duel. Gloating on your behalf.', '[gloating]', [
+    'You’re ahead. Send it back and let them suffer.',
+    'Look at that. You’re winning. I trained you. You’re welcome.',
+    'Ahead in the duel. Don’t get comfortable. Comfortable is how couches win.',
+  ]),
+  duelBehind: pool('You are behind in a duel. Disappointed coach at halftime.', '[disappointed]', [
+    'You’re behind. To them. Walk. Now.',
+    'They’re beating you. I can’t be seen like this. Move.',
+    'Losing the duel. Their Stephon is laughing at me. I can feel it.',
+  ]),
+  duelSent: pool('You just sent a duel. Trash-talking hype man.', '[hyped]', [
+    'Duel sent. Now back it up.',
+    'Challenge issued. If you lose, I never knew you.',
+  ]),
+  lbFirst: pool('You are top of your friends this week. Pretends it’s no big deal.', '[smug]', [
+    'Number one among your friends. Low bar. Still. Number one.',
+    'Top of the board. Take a screenshot. I already did.',
+    'First place. Your friends should be embarrassed. Tell them I said so.',
+  ]),
+  lbBehind: pool('Friends are ahead of you this week. Sporty disappointment.', '[frustrated]', [
+    'Your friends are out-walking you. Your friends.',
+    'Someone you know is ahead. Fix it.',
+    'I checked the leaderboard. I wish I hadn’t.',
+  ]),
 };
 
 /** Lifetime thresholds with a line, in steps. */
