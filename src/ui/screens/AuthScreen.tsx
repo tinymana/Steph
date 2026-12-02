@@ -25,7 +25,7 @@ export function AuthScreen() {
 
   return (
     <div className="auth-screen">
-      <div className="auth-lcd"><StephonLCD tier={0} scale={3} /></div>
+      <div className="auth-lcd"><StephonLCD tier={0} scale={3} art /></div>
       <h1 className="display">Oh. It’s you.</h1>
       <p className="auth-sub">Stephon has agreed to supervise your walking. Reluctantly.</p>
       {ACCOUNTS && (
