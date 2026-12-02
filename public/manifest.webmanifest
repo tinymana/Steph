@@ -1,0 +1,10 @@
+{
+  "name": "STEPPAH",
+  "short_name": "STEPPAH",
+  "description": "Your steps. Their happiness.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b1d3a",
+  "theme_color": "#2b1d3a"
+}
