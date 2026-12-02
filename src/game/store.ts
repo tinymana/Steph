@@ -33,7 +33,7 @@ import { SHELL_UNLOCKS } from '../domain/unlocks';
 import { START_SCREENS } from '../domain/startScreens';
 import { SHELLS } from '../ui/device/shells';
 import { buzz } from './haptics';
-import { moodFaces, updateWidget } from './widget';
+import { updateWidget } from './widget';
 import { applyReminderPlan, collectDelivered, installNotificationSounds, notifPermission, requestNotifPermission, setupNotificationActions, type NotifPermission } from './notifications';
 
 export type Tab = 'stephon' | 'stats' | 'leagues' | 'hall' | 'customize' | 'texts' | 'settings';
@@ -792,7 +792,8 @@ class GameStore {
     const mp = moodProgress(steps);
     void updateWidget(
       { steps, goal: s.settings.dailyGoal, tier: mp.current.level, mood: mp.current.name, toNext: mp.next ? mp.stepsToNext : undefined, line },
-      () => moodFaces((s.settings.faceStyle ?? 'art') === 'art'),
+      (s.settings.faceStyle ?? 'art') === 'art',
+      () => this.pushWidget(),
     );
   }
 
