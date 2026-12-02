@@ -49,7 +49,6 @@ export function DeviceScreen() {
       <Device />
       <ShareRoast />
       <DareCard />
-      <DuelsCard />
 
       {askNag && (
         <section className="card health-card">
@@ -85,6 +84,8 @@ export function DeviceScreen() {
         </div>
         <div className="goal-bar"><span style={{ width: `${Math.min(1, steps / goal) * 100}%` }} /></div>
       </section>
+
+      <DuelsCard />
 
       {simulated && <SimPanel />}
       {simulated && <WalkFab />}
