@@ -21,6 +21,9 @@ import { planReminders, type NagMode } from '../domain/reminders';
 import { goalStreak, greetingFor, isComeback, thousandCrossed, weekVsLast, type GreetPart } from '../domain/moments';
 import { THOUSANDS } from '../domain/dialogue/packs';
 import { LIFETIME_MARKS } from '../domain/dialogue/pack3';
+import { judgeDare, makeDare } from '../domain/dare';
+import { siriPack } from '../domain/siri';
+import { setSiriLines } from '../providers/steps/HealthKitStepProvider';
 import { SHELL_UNLOCKS } from '../domain/unlocks';
 import { START_SCREENS } from '../domain/startScreens';
 import { SHELLS } from '../ui/device/shells';
@@ -123,6 +126,7 @@ class GameStore {
         // Silent treatment ran out: he comes back on his own, loudly.
         const sh = this.state.save?.shush;
         if (sh && !sh.over && !this.isShushed() && this.state.screen === 'game') this.unshush();
+        if (this.state.screen === 'game') this.checkDare(false, true); // the dare deadline can pass while you watch
       }, 15_000);
     }
   }
@@ -328,7 +332,12 @@ class GameStore {
     const welcome = this.welcomeFor(s, today);
     this.setSave({ ...s, lastOpenedOn: today, lastSyncAt: s.sim.offline ? s.lastSyncAt : new Date().toISOString() });
     this.set({ screen: 'game', today, welcome });
-    void this.syncSteps().then(() => { if (!this.greet() && !this.countOpen()) this.say(welcome ? 'morning' : 'idle', !!welcome); });
+    this.syncSiri();
+    void this.syncSteps().then(() => {
+      const greeted = this.greet();
+      const dared = this.checkDare(true, !greeted);
+      if (!greeted && !dared && !this.countOpen()) this.say(welcome ? 'morning' : 'idle', !!welcome);
+    });
   }
 
   private welcomeFor(s: StephonSave, today: LocalDate): Welcome | null {
@@ -338,13 +347,16 @@ class GameStore {
     return { yesterday: y, steps: y in s.steps ? s.steps[y] : null, morning: line?.text ?? 'Good morning. Allegedly.' };
   }
 
-  createGuest(username: string) {
-    const save = newSave(username.trim() || 'civilian', this.clock.today(), undefined, IS_NATIVE ? 'healthkit' : 'simulated');
+  createGuest(username: string, birthday?: string) {
+    const fresh = newSave(username.trim() || 'civilian', this.clock.today(), undefined, IS_NATIVE ? 'healthkit' : 'simulated');
+    const save = birthday ? { ...fresh, settings: { ...fresh.settings, birthday } } : fresh;
     this.repo = new LocalSaveRepository(SAVE_KEY);
     this.adopt(save);
     this.setSave(save);
     this.set({ screen: 'game', tab: 'stephon' });
     this.say('name', true); // first words: correct your pronunciation before you even try
+    this.checkDare(true, false); // day one gets a dare too (quietly: he's busy with your name)
+    this.syncSiri();
   }
 
   async signUp(email: string, password: string, username: string) {
@@ -393,7 +405,10 @@ class GameStore {
       this.set({ today, welcome: this.welcomeFor(this.state.save, today) });
       this.setSave({ ...this.state.save, lastOpenedOn: today });
     }
-    void this.syncSteps().then(() => { if (!this.greet()) this.countOpen(); });
+    void this.syncSteps().then(() => {
+      const greeted = this.greet();
+      if (!this.checkDare(true, !greeted) && !greeted) this.countOpen();
+    });
     void this.collectNags();
     this.scheduleReplan();
   }
@@ -431,6 +446,7 @@ class GameStore {
     this.scheduleReplan(); // steps moved: drop nags you've already walked off
     this.pushWidget();
     this.checkUnlocks();
+    this.checkDare(false, true, 3500);
 
     const before = s.steps[today] ?? 0;
     const after = history[today] ?? 0;
@@ -636,10 +652,16 @@ class GameStore {
     if (tab !== this.state.tab) sfx.play('button');
     this.set({ tab });
   }
+  /** Keep the Siri shortcut's lines in step with the roast intensity and goal. */
+  private syncSiri() {
+    const s = this.state.save;
+    if (IS_NATIVE && s) void setSiriLines(JSON.stringify(siriPack(s.settings.intensity, s.settings.dailyGoal)));
+  }
   setIntensity(intensity: Intensity) {
     const s = this.state.save;
     if (!s) return;
     this.setSave({ ...s, settings: { ...s.settings, intensity } });
+    this.syncSiri();
     this.recent = [];
     this.say('idle');
   }
@@ -649,6 +671,7 @@ class GameStore {
     const g = Math.min(50_000, Math.max(1_000, Math.round(goal / 500) * 500));
     const old = s.settings.dailyGoal;
     this.setSave({ ...s, settings: { ...s.settings, dailyGoal: g } });
+    this.syncSiri();
     this.scheduleReplan();
     if (g !== old && Date.now() - this.lastGoalLine > 30_000) {
       this.lastGoalLine = Date.now();
@@ -798,6 +821,41 @@ class GameStore {
     this.toast(`${first.startsWith('shell:') ? 'NEW CASE' : 'NEW START SCREEN'}: ${(name ?? '').toUpperCase()}${fresh.length > 1 ? ` +${fresh.length - 1}` : ''}`);
     setTimeout(() => { if (Date.now() - this.lastSaidAt > 4000) this.say('moment', true, 'unlock'); }, 5000);
   }
+  /**
+   * Daily dare: judge the open one (win/lose), and on the first open of a day set a new one.
+   * Returns true if he said something. `delay` lets a tier-up or goal line finish first.
+   */
+  checkDare(allowNew: boolean, speak: boolean, delay = 0): boolean {
+    const s = this.state.save;
+    if (!s) return false;
+    const today = this.clock.today(), hour = this.clock.now().getHours();
+    const talk = (key: string) => {
+      if (!speak) return false;
+      if (!delay) return !!this.say('moment', true, key);
+      setTimeout(() => { if (Date.now() - this.lastSaidAt > delay - 500) this.say('moment', true, key); }, delay);
+      return true;
+    };
+    const d = s.dare;
+    if (d && d.status === 'open') {
+      const status = judgeDare(d, s.steps[d.day] ?? 0, today, hour);
+      if (status !== 'open') {
+        const st = s.dareStats ?? { won: 0, lost: 0 };
+        this.setSave({ ...s, dare: { ...d, status }, dareStats: { ...st, [status]: st[status] + 1 } });
+        if (d.day !== today) return false; // settled quietly: it was yesterday's
+        this.toast(status === 'won' ? 'DARE COMPLETE' : 'DARE FAILED');
+        if (status === 'won' && s.settings.haptics !== false) buzz.win();
+        return talk(status === 'won' ? 'dareWon' : 'dareLost');
+      }
+    }
+    if (allowNew && s.dare?.day !== today && !this.isResting()) {
+      const nd = makeDare(s.steps, today, hour, s.settings.dailyGoal);
+      if (nd) {
+        this.setSave({ ...this.state.save!, dare: nd });
+        return talk('dareSet');
+      }
+    }
+    return false;
+  }
   /** Count today's opens; on the 6th, 12th and 20th he notices. */
   private countOpen(): boolean {
     const s = this.state.save;
@@ -807,17 +865,31 @@ class GameStore {
     this.setSave({ ...s, opens: { day: today, n } });
     return [6, 12, 20].includes(n) && !this.isShushed() ? !!this.say('moment', true, 'reopen') : false;
   }
+  /** After a roast is shared: he's thrilled to be famous. */
+  shared() {
+    if (Date.now() - this.lastSaidAt > 2500) this.say('moment', true, 'shared');
+  }
   /** Stats screen opened: sometimes he comments. */
   statsVisit() {
     if (this.isShushed() || Date.now() - this.lastSaidAt < 60_000 || Math.random() > 0.35) return;
     this.say('moment', true, 'stats');
+  }
+  /** HealthKit source, nothing today and it's 11:00 or later (and not a rest day). */
+  healthLooksOff() {
+    const s = this.state.save;
+    if (!s || s.stepSource !== 'healthkit' || !s.health?.imported || this.isResting()) return false;
+    return (s.steps[this.clock.today()] ?? 0) === 0 && this.clock.now().getHours() >= 11;
   }
   private greet(): boolean {
     const s = this.state.save;
     if (!s || this.isShushed() || this.isResting()) return false;
     const today = this.clock.today();
     const done = (s.greeted?.day === today ? s.greeted.parts : []) as GreetPart[];
-    const g = greetingFor(this.clock.now(), done);
+    if (this.healthLooksOff() && !(done as string[]).includes('health')) {
+      this.setSave({ ...s, greeted: { day: today, parts: [...done, 'health' as GreetPart] } });
+      return !!this.say('moment', true, 'healthOff');
+    }
+    const g = greetingFor(this.clock.now(), done, s.settings.birthday);
     if (!g) return false;
     this.setSave({ ...this.state.save!, greeted: { day: today, parts: [...done, g.part] } });
     return !!this.say(g.event, true, g.key);
@@ -836,6 +908,11 @@ class GameStore {
     if (which === 'haptics' && on) buzz.tap();
   }
 
+  setBirthday(birthday: string | undefined) {
+    const s = this.state.save;
+    if (!s) return;
+    this.setSave({ ...s, settings: { ...s.settings, birthday } });
+  }
   setPreviewAll(on: boolean) {
     const s = this.state.save;
     if (!s) return;

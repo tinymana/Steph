@@ -1,6 +1,7 @@
 import type { Intensity } from '../domain/dialogue/pools';
 import type { NagMode } from '../domain/reminders';
 import type { LocalDate, StepHistory, StepSource } from '../domain/types';
+import type { Dare } from '../domain/dare';
 
 export type ShellId =
   | 'original_yellow' | 'atomic_purple' | 'transparent_green' | 'matte_black'
@@ -36,6 +37,8 @@ export interface StephonSave {
     dailyGoal: number; intensity: Intensity; muted: boolean; shell: ShellId;
     /** 'art' = the supplied LCD art pack (default); 'classic' = procedural pixel face. */
     faceStyle?: FaceStyle;
+    /** "MM-DD", optional. Month and day only. */
+    birthday?: string;
     /** Testing builds: show every case and start screen as unlocked. */
     previewAll?: boolean;
     /** Reminders & nag mode (local notifications). Undefined until he's asked. */
@@ -65,6 +68,9 @@ export interface StephonSave {
   momentLog?: { beatLastWeek?: string; comeback?: LocalDate };
   /** Unlocks he has already announced ("shell:<id>", "start:<id>"); unset = not yet initialised. */
   seenUnlocks?: string[];
+  /** Today's daily dare (A-27) and the running tally. */
+  dare?: Dare;
+  dareStats?: { won: number; lost: number };
   /** App opens today, for the "you keep opening me" line. */
   opens?: { day: LocalDate; n: number };
   /** One-way achievements used by cosmetic unlocks. */

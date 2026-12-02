@@ -3,6 +3,11 @@ import { MOOD_TIERS, moodProgress } from '../../domain/mood';
 import { game, IS_NATIVE, useGame } from '../../game/store';
 import { Device } from '../device/Device';
 import { fmt } from '../format';
+import { dareLabel } from '../../domain/dare';
+import { roastImage, shareImage } from '../share';
+import { texUrl } from '../device/shells';
+import { shellUnlocked } from '../../domain/unlocks';
+import { moodForSteps } from '../../domain/mood';
 
 
 export function DeviceScreen() {
@@ -20,6 +25,8 @@ export function DeviceScreen() {
   const needsHealth = save.stepSource === 'healthkit' && !save.health?.asked;
   const askNag = save.settings.nag === undefined && !needsHealth && (IS_NATIVE || simulated);
   const noHealthData = save.stepSource === 'healthkit' && save.health?.imported && Object.keys(save.steps).length === 0;
+  // iOS never says if Health access was refused, so zero steps by late morning gets a gentle check.
+  const zeroByNoon = !noHealthData && game.healthLooksOff();
 
   return (
     <div className="screen device-screen">
@@ -30,14 +37,17 @@ export function DeviceScreen() {
           <button className="btn btn-hot" onClick={() => void game.connectHealth()}>Connect Apple Health</button>
         </section>
       )}
-      {noHealthData && (
+      {(noHealthData || zeroByNoon) && (
         <section className="card health-card">
-          <h2 className="card-title">No steps found</h2>
+          <h2 className="card-title">{noHealthData ? 'No steps found' : 'Zero steps so far?'}</h2>
+          {zeroByNoon && <p className="fine">Either you haven’t moved at all (bold), or STEPHON can’t read your steps.</p>}
           <p className="fine">If you said no to steps, turn them on in Settings → Health → Data Access & Devices → STEPHON. Then come back.</p>
           <button className="btn" onClick={() => void game.syncSteps()}>Check again</button>
         </section>
       )}
       <Device />
+      <ShareRoast />
+      <DareCard />
 
       {askNag && (
         <section className="card health-card">
@@ -77,6 +87,45 @@ export function DeviceScreen() {
       {simulated && <SimPanel />}
       {simulated && <WalkFab />}
     </div>
+  );
+}
+
+/** Turn his current line into an image and open the share sheet. */
+function ShareRoast() {
+  const { save, today, remark } = useGame();
+  const [busy, setBusy] = useState(false);
+  if (!save || !remark?.text) return null;
+  const go = async () => {
+    setBusy(true);
+    try {
+      const steps = save.steps[today] ?? 0;
+      const shell = shellUnlocked(save.settings.shell, game.progress()) ? save.settings.shell : 'original_yellow';
+      const img = await roastImage({ text: remark.text, tier: moodForSteps(steps).level, art: (save.settings.faceStyle ?? 'art') === 'art', steps, tex: texUrl(shell), shell });
+      await shareImage(img, `stephon-roast-${today}.png`, `Stephon on my ${fmt(steps)} steps today. stephon.fit`);
+      game.shared();
+    } finally { setBusy(false); }
+  };
+  return (
+    <button className="btn share-roast" onClick={() => void go()} disabled={busy}>
+      {busy ? 'Making it…' : '↗ Share this roast'}
+    </button>
+  );
+}
+
+/** Today's dare: target, deadline, progress and how it went. */
+function DareCard() {
+  const { save, today } = useGame();
+  const d = save?.dare;
+  if (!save || !d || d.day !== today) return null;
+  const steps = save.steps[today] ?? 0;
+  const left = Math.max(0, d.target - steps);
+  return (
+    <section className={`card dare-card dare-${d.status}`}>
+      <div className="dare-head"><span className="label">Daily dare</span>{save.dareStats ? <span className="fine">{save.dareStats.won} won · {save.dareStats.lost} lost</span> : null}</div>
+      <div className="dare-goal">{dareLabel(d)}</div>
+      <div className="goal-bar"><span style={{ width: `${Math.min(1, steps / d.target) * 100}%` }} /></div>
+      <p className="fine">{d.status === 'won' ? 'Done. He’s pretending not to be impressed.' : d.status === 'lost' ? 'Missed. New dare tomorrow morning.' : `${fmt(left)} to go.`}</p>
+    </section>
   );
 }
 

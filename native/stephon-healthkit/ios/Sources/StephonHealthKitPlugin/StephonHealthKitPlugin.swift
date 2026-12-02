@@ -17,6 +17,7 @@ public class StephonHealthKitPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "requestAuthorization", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "queryDailySteps", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "enableBackgroundUpdates", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setSiriLines", returnType: CAPPluginReturnPromise),
     ]
 
     private let store = HKHealthStore()
@@ -113,5 +114,13 @@ public class StephonHealthKitPlugin: CAPPlugin, CAPBridgedPlugin {
         store.enableBackgroundDelivery(for: stepType, frequency: .hourly) { ok, error in
             call.resolve(["enabled": ok, "error": error?.localizedDescription ?? ""])
         }
+    }
+
+    /// setSiriLines({ json }) → stores Stephon's mood lines for the Siri shortcut
+    /// ("Ask STEPHON how I'm doing", App/StephonIntents.swift), which runs without the web view.
+    @objc func setSiriLines(_ call: CAPPluginCall) {
+        guard let json = call.getString("json") else { call.reject("json required"); return }
+        UserDefaults.standard.set(json, forKey: "stephon.siri")
+        call.resolve()
     }
 }

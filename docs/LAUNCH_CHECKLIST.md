@@ -25,6 +25,8 @@ Phone-only (A-20):
 - [ ] Sign the Paid Apps agreement, add bank + tax details (App Store Connect → Business)
 - [ ] Set the price to $1.99 (Pricing and Availability); no in-app purchases (A-26)
 
+- [ ] On the phone, test "Hey Siri, ask STEPHON how I'm doing" (Shortcuts app shows it under STEPHON)
+
 ## Apple requirements
 - [ ] Privacy policy URL and support URL (pages written: `site/privacy.html`, `site/support.html`; need a public address)
 - [ ] App Privacy label: **Data Not Collected** (nothing leaves the phone in v1)

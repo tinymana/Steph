@@ -13,9 +13,15 @@ interface StephonHealthKitPlugin {
   queryDailySteps(o: { from: string; to: string }): Promise<{ days: DailyStepTotal[]; queriedAt: string }>;
   enableBackgroundUpdates(): Promise<{ enabled: boolean; error?: string }>;
   addListener(event: 'stepsChanged', cb: () => void): Promise<PluginListenerHandle>;
+  setSiriLines(o: { json: string }): Promise<void>;
 }
 
 const HealthKit = registerPlugin<StephonHealthKitPlugin>('StephonHealthKit');
+
+/** Hand the Siri shortcut his lines (it runs natively, without the app's JavaScript). Best effort. */
+export async function setSiriLines(json: string) {
+  try { await HealthKit.setSiriLines({ json }); } catch { /* web, or an older native build */ }
+}
 
 export class HealthKitStepProvider implements StepProvider {
   readonly source = 'healthkit' as const;

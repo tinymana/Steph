@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { isCloudEnabled } from '../../data/supabaseClient';
-import { game, useGame } from '../../game/store';
+import { game, useGame, PHONE_UI } from '../../game/store';
+import { BirthdayPicker } from '../components/BirthdayPicker';
 import { StephonLCD } from '../stephon/StephonLCD';
+
+/** Phone v1 is guest-only (A-27): no accounts, so nothing to delete and nothing leaves the phone. */
+const ACCOUNTS = isCloudEnabled && !PHONE_UI;
 
 export function AuthScreen() {
   const { busy, authError } = useGame();
-  const [mode, setMode] = useState<'guest' | 'signup' | 'signin'>(isCloudEnabled ? 'signup' : 'guest');
+  const [mode, setMode] = useState<'guest' | 'signup' | 'signin'>(ACCOUNTS ? 'signup' : 'guest');
+  const [birthday, setBirthday] = useState<string | undefined>();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -13,7 +18,7 @@ export function AuthScreen() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (mode === 'guest') game.createGuest(username);
+    if (mode === 'guest') game.createGuest(username, birthday);
     else if (mode === 'signup') void game.signUp(email, password, username);
     else void game.signIn(email, password);
   };
@@ -23,7 +28,7 @@ export function AuthScreen() {
       <div className="auth-lcd"><StephonLCD tier={0} scale={3} /></div>
       <h1 className="display">Oh. It’s you.</h1>
       <p className="auth-sub">Stephon has agreed to supervise your walking. Reluctantly.</p>
-      {isCloudEnabled && (
+      {ACCOUNTS && (
         <div className="segmented" role="tablist">
           {(['signup', 'signin', 'guest'] as const).map((m) => (
             <button key={m} role="tab" aria-selected={mode === m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>
@@ -47,6 +52,12 @@ export function AuthScreen() {
               autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} /></label>
           </>
         )}
+        {mode === 'guest' && (
+          <label>
+            <span>Birthday <em className="fine">(optional, so he can make it about himself)</em></span>
+            <BirthdayPicker value={birthday} onChange={setBirthday} />
+          </label>
+        )}
         {mode !== 'signin' && (
           <label className="check">
             <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} required />
@@ -55,7 +66,7 @@ export function AuthScreen() {
         )}
         {authError && <p className="form-error">{authError}</p>}
         <button className="btn btn-hot" disabled={busy}>{busy ? 'One moment…' : mode === 'signin' ? 'Sign in' : 'Meet Stephon'}</button>
-        {!isCloudEnabled && <p className="fine">Everything stays on this phone. No account, no sign-up, no spam. He has standards.</p>}
+        {!ACCOUNTS && <p className="fine">Everything stays on this phone. No account, no sign-up, no spam. He has standards.</p>}
       </form>
     </div>
   );

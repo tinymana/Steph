@@ -73,6 +73,8 @@ export function shellStyle(id: ShellId, small = false): CSSProperties | undefine
   return v as CSSProperties;
 }
 
+/** The case texture's URL, if the finish has one. */
+export const texUrl = (id: ShellId) => texFor(id);
 export const isBusy = (id: ShellId) => Boolean(byId.get(id)?.busy);
 export const hasTexture = (id: ShellId) => Boolean(texFor(id));
 

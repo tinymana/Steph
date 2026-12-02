@@ -1,6 +1,6 @@
 # STEPHON: ElevenLabs voice script
 
-469 lines, 19324 characters (24408 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
+486 lines, 20266 characters (25573 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
 
 ## The voice
 
@@ -921,6 +921,48 @@ Paste the **tagged text** into ElevenLabs Text to Speech, download, and save it 
 
 - `moment.nye.01` [energetic] Last day of the year. Finish strong. I’m watching.
 - `moment.nye.02` [energetic] New Year’s Eve. Get your steps in before the ball drops. Then sleep.
+
+## Pack 3 · Moment: healthOff
+
+*Zero steps showing late in the morning. Suspicious, then helpful.*
+
+- `moment.healthOff.01` [suspicious] Zero steps? Either you’re a statue, or Health access is off. Check your settings.
+- `moment.healthOff.02` [suspicious] I’m seeing nothing. Like, nothing. Make sure I’m allowed to read your steps.
+- `moment.healthOff.03` [suspicious] Either you’re hibernating, or Health access is off. Both are fixable.
+
+## Pack 3 · Moment: dareSet
+
+*He just set you a daily dare. Game-show host energy.*
+
+- `moment.dareSet.01` [playfully] Daily dare. It’s on the screen. Don’t embarrass me.
+- `moment.dareSet.02` [playfully] I made you a dare. You’re welcome.
+- `moment.dareSet.03` [playfully] Today’s dare is ready. Accept it. You don’t have a choice.
+- `moment.dareSet.04` [playfully] New dare. Small. Doable. Like a warm-up for your dignity.
+
+## Pack 3 · Moment: dareWon
+
+*You completed the daily dare. Grudging respect, a little shocked.*
+
+- `moment.dareWon.01` [grudgingly] Dare complete. Fine. I’ll stop talking about it. Tomorrow.
+- `moment.dareWon.02` [grudgingly] You did the dare. I had money on you failing. I’ll get over it.
+- `moment.dareWon.03` [grudgingly] Dare crushed. Look at you, following instructions.
+- `moment.dareWon.04` [grudgingly] Dare done. Write that down. I already did.
+
+## Pack 3 · Moment: dareLost
+
+*The daily dare ran out. Mock-wounded.*
+
+- `moment.dareLost.01` [disappointed] The dare expired. Like milk. Like your excuses.
+- `moment.dareLost.02` [disappointed] You missed the dare. I’m not mad. I’m disappointed. Okay, a little mad.
+- `moment.dareLost.03` [disappointed] Dare failed. New one tomorrow. Bring legs.
+- `moment.dareLost.04` [disappointed] That dare is gone. We don’t talk about that dare.
+
+## Pack 3 · Moment: shared
+
+*You shared one of his roasts. Thrilled to be famous.*
+
+- `moment.shared.01` [delighted] Post it. Let the world see what I deal with.
+- `moment.shared.02` [delighted] Share it. Tag me. I’m basically an influencer now.
 
 ## Pack 3 · Device cases
 

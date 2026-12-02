@@ -182,3 +182,12 @@ describe('name gag', () => {
     expect(name.every((l) => l.voiceable && /STEP|Steff-awn/.test(l.text))).toBe(true);
   });
 });
+
+import { siriPack } from './siri';
+describe('siri pack', () => {
+  it('has clean lines for every mood', () => {
+    const p = siriPack('standard', 10000);
+    expect(p.tiers).toHaveLength(8);
+    for (const t of p.tiers) { expect(t.lines.length).toBeGreaterThan(3); for (const l of t.lines) expect(l).not.toMatch(/\{/); }
+  });
+});

@@ -402,3 +402,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .preview-all { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; margin: 0 0 14px; border-radius: var(--radius); border: 1px dashed var(--gold); background: rgba(255,201,60,0.08); font-size: 13px; line-height: 1.35; }
 .preview-all input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--gold); }
 .shell-card:disabled { opacity: 1; }
+
+.bday { display: flex; gap: 8px; align-items: center; }
+.bday select { flex: 1; min-width: 0; padding: 10px; border-radius: 10px; background: var(--card); color: inherit; border: 1px solid var(--line); font: inherit; }
+.bday .link { background: none; border: none; color: var(--muted, #aaa); text-decoration: underline; padding: 4px; }
+
+.share-roast { align-self: center; margin: 10px auto 0; display: block; padding: 10px 18px; font-weight: 800; }
+.dare-card { margin-top: 12px; }
+.dare-head { display: flex; justify-content: space-between; align-items: baseline; }
+.dare-goal { font-family: 'Anton', Impact, sans-serif; font-size: 26px; letter-spacing: 0.02em; margin: 2px 0 8px; }
+.dare-won { border-color: rgba(120, 220, 120, 0.6); }
+.dare-won .goal-bar span { background: #5fd36a; }
+.dare-lost { opacity: 0.75; }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Intensity } from '../../domain/dialogue/pools';
 import { game, useGame } from '../../game/store';
 import { fmt } from '../format';
+import { BirthdayPicker } from '../components/BirthdayPicker';
 
 const INTENSITY: { id: Intensity; label: string; hint: string }[] = [
   { id: 'mild', label: 'Mild', hint: 'Dry teasing. PG.' },
@@ -33,6 +34,11 @@ export function SettingsScreen() {
           <div className="goal-value"><b className="num">{fmt(save.settings.dailyGoal)}</b><div className="fine">steps a day</div></div>
           <button className="icon-btn" onClick={() => game.setGoal(save.settings.dailyGoal + 500)} aria-label="Raise goal">+</button>
         </div>
+      </section>
+      <section className="card">
+        <h2 className="card-title">Birthday</h2>
+        <BirthdayPicker value={save.settings.birthday} onChange={(v) => game.setBirthday(v)} />
+        <p className="fine">Month and day only. On the day, he’ll say something. It will be about him.</p>
       </section>
       <section className="card">
         <h2 className="card-title">Recovery</h2>

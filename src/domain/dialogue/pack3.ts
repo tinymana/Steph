@@ -132,6 +132,33 @@ export const MOMENTS3: Record<string, KeyedPool> = {
     'Last day of the year. Finish strong. I’m watching.',
     'New Year’s Eve. Get your steps in before the ball drops. Then sleep.',
   ]),
+  healthOff: pool('Zero steps showing late in the morning. Suspicious, then helpful.', '[suspicious]', [
+    'Zero steps? Either you’re a statue, or Health access is off. Check your settings.',
+    'I’m seeing nothing. Like, nothing. Make sure I’m allowed to read your steps.',
+    'Either you’re hibernating, or Health access is off. Both are fixable.',
+  ]),
+  dareSet: pool('He just set you a daily dare. Game-show host energy.', '[playfully]', [
+    'Daily dare. It’s on the screen. Don’t embarrass me.',
+    'I made you a dare. You’re welcome.',
+    'Today’s dare is ready. Accept it. You don’t have a choice.',
+    'New dare. Small. Doable. Like a warm-up for your dignity.',
+  ]),
+  dareWon: pool('You completed the daily dare. Grudging respect, a little shocked.', '[grudgingly]', [
+    'Dare complete. Fine. I’ll stop talking about it. Tomorrow.',
+    'You did the dare. I had money on you failing. I’ll get over it.',
+    'Dare crushed. Look at you, following instructions.',
+    'Dare done. Write that down. I already did.',
+  ]),
+  dareLost: pool('The daily dare ran out. Mock-wounded.', '[disappointed]', [
+    'The dare expired. Like milk. Like your excuses.',
+    'You missed the dare. I’m not mad. I’m disappointed. Okay, a little mad.',
+    'Dare failed. New one tomorrow. Bring legs.',
+    'That dare is gone. We don’t talk about that dare.',
+  ]),
+  shared: pool('You shared one of his roasts. Thrilled to be famous.', '[delighted]', [
+    'Post it. Let the world see what I deal with.',
+    'Share it. Tag me. I’m basically an influencer now.',
+  ]),
 };
 
 /** Lifetime thresholds with a line, in steps. */

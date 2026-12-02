@@ -4,7 +4,7 @@
  * Writes docs/VOICE_SCRIPT.csv (one row per line; `tagged_text` is for ElevenLabs v3/v4).
  * Record each line as public/voice/<id>.mp3 (or run scripts/generate-voice.ts).
  */
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { VOICE_LINES } from './voice-lines';
 
 const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
@@ -78,7 +78,8 @@ const md = [
 writeFileSync('docs/VOICE_SCRIPT.md', md);
 
 // ---- docs/ELEVENLABS_PASTE_PACK3.txt: copy-paste blocks, ~2,000 characters each ----
-const p3 = VOICE_LINES.filter((l) => l.pack === 3);
+// Only lines not recorded yet, so the blocks are exactly what's left to paste.
+const p3 = VOICE_LINES.filter((l) => l.pack === 3 && !existsSync(`public/voice/${l.id}.mp3`));
 const blocks: (typeof p3)[] = [[]];
 for (const l of p3) {
   const cur = blocks[blocks.length - 1];
@@ -86,7 +87,7 @@ for (const l of p3) {
   else cur.push(l);
 }
 writeFileSync('docs/ELEVENLABS_PASTE_PACK3.txt', blocks.map((b, i) =>
-  `===== PACK 3 · BLOCK ${i + 1} of ${blocks.length} (${b.length} lines, ${b.reduce((a, x) => a + x.tagged.length, 0)} characters) =====\n\n${b.map((l) => l.tagged).join('\n')}\n`).join('\n'));
+  `===== PACK 3 (still to record) · BLOCK ${i + 1} of ${blocks.length} (${b.length} lines, ${b.reduce((a, x) => a + x.tagged.length, 0)} characters) =====\n\n${b.map((l) => l.tagged).join('\n')}\n`).join('\n'));
 writeFileSync('docs/ELEVENLABS_PASTE_PACK3.ids.txt', blocks.map((b, i) => `# block ${i + 1}\n${b.map((l) => l.id).join('\n')}`).join('\n') + '\n');
-console.log(`pack 3: ${p3.length} lines in ${blocks.length} blocks, ${p3.reduce((a, l) => a + l.tagged.length, 0)} characters`);
+console.log(`pack 3 still to record: ${p3.length} lines in ${blocks.length} blocks, ${p3.reduce((a, l) => a + l.tagged.length, 0)} characters`);
 console.log('wrote docs/VOICE_SCRIPT.md');

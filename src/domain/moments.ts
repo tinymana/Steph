@@ -38,16 +38,17 @@ export function isComeback(steps: StepHistory, today: LocalDate) {
   return (steps[today] ?? 0) >= 5000 && [1, 2].every((i) => (steps[addDays(today, -i)] ?? 0) < 2500);
 }
 
-export type GreetPart = 'holiday' | 'weekday' | 'morning' | 'lunch' | 'evening' | 'night' | 'early' | 'season';
+export type GreetPart = 'holiday' | 'weekday' | 'morning' | 'lunch' | 'evening' | 'night' | 'early' | 'season' | 'birthday' | 'health';
 export interface Greeting { part: GreetPart; event: 'moment' | 'morning'; key?: string }
 
 /** What to greet with on this open, skipping parts already greeted today. Local calendar only. */
-export function greetingFor(now: Date, done: readonly GreetPart[]): Greeting | null {
+export function greetingFor(now: Date, done: readonly GreetPart[], birthday?: string): Greeting | null {
   const m = now.getMonth() + 1, day = now.getDate(), dow = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
   const iso = `${now.getFullYear()}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   const holiday = m === 12 && (day === 24 || day === 25) ? 'xmas' : m === 12 && day === 31 ? 'nye' : m === 1 && day === 1 ? 'newyear'
     : m === 10 && day === 31 ? 'halloween' : m === 2 && day === 14 ? 'valentine' : isThanksgiving(iso) ? 'thanksgiving'
     : iso.slice(5) === easter(now.getFullYear()) ? 'easter' : null;
+  if (birthday === iso.slice(5) && !done.includes('birthday')) return { part: 'birthday', event: 'moment', key: 'birthday' };
   if (holiday && !done.includes('holiday')) return { part: 'holiday', event: 'moment', key: holiday };
   if ((h >= 23 || h < 4) && !done.includes('night')) return { part: 'night', event: 'moment', key: 'lateNight' };
   if (h >= 4 && h < 6 && !done.includes('early')) return { part: 'early', event: 'moment', key: 'earlyBird' };

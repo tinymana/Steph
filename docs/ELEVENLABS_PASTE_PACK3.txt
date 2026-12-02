@@ -1,36 +1,4 @@
-===== PACK 3 · BLOCK 1 of 3 (29 lines, 1940 characters) =====
-
-[excited] New case unlocked. Dress me up. I’m a doll. A buff doll.
-[excited] You earned something. Go to Style. Make me prettier.
-[excited] New look unlocked. Try it on me. Everything fits me.
-[excited] New cosmetic. See? Effort pays. In fashion.
-[excited] Ooh, something new in the closet. Go look.
-[excited] You unlocked a reward. I’d say I’m proud, but we both know I am.
-[impressed] One hundred thousand lifetime steps. Your shoes have stories now.
-[impressed] A hundred thousand total. That’s a lot of steps for someone who sits this much.
-[impressed] A quarter million steps. I’d shake your hand if I had arms on the outside.
-[impressed] Two hundred fifty thousand. You’ve walked further than my patience.
-[amazed] Half a million steps. That’s not walking anymore. That’s a lifestyle.
-[amazed] Five hundred thousand. I’m telling everyone I discovered you.
-[emotional] One million steps. A million. Somebody get me a towel. For my eyes.
-[emotional] Seven digits. I’ve never been prouder of anyone who isn’t me.
-[disbelief] Two million steps. Are you okay? Do you live outside now?
-[disbelief] Two million. Statues have been built for less. Mostly mine.
-[whispering] It’s late. Your steps went to bed hours ago.
-[whispering] Burning the midnight oil? Burn calories instead. Tomorrow.
-[whispering] Checking on me at this hour? I’m flattered. Now sleep.
-[whispering] Nothing good happens after midnight. Except recovery. Go recover.
-[groggy] Up before the sun? Okay, gym rat. I see you.
-[groggy] Early start. Dawn steps hit different.
-[groggy] The sun’s not even up. You’re making it look lazy.
-[dryly] You keep opening me. The steps don’t change unless you do.
-[dryly] Checking again? I’m the same. You’re the same. Walk.
-[dryly] Refreshing doesn’t count as cardio.
-[dryly] Every time you open me, I hope. Every time, I’m wrong.
-[dryly] Oh, you missed me. Cute. Walk to the fridge and back. Then miss me.
-[knowingly] Looking at the numbers won’t change the numbers.
-
-===== PACK 3 · BLOCK 2 of 3 (31 lines, 1956 characters) =====
+===== PACK 3 (still to record) · BLOCK 1 of 3 (30 lines, 1969 characters) =====
 
 [knowingly] Ah, the stats page. Where hope comes to get audited.
 [knowingly] Study hard. There will be a test. It’s called tomorrow.
@@ -57,15 +25,32 @@
 [festive] December steps count double. They don’t. But you’ll feel festive.
 [energetic] Last day of the year. Finish strong. I’m watching.
 [energetic] New Year’s Eve. Get your steps in before the ball drops. Then sleep.
+[suspicious] Zero steps? Either you’re a statue, or Health access is off. Check your settings.
+[suspicious] I’m seeing nothing. Like, nothing. Make sure I’m allowed to read your steps.
+[suspicious] Either you’re hibernating, or Health access is off. Both are fixable.
+[playfully] Daily dare. It’s on the screen. Don’t embarrass me.
+[playfully] I made you a dare. You’re welcome.
+
+===== PACK 3 (still to record) · BLOCK 2 of 3 (31 lines, 1953 characters) =====
+
+[playfully] Today’s dare is ready. Accept it. You don’t have a choice.
+[playfully] New dare. Small. Doable. Like a warm-up for your dignity.
+[grudgingly] Dare complete. Fine. I’ll stop talking about it. Tomorrow.
+[grudgingly] You did the dare. I had money on you failing. I’ll get over it.
+[grudgingly] Dare crushed. Look at you, following instructions.
+[grudgingly] Dare done. Write that down. I already did.
+[disappointed] The dare expired. Like milk. Like your excuses.
+[disappointed] You missed the dare. I’m not mad. I’m disappointed. Okay, a little mad.
+[disappointed] Dare failed. New one tomorrow. Bring legs.
+[disappointed] That dare is gone. We don’t talk about that dare.
+[delighted] Post it. Let the world see what I deal with.
+[delighted] Share it. Tag me. I’m basically an influencer now.
 [smug] The classic. Like me. Timeless.
 [amused] Atomic Purple. Very 1998. I was huge in 1998.
 [nostalgic] Arcade Speckle. I look like a bowling alley carpet. Respect.
 [squinting] Neon Orange. Hunters can see us now. Good. Keep moving.
 [dizzy] Checkerboard. Bold. I’m getting dizzy. Walk it off for me.
 [uncomfortable] Transparent Green. You can see my insides. Rude.
-
-===== PACK 3 · BLOCK 3 of 3 (25 lines, 1601 characters) =====
-
 [excited] Confetti Pop. Every day’s a party when you hit your goal.
 [pleased] Bubblegum Marble. Sweet. Unlike me.
 [cheerful] Candy Stripe. I look like a smoothie. I’ll allow it.
@@ -79,6 +64,9 @@
 [groovy] Neon Swirl. Groovy. Don’t say groovy back.
 [gasps] Holographic. I’m every color. I’m a rare trading card.
 [giddy] Rainbow Jelly. I look delicious. Do not lick the phone.
+
+===== PACK 3 (still to record) · BLOCK 3 of 3 (12 lines, 800 characters) =====
+
 [relaxed] Aloha Shirt. Vacation mode. Steps are still mandatory.
 [smooth] Tropic Tapes. Boombox on. Walk to the beat.
 [smooth] Synthwave Sunset. Cue the saxophone. Walk into it slowly.
