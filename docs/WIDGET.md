@@ -17,7 +17,11 @@ because the app and the widget share data through an **App Group**, which needs 
   Group `group.com.tinymana.stephon` and asks WidgetKit to redraw.
 - `native/widget/StephonWidget.swift` is the widget itself (SwiftUI + WidgetKit, iOS 17+).
 
-## Turning it on (after Apple approves the membership)
+## Turning it on (done 2026-12-01)
+
+Status: widget target added, paid team + App Groups on App and StephonWidgetExtension, bridge moved into the plugin. Steps kept for reference.
+
+### Steps
 In Xcode, with `ios/App/App.xcodeproj` open:
 1. **File → New → Target… → Widget Extension.** Product name `StephonWidget`. Untick "Include Live
    Activity" and "Include Configuration App Intent". Finish → **Don't Activate** the new scheme.

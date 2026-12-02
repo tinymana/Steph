@@ -18,7 +18,7 @@ let package = Package(
                 .product(name: "Cordova", package: "capacitor-swift-pm")
             ],
             path: "ios/Sources/StephonHealthKitPlugin",
-            linkerSettings: [.linkedFramework("HealthKit"), .linkedFramework("GameKit")]
+            linkerSettings: [.linkedFramework("HealthKit"), .linkedFramework("GameKit"), .linkedFramework("WidgetKit")]
         )
     ]
 )

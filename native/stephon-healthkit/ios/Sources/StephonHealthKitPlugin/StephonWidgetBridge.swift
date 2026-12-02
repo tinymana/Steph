@@ -4,7 +4,7 @@ import WidgetKit
 
 /// STEPHON → Home Screen widget bridge (docs/WIDGET.md).
 /// The app writes what the widget shows into the shared App Group, then asks
-/// WidgetKit to redraw. Activation: move this file next to StephonHealthKitPlugin.swift.
+/// WidgetKit to redraw. Active since 2026-12-01 (paid team + App Groups on both targets).
 @objc(StephonWidgetPlugin)
 public class StephonWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StephonWidgetPlugin"
