@@ -1,0 +1,2 @@
+# Batch 04
+Use manifest.json to locate assets. Shells are reference concepts, not production overlays: LCD content is baked in, buttons are round, and backgrounds are opaque. Rebuild shells with blank 64×48 logical LCD area and pill buttons A/B/C before integration. Use CSS for responsive UI controls. LCD effects are two-color 64×48 prototype crops; inspect alignment. Other icons and badges are cropped concepts at native resolution, not final transparent 256×256 assets.

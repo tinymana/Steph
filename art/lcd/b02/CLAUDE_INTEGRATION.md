@@ -1,0 +1,2 @@
+# STEPHON Batch 02
+Use manifest.json to load named 64×48 PNGs. Render with image-rendering: pixelated; scale by integer factors. Moods follow the eight approved step thresholds. Idle frames are numbered in intended playback order; preview at 200–300 ms per frame before enabling. These are thresholded crops from a generated concept atlas, not hand-authored animation. Inspect alignment, facial consistency and sunglasses timing before shipping. Do not replace existing approved assets automatically.

@@ -1,0 +1,3 @@
+# STEPHON Batch 11
+
+34 atlas crops: 12 shells, 8 buttons, 1 keyring, 9 decals, 4 frames. These are opaque concept crops, not transparent production layers. Shells have blank LCDs but varying screen positions; calibrate each viewport separately and overlay the 64×48 LCD at integer scale. Do not bake step data into shell artwork. Buttons are oval, not the final labeled A/B/C pill controls; add accessible interactive controls in code. Eyelets are centered and speaker grilles are absent on most shells. Preserve the approved design bible; unlock requirements are not defined. Use original brand-free art only; replace recognizable arcade alien motifs before release.

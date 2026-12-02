@@ -1,0 +1,2 @@
+# STEPHON Batch 07
+86 prototype LCD assets. Use manifest paths, nearest-neighbor scaling, and preserve core mood logic. Seasonal groups are alternate poses, not verified animation loops. Trigger holidays using local calendar and user preferences; weather themes are cosmetic unless reliable weather data is available. Do not infer location. Special events in order: game day, Valentine, St Patrick, Independence, BBQ, fitness week, league finals, champion. Inspect crops and alignment before production. No new step rewards or thresholds.

@@ -1,0 +1,465 @@
+{
+  "batch": 13,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "file": "rival_fitness_bros_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "rival_fitness_bros"
+    },
+    {
+      "file": "rival_fitness_bros_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "rival_fitness_bros"
+    },
+    {
+      "file": "rival_fitness_bros_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "rival_fitness_bros"
+    },
+    {
+      "file": "rival_fitness_bros_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "rival_fitness_bros"
+    },
+    {
+      "file": "rival_fitness_bros_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "rival_fitness_bros"
+    },
+    {
+      "file": "rival_fitness_bros_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "rival_fitness_bros"
+    },
+    {
+      "file": "personal_trainer_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "personal_trainer"
+    },
+    {
+      "file": "personal_trainer_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "personal_trainer"
+    },
+    {
+      "file": "personal_trainer_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "personal_trainer"
+    },
+    {
+      "file": "personal_trainer_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "personal_trainer"
+    },
+    {
+      "file": "personal_trainer_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "personal_trainer"
+    },
+    {
+      "file": "personal_trainer_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "personal_trainer"
+    },
+    {
+      "file": "disappointed_executives_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "disappointed_executives"
+    },
+    {
+      "file": "disappointed_executives_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "disappointed_executives"
+    },
+    {
+      "file": "disappointed_executives_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "disappointed_executives"
+    },
+    {
+      "file": "disappointed_executives_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "disappointed_executives"
+    },
+    {
+      "file": "disappointed_executives_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "disappointed_executives"
+    },
+    {
+      "file": "disappointed_executives_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "disappointed_executives"
+    },
+    {
+      "file": "paparazzi_fans_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "paparazzi_fans"
+    },
+    {
+      "file": "paparazzi_fans_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "paparazzi_fans"
+    },
+    {
+      "file": "paparazzi_fans_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "paparazzi_fans"
+    },
+    {
+      "file": "paparazzi_fans_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "paparazzi_fans"
+    },
+    {
+      "file": "paparazzi_fans_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "paparazzi_fans"
+    },
+    {
+      "file": "paparazzi_fans_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "paparazzi_fans"
+    },
+    {
+      "file": "autographs_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "autographs"
+    },
+    {
+      "file": "autographs_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "autographs"
+    },
+    {
+      "file": "autographs_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "autographs"
+    },
+    {
+      "file": "autographs_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "autographs"
+    },
+    {
+      "file": "autographs_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "autographs"
+    },
+    {
+      "file": "autographs_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "autographs"
+    },
+    {
+      "file": "award_ceremony_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "award_ceremony"
+    },
+    {
+      "file": "award_ceremony_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "award_ceremony"
+    },
+    {
+      "file": "award_ceremony_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "award_ceremony"
+    },
+    {
+      "file": "award_ceremony_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "award_ceremony"
+    },
+    {
+      "file": "award_ceremony_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "award_ceremony"
+    },
+    {
+      "file": "award_ceremony_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "award_ceremony"
+    },
+    {
+      "file": "press_conference_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "press_conference"
+    },
+    {
+      "file": "press_conference_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "press_conference"
+    },
+    {
+      "file": "press_conference_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "press_conference"
+    },
+    {
+      "file": "press_conference_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "press_conference"
+    },
+    {
+      "file": "press_conference_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "press_conference"
+    },
+    {
+      "file": "press_conference_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "press_conference"
+    },
+    {
+      "file": "podcast_interview_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "podcast_interview"
+    },
+    {
+      "file": "podcast_interview_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "podcast_interview"
+    },
+    {
+      "file": "podcast_interview_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "podcast_interview"
+    },
+    {
+      "file": "podcast_interview_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "podcast_interview"
+    },
+    {
+      "file": "podcast_interview_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "podcast_interview"
+    },
+    {
+      "file": "podcast_interview_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "podcast_interview"
+    },
+    {
+      "file": "leaderboard_podium_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "leaderboard_podium"
+    },
+    {
+      "file": "leaderboard_podium_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "leaderboard_podium"
+    },
+    {
+      "file": "leaderboard_podium_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "leaderboard_podium"
+    },
+    {
+      "file": "leaderboard_podium_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "leaderboard_podium"
+    },
+    {
+      "file": "leaderboard_podium_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "leaderboard_podium"
+    },
+    {
+      "file": "leaderboard_podium_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "leaderboard_podium"
+    },
+    {
+      "file": "self_interview_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "self_interview"
+    },
+    {
+      "file": "self_interview_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "self_interview"
+    },
+    {
+      "file": "self_interview_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "self_interview"
+    },
+    {
+      "file": "self_interview_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "self_interview"
+    },
+    {
+      "file": "self_interview_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "self_interview"
+    },
+    {
+      "file": "self_interview_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "self_interview"
+    },
+    {
+      "file": "supporting_cast_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_07.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "supporting_cast_08.png",
+      "width": 64,
+      "height": 48,
+      "category": "supporting_cast"
+    },
+    {
+      "file": "social_icon_01.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_02.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_03.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_04.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_05.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_06.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_07.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    },
+    {
+      "file": "social_icon_08.png",
+      "width": 64,
+      "height": 48,
+      "category": "social_icon"
+    }
+  ]
+}

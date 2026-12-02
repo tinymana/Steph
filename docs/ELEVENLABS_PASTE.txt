@@ -1,0 +1,491 @@
+any.shush1.01.mp3
+[offended] Did you just shush me? Me?
+
+any.shush1.02.mp3
+[offended] Wow. Okay. I’ll keep my genius to myself.
+
+any.shush1.03.mp3
+[offended] Shush? I’m a motivational icon, not a library.
+
+any.shush1.04.mp3
+[offended] Fine. Enjoy the silence. That’s the sound of your potential leaving.
+
+any.shush1.05.mp3
+[offended] Rude. I was mid-inspiration.
+
+any.shush1.06.mp3
+[offended] You shushed the only one rooting for you. Bold.
+
+any.shush2.01.mp3
+[coldly] That’s twice. I’m filing a formal complaint.
+
+any.shush2.02.mp3
+[coldly] Noted. Documented. Laminated.
+
+any.shush2.03.mp3
+[coldly] Shushed again. HR will hear about this. I am HR.
+
+any.shush2.04.mp3
+[coldly] I’m writing this down. In pen.
+
+any.shush2.05.mp3
+[coldly] Twice in one day. My lawyer is also me. He’s furious.
+
+any.shush3.01.mp3
+[furious] Unbelievable. I’m going for a walk. Someone in this relationship should.
+
+any.shush3.02.mp3
+[furious] That’s it. I’m leaving. Don’t follow me. Actually, do. It’s cardio.
+
+any.shush3.03.mp3
+[furious] Three times? I’m taking my jawline and going home.
+
+any.shush3.04.mp3
+[furious] I don’t have to take this. I have a whole other screen to brood on.
+
+any.shush4.01.mp3
+[dramatically] Tell my protein shake I loved it.
+
+any.shush4.02.mp3
+[dramatically] I’m fine. This is just sweat. From my eyes.
+
+any.shush4.03.mp3
+[dramatically] Go ahead. Shush a legend. History will remember.
+
+any.shush4.04.mp3
+[dramatically] My therapist is hearing about this. He’s also me.
+
+any.unshush.01.mp3
+[sarcastically] Oh, NOW you want to hear from me.
+
+any.unshush.02.mp3
+[sarcastically] I’m back. Not because you asked. Because you need me.
+
+any.unshush.03.mp3
+[sarcastically] Missed me? Obviously. Let’s walk.
+
+any.unshush.04.mp3
+[sarcastically] I accept your apology. You didn’t give one. I accepted it anyway.
+
+any.unshush.05.mp3
+[sarcastically] Fine. I’ll talk. But I’m still mad. And still right.
+
+any.unshush.06.mp3
+[sarcastically] Silent treatment’s over. Your legs’ treatment starts now.
+
+disgusted.idle.mild.01.mp3
+[disgusted] Hey. Legs. Remember them?
+
+disgusted.idle.mild.03.mp3
+[disgusted] We could go outside. Just an idea.
+
+disgusted.idle.mild.04.mp3
+[disgusted] The door is right there. I believe in the door.
+
+disgusted.idle.std.01.mp3
+[disgusted] Are your legs decorative?
+
+disgusted.idle.std.03.mp3
+[disgusted] Is the floor lava, or are you just like this?
+
+disgusted.idle.std.04.mp3
+[disgusted] Your step count has the energy of a screensaver.
+
+disgusted.idle.std.05.mp3
+[disgusted] I’m not angry. I’m just looking for a new host.
+
+disgusted.idle.std.06.mp3
+[disgusted] Just checking. Are we a houseplant now?
+
+disgusted.idle.std.07.mp3
+[disgusted] Even the couch is asking for some alone time.
+
+disgusted.idle.sav.02.mp3
+[disgusted] I’ve seen parked cars with more mileage.
+
+disgusted.idle.sav.03.mp3
+[disgusted] Get up. I’m begging. Men like me don’t beg.
+
+disgusted.idle.sav.05.mp3
+[disgusted] Your legs filed a missing persons report. On themselves.
+
+disgusted.tap.01.mp3
+[disgusted] Don’t poke me. Poke the sidewalk.
+
+disgusted.tap.02.mp3
+[disgusted] Touching the screen isn’t cardio.
+
+disgusted.tap.03.mp3
+[disgusted] That’s the most you’ve moved all day, isn’t it.
+
+disgusted.tap.04.mp3
+[disgusted] Fingers: active. Legs: missing.
+
+angry.idle.mild.01.mp3
+[frustrated] Pick it up a little, champ.
+
+angry.idle.mild.03.mp3
+[frustrated] Walk now. Complain later.
+
+angry.idle.mild.04.mp3
+[frustrated] Little faster. Little prouder.
+
+angry.idle.std.01.mp3
+[frustrated] I’ve seen Roombas with more ambition.
+
+angry.idle.std.03.mp3
+[frustrated] My jaw is clenched. Not from flexing. From you.
+
+angry.idle.std.05.mp3
+[frustrated] You walk like you’re waiting for permission.
+
+angry.idle.std.06.mp3
+[frustrated] This is a step counter, not a step suggestion box.
+
+angry.idle.sav.02.mp3
+[frustrated] I’m one lap of the kitchen away from quitting.
+
+angry.idle.sav.03.mp3
+[frustrated] Move your ass. Respectfully.
+
+angry.idle.sav.04.mp3
+[frustrated] Even my battery icon is disappointed in you.
+
+angry.tap.01.mp3
+[frustrated] Hey. HEY. Eyes on the pavement.
+
+angry.tap.02.mp3
+[frustrated] I said WALK. Not TAP.
+
+angry.tap.03.mp3
+[frustrated] Poke me again and I’m telling the leaderboard.
+
+angry.tierup.01.mp3
+[frustrated] I’ve seen Roombas with more ambition.
+
+angry.tierup.02.mp3
+[frustrated] One thousand steps. The Roomba remains unimpressed.
+
+unimpressed.idle.mild.01.mp3
+[deadpan] Steady. Slow. Steady.
+
+unimpressed.idle.mild.03.mp3
+[deadpan] Not bad for a Tuesday. Even if it isn’t Tuesday.
+
+unimpressed.idle.std.01.mp3
+[deadpan] Big day at the mailbox?
+
+unimpressed.idle.std.03.mp3
+[deadpan] I’m not saying it’s bad. I’m saying it’s beige.
+
+unimpressed.idle.std.04.mp3
+[deadpan] Halfway to respectable. Halfway.
+
+unimpressed.idle.std.06.mp3
+[deadpan] You’re walking like it’s a group project.
+
+unimpressed.idle.sav.02.mp3
+[deadpan] Big day at the mailbox? Did it fight back?
+
+unimpressed.idle.sav.03.mp3
+[deadpan] Hell of a commute from the bed.
+
+unimpressed.tap.01.mp3
+[deadpan] Mm.
+
+unimpressed.tap.02.mp3
+[deadpan] Yes. You’ve found the screen.
+
+unimpressed.tap.03.mp3
+[deadpan] Wow. Tapping. Elite.
+
+unimpressed.tierup.01.mp3
+[deadpan] Big day at the mailbox?
+
+unimpressed.tierup.02.mp3
+[deadpan] Two thousand five hundred. The mailbox is impressed. I’m not.
+
+skeptical.idle.mild.01.mp3
+[suspicious] Okay. I see you.
+
+skeptical.idle.mild.03.mp3
+[suspicious] Not terrible. Keep going.
+
+skeptical.idle.std.01.mp3
+[suspicious] Was that a warm-up?
+
+skeptical.idle.std.03.mp3
+[suspicious] Suspicious. You almost look like you tried.
+
+skeptical.idle.std.04.mp3
+[suspicious] I’m reviewing the footage.
+
+skeptical.idle.std.06.mp3
+[suspicious] Five thousand is where legends start. Not where they stop.
+
+skeptical.idle.sav.01.mp3
+[suspicious] Was that a warm-up, or are we done already? Christ.
+
+skeptical.idle.sav.03.mp3
+[suspicious] Half a day’s work. Half.
+
+skeptical.tap.01.mp3
+[suspicious] Prove it.
+
+skeptical.tap.02.mp3
+[suspicious] Hm. Suspicious tapping.
+
+skeptical.tierup.01.mp3
+[suspicious] Was that a warm-up?
+
+skeptical.tierup.02.mp3
+[suspicious] Five thousand. Statistically, this could be an accident.
+
+amused.idle.mild.01.mp3
+[amused] Look at you go.
+
+amused.idle.mild.03.mp3
+[amused] Nice pace. Don’t let it go to your head.
+
+amused.idle.std.01.mp3
+[amused] Look at you. Almost ambulatory.
+
+amused.idle.std.03.mp3
+[amused] We’re close to something. Not greatness. Something.
+
+amused.idle.std.05.mp3
+[amused] You’re walking like someone who owns a foam roller.
+
+amused.idle.std.06.mp3
+[amused] I’d high-five you, but I’m a keychain.
+
+amused.idle.sav.01.mp3
+[amused] Look at you. Almost a functioning adult.
+
+amused.idle.sav.03.mp3
+[amused] I laughed. At you, but still.
+
+amused.tap.01.mp3
+[amused] Heh.
+
+amused.tap.02.mp3
+[amused] Careful. I might start liking you.
+
+amused.tap.03.mp3
+[amused] Keep walking, sunshine.
+
+amused.tierup.01.mp3
+[amused] Look at you. Almost ambulatory.
+
+amused.tierup.02.mp3
+[amused] Seven thousand five hundred. I laughed out loud. Against my will.
+
+smug.idle.mild.01.mp3
+[smug] Ten thousand. Fine. Nice.
+
+smug.idle.mild.03.mp3
+[smug] Good work. Our work. Mostly mine.
+
+smug.idle.std.01.mp3
+[smug] Congratulations on discovering legs.
+
+smug.idle.std.02.mp3
+[smug] Ten thousand steps? Cute.
+
+smug.idle.std.04.mp3
+[smug] My jaw got bigger. You’re welcome for that too.
+
+smug.idle.std.06.mp3
+[smug] The bare minimum, achieved. Mazel tov.
+
+smug.idle.std.07.mp3
+[smug] Off the record? Proud of you. On the record: whatever.
+
+smug.idle.sav.01.mp3
+[smug] Ten thousand steps? Cute. Want a sticker?
+
+smug.idle.sav.03.mp3
+[smug] Damn right we did. Well. I did.
+
+smug.tap.01.mp3
+[smug] Admire from a distance.
+
+smug.tap.02.mp3
+[smug] Careful. That’s a lot of jaw to handle.
+
+smug.tap.03.mp3
+[smug] Yes, it’s real. The jaw.
+
+smug.tierup.01.mp3
+[smug] Congratulations on discovering legs.
+
+smug.tierup.02.mp3
+[smug] Ten thousand steps? Cute.
+
+superior.idle.mild.01.mp3
+[condescending] Not bad at all.
+
+superior.idle.mild.03.mp3
+[condescending] Look at you, high achiever.
+
+superior.idle.std.01.mp3
+[condescending] Not terrible. For a civilian.
+
+superior.idle.std.02.mp3
+[condescending] The sunglasses are on. That’s how you know it’s serious.
+
+superior.idle.std.03.mp3
+[condescending] I’m not looking at you. I’m looking past you. At greatness.
+
+superior.idle.std.05.mp3
+[condescending] People are staring. At me, obviously.
+
+superior.idle.std.06.mp3
+[condescending] I suppose you can call yourself ambulatory.
+
+superior.idle.sav.01.mp3
+[condescending] Not terrible. For a civilian. Hell, almost for a soldier.
+
+superior.idle.sav.03.mp3
+[condescending] Shades on. Standards up. Try to keep up.
+
+superior.tap.01.mp3
+[condescending] Don’t touch the shades.
+
+superior.tap.02.mp3
+[condescending] Fingerprints. On my aura. Again.
+
+superior.tap.03.mp3
+[condescending] You may approach. Briefly.
+
+superior.tierup.01.mp3
+[condescending] Not terrible. For a civilian.
+
+superior.tierup.02.mp3
+[condescending] Fifteen thousand steps. I suppose you can call yourself ambulatory.
+
+ascended.idle.mild.01.mp3
+[grandly] Finally. Well done.
+
+ascended.idle.mild.02.mp3
+[grandly] Twenty thousand. Rest well tonight.
+
+ascended.idle.mild.03.mp3
+[grandly] A worthy day.
+
+ascended.idle.std.01.mp3
+[grandly] Finally. A worthy acquaintance.
+
+ascended.idle.std.02.mp3
+[grandly] I suppose we can be seen together in public now.
+
+ascended.idle.std.03.mp3
+[grandly] Mount Olympus called. They want their jawline back. I said no.
+
+ascended.idle.std.04.mp3
+[grandly] Bow if you must. Briefly.
+
+ascended.idle.std.05.mp3
+[grandly] Extra steps still count. My approval doesn’t get any bigger.
+
+ascended.idle.std.06.mp3
+[grandly] Even gods hydrate. Go drink some water.
+
+ascended.idle.sav.01.mp3
+[grandly] Finally. A worthy acquaintance. Took you long enough.
+
+ascended.idle.sav.02.mp3
+[grandly] Twenty thousand. Damn. I’d frame this day.
+
+ascended.idle.sav.03.mp3
+[grandly] Behold. Us. Mostly me.
+
+ascended.tap.01.mp3
+[grandly] Mortal.
+
+ascended.tap.02.mp3
+[grandly] You may touch the aura. Once.
+
+ascended.tap.03.mp3
+[grandly] Careful. Divinity smudges.
+
+ascended.tierup.01.mp3
+[grandly] Finally. A worthy acquaintance.
+
+ascended.tierup.02.mp3
+[grandly] Twenty thousand steps. I suppose we can be seen together in public now.
+
+any.goalhit.02.mp3
+[grudgingly] You hit your goal. I’m prouder of me for motivating you.
+
+any.goalhit.03.mp3
+[grudgingly] Goal achieved. Write that down. I already took credit.
+
+any.record.02.mp3
+[proudly] Personal record. I’ll allow one celebratory nod.
+
+any.rest.01.mp3
+[warmly] Recovery is anabolic. I’ll allow it.
+
+any.rest.02.mp3
+[warmly] Even Greek gods take Sundays off.
+
+any.rest.03.mp3
+[warmly] Rest day. Hydrate. Stretch. Don’t text your ex.
+
+any.rest.04.mp3
+[warmly] I’m resting too. This jaw doesn’t maintain itself.
+
+any.rest.05.mp3
+[warmly] Recover today. Dominate tomorrow. That’s the program.
+
+any.stale.01.mp3
+[annoyed] My data’s old. Either you’re asleep or your phone is. Open the app.
+
+any.stale.03.mp3
+[annoyed] I can’t see your steps right now. Lucky you.
+
+any.morning.01.mp3
+[fake cheerful] Good morning. Allegedly.
+
+any.morning.02.mp3
+[fake cheerful] Rise and grind. Mostly rise.
+
+any.morning.03.mp3
+[fake cheerful] New day. Same expectations. Low.
+
+any.name.01.mp3
+[exasperated] It’s STEP-ON. Like stepping on things. Which you should try.
+
+any.name.02.mp3
+[exasperated] STEP-ON. Not Steff-awn. I’m a fitness icon, not a French pastry.
+
+any.name.03.mp3
+[exasperated] Steff-awn? Who’s that, some guy in a cardigan? It’s STEP-ON.
+
+any.name.04.mp3
+[exasperated] Say it with me. STEP. ON. Two things you’re bad at.
+
+any.name.05.mp3
+[exasperated] My name has the word STEP in it. That’s a hint.
+
+any.name.06.mp3
+[exasperated] Not Steff-awn. Not Stefan. Not Steve. STEP-ON. Write it on your shoes.
+
+any.name.07.mp3
+[exasperated] Every time someone says Steff-awn, a dumbbell cries.
+
+any.name.08.mp3
+[exasperated] STEP-ON. It’s not a name. It’s an instruction.
+
+any.name.09.mp3
+[exasperated] I didn’t build this jawline to be called Steff-awn.
+
+any.name.10.mp3
+[exasperated] Steff-awn is my accountant. I’m STEP-ON.
+
+any.name.11.mp3
+[exasperated] STEP. Then ON. Then you keep going. See how that works?
+
+any.name.12.mp3
+[exasperated] The P-H makes a P sound. My name, my rules. STEP-ON.

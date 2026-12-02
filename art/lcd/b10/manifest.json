@@ -1,0 +1,1131 @@
+{
+  "batch": 10,
+  "assets": [
+    {
+      "path": "portraits/disgusted.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        23,
+        135,
+        178,
+        256
+      ]
+    },
+    {
+      "path": "poses/disgusted_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        385,
+        361,
+        437
+      ]
+    },
+    {
+      "path": "poses/disgusted_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        385,
+        495,
+        437
+      ]
+    },
+    {
+      "path": "poses/disgusted_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        385,
+        628,
+        437
+      ]
+    },
+    {
+      "path": "poses/disgusted_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        385,
+        762,
+        437
+      ]
+    },
+    {
+      "path": "poses/disgusted_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        385,
+        896,
+        437
+      ]
+    },
+    {
+      "path": "poses/disgusted_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        385,
+        1027,
+        437
+      ]
+    },
+    {
+      "path": "portraits/angry.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        224,
+        135,
+        379,
+        256
+      ]
+    },
+    {
+      "path": "poses/angry_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        460,
+        361,
+        512
+      ]
+    },
+    {
+      "path": "poses/angry_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        460,
+        495,
+        512
+      ]
+    },
+    {
+      "path": "poses/angry_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        460,
+        628,
+        512
+      ]
+    },
+    {
+      "path": "poses/angry_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        460,
+        762,
+        512
+      ]
+    },
+    {
+      "path": "poses/angry_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        460,
+        896,
+        512
+      ]
+    },
+    {
+      "path": "poses/angry_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        460,
+        1027,
+        512
+      ]
+    },
+    {
+      "path": "portraits/unimpressed.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        414,
+        135,
+        569,
+        256
+      ]
+    },
+    {
+      "path": "poses/unimpressed_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        537,
+        361,
+        589
+      ]
+    },
+    {
+      "path": "poses/unimpressed_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        537,
+        495,
+        589
+      ]
+    },
+    {
+      "path": "poses/unimpressed_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        537,
+        628,
+        589
+      ]
+    },
+    {
+      "path": "poses/unimpressed_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        537,
+        762,
+        589
+      ]
+    },
+    {
+      "path": "poses/unimpressed_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        537,
+        896,
+        589
+      ]
+    },
+    {
+      "path": "poses/unimpressed_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        537,
+        1027,
+        589
+      ]
+    },
+    {
+      "path": "portraits/skeptical.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        605,
+        135,
+        760,
+        256
+      ]
+    },
+    {
+      "path": "poses/skeptical_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        613,
+        361,
+        665
+      ]
+    },
+    {
+      "path": "poses/skeptical_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        613,
+        495,
+        665
+      ]
+    },
+    {
+      "path": "poses/skeptical_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        613,
+        628,
+        665
+      ]
+    },
+    {
+      "path": "poses/skeptical_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        613,
+        762,
+        665
+      ]
+    },
+    {
+      "path": "poses/skeptical_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        613,
+        896,
+        665
+      ]
+    },
+    {
+      "path": "poses/skeptical_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        613,
+        1027,
+        665
+      ]
+    },
+    {
+      "path": "portraits/amused.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        793,
+        135,
+        948,
+        256
+      ]
+    },
+    {
+      "path": "poses/amused_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        682,
+        361,
+        734
+      ]
+    },
+    {
+      "path": "poses/amused_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        682,
+        495,
+        734
+      ]
+    },
+    {
+      "path": "poses/amused_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        682,
+        628,
+        734
+      ]
+    },
+    {
+      "path": "poses/amused_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        682,
+        762,
+        734
+      ]
+    },
+    {
+      "path": "poses/amused_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        682,
+        896,
+        734
+      ]
+    },
+    {
+      "path": "poses/amused_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        682,
+        1027,
+        734
+      ]
+    },
+    {
+      "path": "portraits/smug.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        983,
+        135,
+        1138,
+        256
+      ]
+    },
+    {
+      "path": "poses/smug_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        763,
+        361,
+        815
+      ]
+    },
+    {
+      "path": "poses/smug_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        763,
+        495,
+        815
+      ]
+    },
+    {
+      "path": "poses/smug_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        763,
+        628,
+        815
+      ]
+    },
+    {
+      "path": "poses/smug_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        763,
+        762,
+        815
+      ]
+    },
+    {
+      "path": "poses/smug_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        763,
+        896,
+        815
+      ]
+    },
+    {
+      "path": "poses/smug_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        763,
+        1027,
+        815
+      ]
+    },
+    {
+      "path": "portraits/superior.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1172,
+        135,
+        1327,
+        256
+      ]
+    },
+    {
+      "path": "poses/superior_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        834,
+        361,
+        886
+      ]
+    },
+    {
+      "path": "poses/superior_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        834,
+        495,
+        886
+      ]
+    },
+    {
+      "path": "poses/superior_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        834,
+        628,
+        886
+      ]
+    },
+    {
+      "path": "poses/superior_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        834,
+        762,
+        886
+      ]
+    },
+    {
+      "path": "poses/superior_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        834,
+        896,
+        886
+      ]
+    },
+    {
+      "path": "poses/superior_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        834,
+        1027,
+        886
+      ]
+    },
+    {
+      "path": "portraits/ascended_chad.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1361,
+        135,
+        1516,
+        256
+      ]
+    },
+    {
+      "path": "poses/ascended_chad_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        242,
+        920,
+        361,
+        1000
+      ]
+    },
+    {
+      "path": "poses/ascended_chad_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        376,
+        920,
+        495,
+        1000
+      ]
+    },
+    {
+      "path": "poses/ascended_chad_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        509,
+        920,
+        628,
+        1000
+      ]
+    },
+    {
+      "path": "poses/ascended_chad_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        643,
+        920,
+        762,
+        1000
+      ]
+    },
+    {
+      "path": "poses/ascended_chad_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        777,
+        920,
+        896,
+        1000
+      ]
+    },
+    {
+      "path": "poses/ascended_chad_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        908,
+        920,
+        1027,
+        1000
+      ]
+    },
+    {
+      "path": "transformation/frame_01.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1073,
+        418,
+        1174,
+        485
+      ]
+    },
+    {
+      "path": "transformation/frame_02.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1188,
+        418,
+        1289,
+        485
+      ]
+    },
+    {
+      "path": "transformation/frame_03.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1303,
+        418,
+        1404,
+        485
+      ]
+    },
+    {
+      "path": "transformation/frame_04.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1418,
+        418,
+        1519,
+        485
+      ]
+    },
+    {
+      "path": "transformation/frame_05.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1073,
+        493,
+        1174,
+        560
+      ]
+    },
+    {
+      "path": "transformation/frame_06.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1188,
+        493,
+        1289,
+        560
+      ]
+    },
+    {
+      "path": "transformation/frame_07.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1303,
+        493,
+        1404,
+        560
+      ]
+    },
+    {
+      "path": "transformation/frame_08.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1418,
+        493,
+        1519,
+        560
+      ]
+    },
+    {
+      "path": "effects/progress.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1078,
+        630,
+        1136,
+        670
+      ]
+    },
+    {
+      "path": "effects/shoe.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1155,
+        630,
+        1213,
+        670
+      ]
+    },
+    {
+      "path": "effects/flex.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1232,
+        630,
+        1290,
+        670
+      ]
+    },
+    {
+      "path": "effects/weights.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1309,
+        630,
+        1367,
+        670
+      ]
+    },
+    {
+      "path": "effects/flame.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1386,
+        630,
+        1444,
+        670
+      ]
+    },
+    {
+      "path": "effects/sparkle.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1462,
+        630,
+        1520,
+        670
+      ]
+    },
+    {
+      "path": "effects/crown.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1078,
+        685,
+        1136,
+        725
+      ]
+    },
+    {
+      "path": "effects/laurel.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1155,
+        685,
+        1213,
+        725
+      ]
+    },
+    {
+      "path": "effects/lightning.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1232,
+        685,
+        1290,
+        725
+      ]
+    },
+    {
+      "path": "effects/level_up.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1309,
+        685,
+        1367,
+        725
+      ]
+    },
+    {
+      "path": "effects/burst.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1386,
+        685,
+        1444,
+        725
+      ]
+    },
+    {
+      "path": "effects/infinity.png",
+      "size": [
+        64,
+        48
+      ],
+      "source_box": [
+        1462,
+        685,
+        1520,
+        725
+      ]
+    },
+    {
+      "path": "badges/disgusted.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1072,
+        792,
+        1175,
+        886
+      ]
+    },
+    {
+      "path": "badges/angry.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1186,
+        792,
+        1289,
+        886
+      ]
+    },
+    {
+      "path": "badges/unimpressed.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1310,
+        792,
+        1413,
+        886
+      ]
+    },
+    {
+      "path": "badges/skeptical.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1425,
+        792,
+        1528,
+        886
+      ]
+    },
+    {
+      "path": "badges/amused.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1072,
+        904,
+        1175,
+        998
+      ]
+    },
+    {
+      "path": "badges/smug.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1186,
+        904,
+        1289,
+        998
+      ]
+    },
+    {
+      "path": "badges/superior.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1310,
+        904,
+        1413,
+        998
+      ]
+    },
+    {
+      "path": "badges/ascended_chad.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_box": [
+        1425,
+        904,
+        1528,
+        998
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "mood": "disgusted",
+      "min_steps": 0
+    },
+    {
+      "mood": "angry",
+      "min_steps": 1000
+    },
+    {
+      "mood": "unimpressed",
+      "min_steps": 2500
+    },
+    {
+      "mood": "skeptical",
+      "min_steps": 5000
+    },
+    {
+      "mood": "amused",
+      "min_steps": 7500
+    },
+    {
+      "mood": "smug",
+      "min_steps": 10000
+    },
+    {
+      "mood": "superior",
+      "min_steps": 15000
+    },
+    {
+      "mood": "ascended_chad",
+      "min_steps": 20000
+    }
+  ]
+}

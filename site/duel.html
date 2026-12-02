@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STEPHON duel: you've been challenged</title>
+<meta name="description" content="Someone challenged you to a STEPHON step duel. Open it in the app and let Stephon judge.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="You've been challenged to a STEPHON duel">
+<meta property="og:description" content="Open it in STEPHON. Stephon will judge. Harshly.">
+<meta property="og:image" content="https://www.stephon.fit/mood-5.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#160c28;--card:#2a1848;--line:rgba(255,255,255,.1);--ink:#fbf3ff;--ink2:#cbb8de;--orange:#ff7a2f;--pink:#ff3d7f;--gold:#ffc93c;--lcd:#a3b98a;--lcdink:#1d2a17}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 0,#4a1f8a,var(--bg) 70%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;justify-content:center;padding:24px 16px 48px}
+main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:18px;text-align:center}
+.logo{font-family:Anton,Impact,sans-serif;font-size:30px;text-decoration:none;background:linear-gradient(180deg,var(--gold),var(--orange) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-8deg);align-self:center}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.05;margin:0}
+.device{background:#f2c230;border-radius:32px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.lcd{background:var(--lcd);color:var(--lcdink);border-radius:10px;box-shadow:inset 0 0 0 8px #2b2a33;padding:18px 18px 14px;font-family:VT323,monospace}
+.total{font-size:56px;line-height:1}
+.sub{font-size:20px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:12px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%;font-size:15px}
+.bars i{display:block;width:100%;background:var(--lcdink);border-radius:2px;min-height:2px}
+.quote{font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--gold)}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;text-decoration:none;font-weight:800;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;font-size:17px}
+.cta.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.fine{color:var(--ink2);font-size:13px}
+.err{display:none}
+.bad .ok{display:none}.bad .err{display:block}
+</style>
+</head>
+<body>
+<main id="m">
+  <a class="logo" href="/">STEPHON.FIT</a>
+  <div class="ok">
+    <h1 id="title">You've been challenged.</h1>
+  </div>
+  <div class="device ok"><div class="lcd">
+    <div class="sub" id="who">THIS WEEK</div>
+    <div class="total" id="total">0</div>
+    <div class="sub">STEPS</div>
+    <div class="bars" id="bars"></div>
+  </div></div>
+  <p class="quote ok" id="quote">“Beat that. Or don’t. I’ll judge you either way.” — Stephon</p>
+  <a class="cta ok" id="open" href="stephon://duel">Open in STEPHON</a>
+  <a class="cta ghost ok" href="/">Don't have it? Get STEPHON</a>
+  <p class="fine ok">Opening it in the app compares your week with theirs. The duel lives in this link only; nothing is stored on a server.</p>
+  <div class="err">
+    <h1>That duel link is broken.</h1>
+    <p class="fine" style="margin-top:12px">Ask whoever sent it to share it again. Stephon blames them.</p>
+    <a class="cta ghost" style="margin-top:18px" href="/">Go to STEPHON.FIT</a>
+  </div>
+</main>
+<script>
+(function () {
+  var code = (location.hash || '').replace(/^#/, '').replace(/^d=/, '');
+  function dec(s) {
+    var b = s.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+    var bin = atob(b), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  try {
+    var c = dec(code);
+    if (c.v !== 1 || !Array.isArray(c.d) || typeof c.n !== 'string') throw 0;
+    var name = String(c.n).replace(/[^\p{L}\p{N}_ .'-]/gu, '').slice(0, 20) || 'Someone';
+    var d = c.d.slice(0, 7).map(function (x) { return Math.max(0, Math.min(150000, Math.round(+x || 0))); });
+    var total = d.reduce(function (a, v) { return a + v; }, 0);
+    var t = document.getElementById('title');
+    t.textContent = c.r ? name + ' answered your duel.' : name + ' challenged you.';
+    document.getElementById('who').textContent = (name + "'s week").toUpperCase();
+    document.getElementById('total').textContent = total.toLocaleString('en-US');
+    var max = Math.max.apply(null, d.concat([1])), days = 'MTWTFSS', bars = document.getElementById('bars');
+    for (var i = 0; i < 7; i++) {
+      var col = document.createElement('div'), bar = document.createElement('i'), lab = document.createElement('span');
+      bar.style.height = (i < d.length ? Math.max(2, (d[i] / max) * 70) : 0) + 'px';
+      if (i >= d.length) bar.style.opacity = '0.15';
+      lab.textContent = days[i];
+      col.appendChild(bar); col.appendChild(lab); bars.appendChild(col);
+    }
+    document.getElementById('open').href = 'stephon://duel#' + code;
+    document.title = name + ' challenged you to a STEPHON duel';
+  } catch (e) {
+    document.getElementById('m').className = 'bad';
+  }
+})();
+</script>
+</body>
+</html>

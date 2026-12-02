@@ -1,0 +1,556 @@
+{
+  "batch": 14,
+  "assets": [
+    {
+      "file": "facepalm_01.png",
+      "group": "facepalm",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "facepalm_02.png",
+      "group": "facepalm",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "facepalm_03.png",
+      "group": "facepalm",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "facepalm_04.png",
+      "group": "facepalm",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "facepalm_05.png",
+      "group": "facepalm",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "facepalm_06.png",
+      "group": "facepalm",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "existential_crisis_01.png",
+      "group": "existential_crisis",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "existential_crisis_02.png",
+      "group": "existential_crisis",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "existential_crisis_03.png",
+      "group": "existential_crisis",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "existential_crisis_04.png",
+      "group": "existential_crisis",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "existential_crisis_05.png",
+      "group": "existential_crisis",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "existential_crisis_06.png",
+      "group": "existential_crisis",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "protein_shake_tears_01.png",
+      "group": "protein_shake_tears",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "protein_shake_tears_02.png",
+      "group": "protein_shake_tears",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "protein_shake_tears_03.png",
+      "group": "protein_shake_tears",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "protein_shake_tears_04.png",
+      "group": "protein_shake_tears",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "protein_shake_tears_05.png",
+      "group": "protein_shake_tears",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "protein_shake_tears_06.png",
+      "group": "protein_shake_tears",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "board_meeting_01.png",
+      "group": "board_meeting",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "board_meeting_02.png",
+      "group": "board_meeting",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "board_meeting_03.png",
+      "group": "board_meeting",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "board_meeting_04.png",
+      "group": "board_meeting",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "board_meeting_05.png",
+      "group": "board_meeting",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "board_meeting_06.png",
+      "group": "board_meeting",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "formal_complaint_01.png",
+      "group": "formal_complaint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "formal_complaint_02.png",
+      "group": "formal_complaint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "formal_complaint_03.png",
+      "group": "formal_complaint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "formal_complaint_04.png",
+      "group": "formal_complaint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "formal_complaint_05.png",
+      "group": "formal_complaint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "formal_complaint_06.png",
+      "group": "formal_complaint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "therapy_session_01.png",
+      "group": "therapy_session",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "therapy_session_02.png",
+      "group": "therapy_session",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "therapy_session_03.png",
+      "group": "therapy_session",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "therapy_session_04.png",
+      "group": "therapy_session",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "therapy_session_05.png",
+      "group": "therapy_session",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "therapy_session_06.png",
+      "group": "therapy_session",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "abyss_01.png",
+      "group": "abyss",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "abyss_02.png",
+      "group": "abyss",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "abyss_03.png",
+      "group": "abyss",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "abyss_04.png",
+      "group": "abyss",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "abyss_05.png",
+      "group": "abyss",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "abyss_06.png",
+      "group": "abyss",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "dramatic_faint_01.png",
+      "group": "dramatic_faint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "dramatic_faint_02.png",
+      "group": "dramatic_faint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "dramatic_faint_03.png",
+      "group": "dramatic_faint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "dramatic_faint_04.png",
+      "group": "dramatic_faint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "dramatic_faint_05.png",
+      "group": "dramatic_faint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "dramatic_faint_06.png",
+      "group": "dramatic_faint",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "new_owner_01.png",
+      "group": "new_owner",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "new_owner_02.png",
+      "group": "new_owner",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "new_owner_03.png",
+      "group": "new_owner",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "new_owner_04.png",
+      "group": "new_owner",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "new_owner_05.png",
+      "group": "new_owner",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "new_owner_06.png",
+      "group": "new_owner",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "shredding_stats_01.png",
+      "group": "shredding_stats",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "shredding_stats_02.png",
+      "group": "shredding_stats",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "shredding_stats_03.png",
+      "group": "shredding_stats",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "shredding_stats_04.png",
+      "group": "shredding_stats",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "shredding_stats_05.png",
+      "group": "shredding_stats",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "shredding_stats_06.png",
+      "group": "shredding_stats",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laughter_01.png",
+      "group": "laughter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laughter_02.png",
+      "group": "laughter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laughter_03.png",
+      "group": "laughter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laughter_04.png",
+      "group": "laughter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laughter_05.png",
+      "group": "laughter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laughter_06.png",
+      "group": "laughter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "reluctant_pride_01.png",
+      "group": "reluctant_pride",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "reluctant_pride_02.png",
+      "group": "reluctant_pride",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "reluctant_pride_03.png",
+      "group": "reluctant_pride",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "reluctant_pride_04.png",
+      "group": "reluctant_pride",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "reluctant_pride_05.png",
+      "group": "reluctant_pride",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "reluctant_pride_06.png",
+      "group": "reluctant_pride",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_01.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_02.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_03.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_04.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_05.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_06.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_07.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_08.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_09.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_10.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "emotion_icon_11.png",
+      "group": "emotion_icon",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_01.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_02.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_03.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_04.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_05.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_06.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_07.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effect_08.png",
+      "group": "effect",
+      "width": 64,
+      "height": 48
+    }
+  ],
+  "palette": [
+    "#1D2A17",
+    "#A3B98A"
+  ],
+  "status": "prototype atlas extractions"
+}

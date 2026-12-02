@@ -1,0 +1,611 @@
+{
+  "batch": 7,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "id": "christmas_01",
+      "file": "christmas/christmas_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "christmas"
+    },
+    {
+      "id": "christmas_02",
+      "file": "christmas/christmas_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "christmas"
+    },
+    {
+      "id": "christmas_03",
+      "file": "christmas/christmas_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "christmas"
+    },
+    {
+      "id": "christmas_04",
+      "file": "christmas/christmas_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "christmas"
+    },
+    {
+      "id": "christmas_05",
+      "file": "christmas/christmas_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "christmas"
+    },
+    {
+      "id": "christmas_06",
+      "file": "christmas/christmas_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "christmas"
+    },
+    {
+      "id": "halloween_01",
+      "file": "halloween/halloween_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "halloween"
+    },
+    {
+      "id": "halloween_02",
+      "file": "halloween/halloween_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "halloween"
+    },
+    {
+      "id": "halloween_03",
+      "file": "halloween/halloween_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "halloween"
+    },
+    {
+      "id": "halloween_04",
+      "file": "halloween/halloween_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "halloween"
+    },
+    {
+      "id": "halloween_05",
+      "file": "halloween/halloween_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "halloween"
+    },
+    {
+      "id": "halloween_06",
+      "file": "halloween/halloween_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "halloween"
+    },
+    {
+      "id": "summer_01",
+      "file": "summer/summer_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "summer"
+    },
+    {
+      "id": "summer_02",
+      "file": "summer/summer_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "summer"
+    },
+    {
+      "id": "summer_03",
+      "file": "summer/summer_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "summer"
+    },
+    {
+      "id": "summer_04",
+      "file": "summer/summer_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "summer"
+    },
+    {
+      "id": "summer_05",
+      "file": "summer/summer_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "summer"
+    },
+    {
+      "id": "summer_06",
+      "file": "summer/summer_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "summer"
+    },
+    {
+      "id": "new_year_01",
+      "file": "new_year/new_year_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "new_year"
+    },
+    {
+      "id": "new_year_02",
+      "file": "new_year/new_year_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "new_year"
+    },
+    {
+      "id": "new_year_03",
+      "file": "new_year/new_year_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "new_year"
+    },
+    {
+      "id": "new_year_04",
+      "file": "new_year/new_year_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "new_year"
+    },
+    {
+      "id": "new_year_05",
+      "file": "new_year/new_year_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "new_year"
+    },
+    {
+      "id": "new_year_06",
+      "file": "new_year/new_year_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "new_year"
+    },
+    {
+      "id": "birthday_01",
+      "file": "birthday/birthday_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "birthday"
+    },
+    {
+      "id": "birthday_02",
+      "file": "birthday/birthday_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "birthday"
+    },
+    {
+      "id": "birthday_03",
+      "file": "birthday/birthday_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "birthday"
+    },
+    {
+      "id": "birthday_04",
+      "file": "birthday/birthday_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "birthday"
+    },
+    {
+      "id": "birthday_05",
+      "file": "birthday/birthday_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "birthday"
+    },
+    {
+      "id": "birthday_06",
+      "file": "birthday/birthday_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "birthday"
+    },
+    {
+      "id": "vacation_01",
+      "file": "vacation/vacation_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "vacation"
+    },
+    {
+      "id": "vacation_02",
+      "file": "vacation/vacation_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "vacation"
+    },
+    {
+      "id": "vacation_03",
+      "file": "vacation/vacation_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "vacation"
+    },
+    {
+      "id": "vacation_04",
+      "file": "vacation/vacation_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "vacation"
+    },
+    {
+      "id": "vacation_05",
+      "file": "vacation/vacation_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "vacation"
+    },
+    {
+      "id": "vacation_06",
+      "file": "vacation/vacation_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "vacation"
+    },
+    {
+      "id": "rainy_day_01",
+      "file": "rainy_day/rainy_day_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "rainy_day"
+    },
+    {
+      "id": "rainy_day_02",
+      "file": "rainy_day/rainy_day_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "rainy_day"
+    },
+    {
+      "id": "rainy_day_03",
+      "file": "rainy_day/rainy_day_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "rainy_day"
+    },
+    {
+      "id": "rainy_day_04",
+      "file": "rainy_day/rainy_day_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "rainy_day"
+    },
+    {
+      "id": "rainy_day_05",
+      "file": "rainy_day/rainy_day_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "rainy_day"
+    },
+    {
+      "id": "rainy_day_06",
+      "file": "rainy_day/rainy_day_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "rainy_day"
+    },
+    {
+      "id": "winter_01",
+      "file": "winter/winter_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "winter"
+    },
+    {
+      "id": "winter_02",
+      "file": "winter/winter_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "winter"
+    },
+    {
+      "id": "winter_03",
+      "file": "winter/winter_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "winter"
+    },
+    {
+      "id": "winter_04",
+      "file": "winter/winter_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "winter"
+    },
+    {
+      "id": "winter_05",
+      "file": "winter/winter_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "winter"
+    },
+    {
+      "id": "winter_06",
+      "file": "winter/winter_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "winter"
+    },
+    {
+      "id": "spring_01",
+      "file": "spring/spring_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "spring"
+    },
+    {
+      "id": "spring_02",
+      "file": "spring/spring_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "spring"
+    },
+    {
+      "id": "spring_03",
+      "file": "spring/spring_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "spring"
+    },
+    {
+      "id": "spring_04",
+      "file": "spring/spring_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "spring"
+    },
+    {
+      "id": "spring_05",
+      "file": "spring/spring_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "spring"
+    },
+    {
+      "id": "spring_06",
+      "file": "spring/spring_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "spring"
+    },
+    {
+      "id": "autumn_01",
+      "file": "autumn/autumn_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "autumn"
+    },
+    {
+      "id": "autumn_02",
+      "file": "autumn/autumn_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "autumn"
+    },
+    {
+      "id": "autumn_03",
+      "file": "autumn/autumn_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "autumn"
+    },
+    {
+      "id": "autumn_04",
+      "file": "autumn/autumn_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "autumn"
+    },
+    {
+      "id": "autumn_05",
+      "file": "autumn/autumn_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "autumn"
+    },
+    {
+      "id": "autumn_06",
+      "file": "autumn/autumn_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "autumn"
+    },
+    {
+      "id": "special_event_01",
+      "file": "special_event/special_event_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_02",
+      "file": "special_event/special_event_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_03",
+      "file": "special_event/special_event_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_04",
+      "file": "special_event/special_event_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_05",
+      "file": "special_event/special_event_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_06",
+      "file": "special_event/special_event_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_07",
+      "file": "special_event/special_event_07.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "special_event_08",
+      "file": "special_event/special_event_08.png",
+      "width": 64,
+      "height": 48,
+      "group": "special_event"
+    },
+    {
+      "id": "seasonal_icon_01",
+      "file": "seasonal_icon/seasonal_icon_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_02",
+      "file": "seasonal_icon/seasonal_icon_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_03",
+      "file": "seasonal_icon/seasonal_icon_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_04",
+      "file": "seasonal_icon/seasonal_icon_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_05",
+      "file": "seasonal_icon/seasonal_icon_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_06",
+      "file": "seasonal_icon/seasonal_icon_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_07",
+      "file": "seasonal_icon/seasonal_icon_07.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_08",
+      "file": "seasonal_icon/seasonal_icon_08.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_09",
+      "file": "seasonal_icon/seasonal_icon_09.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_10",
+      "file": "seasonal_icon/seasonal_icon_10.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_11",
+      "file": "seasonal_icon/seasonal_icon_11.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "seasonal_icon_12",
+      "file": "seasonal_icon/seasonal_icon_12.png",
+      "width": 64,
+      "height": 48,
+      "group": "seasonal_icon"
+    },
+    {
+      "id": "status_effect_01",
+      "file": "status_effect/status_effect_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "status_effect"
+    },
+    {
+      "id": "status_effect_02",
+      "file": "status_effect/status_effect_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "status_effect"
+    },
+    {
+      "id": "status_effect_03",
+      "file": "status_effect/status_effect_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "status_effect"
+    },
+    {
+      "id": "status_effect_04",
+      "file": "status_effect/status_effect_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "status_effect"
+    },
+    {
+      "id": "status_effect_05",
+      "file": "status_effect/status_effect_05.png",
+      "width": 64,
+      "height": 48,
+      "group": "status_effect"
+    },
+    {
+      "id": "status_effect_06",
+      "file": "status_effect/status_effect_06.png",
+      "width": 64,
+      "height": 48,
+      "group": "status_effect"
+    }
+  ]
+}

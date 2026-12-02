@@ -1,0 +1,561 @@
+{
+  "batch": 12,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "path": "bedroom/bedroom_01.png",
+      "group": "bedroom",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "bedroom/bedroom_02.png",
+      "group": "bedroom",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "bedroom/bedroom_03.png",
+      "group": "bedroom",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "bedroom/bedroom_04.png",
+      "group": "bedroom",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "bedroom/bedroom_05.png",
+      "group": "bedroom",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "bedroom/bedroom_06.png",
+      "group": "bedroom",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "office/office_01.png",
+      "group": "office",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "office/office_02.png",
+      "group": "office",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "office/office_03.png",
+      "group": "office",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "office/office_04.png",
+      "group": "office",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "office/office_05.png",
+      "group": "office",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "office/office_06.png",
+      "group": "office",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "gym/gym_01.png",
+      "group": "gym",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "gym/gym_02.png",
+      "group": "gym",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "gym/gym_03.png",
+      "group": "gym",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "gym/gym_04.png",
+      "group": "gym",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "gym/gym_05.png",
+      "group": "gym",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "gym/gym_06.png",
+      "group": "gym",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "beach/beach_01.png",
+      "group": "beach",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "beach/beach_02.png",
+      "group": "beach",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "beach/beach_03.png",
+      "group": "beach",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "beach/beach_04.png",
+      "group": "beach",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "beach/beach_05.png",
+      "group": "beach",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "beach/beach_06.png",
+      "group": "beach",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "penthouse/penthouse_01.png",
+      "group": "penthouse",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "penthouse/penthouse_02.png",
+      "group": "penthouse",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "penthouse/penthouse_03.png",
+      "group": "penthouse",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "penthouse/penthouse_04.png",
+      "group": "penthouse",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "penthouse/penthouse_05.png",
+      "group": "penthouse",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "penthouse/penthouse_06.png",
+      "group": "penthouse",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "sidewalk/sidewalk_01.png",
+      "group": "sidewalk",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "sidewalk/sidewalk_02.png",
+      "group": "sidewalk",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "sidewalk/sidewalk_03.png",
+      "group": "sidewalk",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "sidewalk/sidewalk_04.png",
+      "group": "sidewalk",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "sidewalk/sidewalk_05.png",
+      "group": "sidewalk",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "sidewalk/sidewalk_06.png",
+      "group": "sidewalk",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "throne_room/throne_room_01.png",
+      "group": "throne_room",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "throne_room/throne_room_02.png",
+      "group": "throne_room",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "throne_room/throne_room_03.png",
+      "group": "throne_room",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "throne_room/throne_room_04.png",
+      "group": "throne_room",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "throne_room/throne_room_05.png",
+      "group": "throne_room",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "throne_room/throne_room_06.png",
+      "group": "throne_room",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "greek_temple/greek_temple_01.png",
+      "group": "greek_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "greek_temple/greek_temple_02.png",
+      "group": "greek_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "greek_temple/greek_temple_03.png",
+      "group": "greek_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "greek_temple/greek_temple_04.png",
+      "group": "greek_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "greek_temple/greek_temple_05.png",
+      "group": "greek_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "greek_temple/greek_temple_06.png",
+      "group": "greek_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "mountain/mountain_01.png",
+      "group": "mountain",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "mountain/mountain_02.png",
+      "group": "mountain",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "mountain/mountain_03.png",
+      "group": "mountain",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "mountain/mountain_04.png",
+      "group": "mountain",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "mountain/mountain_05.png",
+      "group": "mountain",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "mountain/mountain_06.png",
+      "group": "mountain",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "nightclub/nightclub_01.png",
+      "group": "nightclub",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "nightclub/nightclub_02.png",
+      "group": "nightclub",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "nightclub/nightclub_03.png",
+      "group": "nightclub",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "nightclub/nightclub_04.png",
+      "group": "nightclub",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "nightclub/nightclub_05.png",
+      "group": "nightclub",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "nightclub/nightclub_06.png",
+      "group": "nightclub",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "retirement/retirement_01.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "retirement/retirement_02.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "retirement/retirement_03.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "retirement/retirement_04.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "retirement/retirement_05.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "retirement/retirement_06.png",
+      "group": "retirement",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "interdimensional/interdimensional_01.png",
+      "group": "interdimensional",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "interdimensional/interdimensional_02.png",
+      "group": "interdimensional",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "interdimensional/interdimensional_03.png",
+      "group": "interdimensional",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "interdimensional/interdimensional_04.png",
+      "group": "interdimensional",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "interdimensional/interdimensional_05.png",
+      "group": "interdimensional",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "interdimensional/interdimensional_06.png",
+      "group": "interdimensional",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "time/sunrise.png",
+      "group": "time",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "time/day.png",
+      "group": "time",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "time/partly_cloudy.png",
+      "group": "time",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "time/sunset.png",
+      "group": "time",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "time/night.png",
+      "group": "time",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "time/late_night.png",
+      "group": "time",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/cloudy.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/rain.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/storm.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/snow.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/wind.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/temperature.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/shades.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "weather/calendar.png",
+      "group": "weather",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "location/home.png",
+      "group": "location",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "location/gym.png",
+      "group": "location",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "location/beach.png",
+      "group": "location",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "location/city.png",
+      "group": "location",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "location/mountain.png",
+      "group": "location",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "path": "location/temple.png",
+      "group": "location",
+      "width": 64,
+      "height": 48
+    }
+  ]
+}

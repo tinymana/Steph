@@ -1,0 +1,653 @@
+{
+  "batch": 3,
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "file": "expressions/neutral.png",
+      "group": "expressions",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/smirk.png",
+      "group": "expressions",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/grin.png",
+      "group": "expressions",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/laugh.png",
+      "group": "expressions",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/eyebrow.png",
+      "group": "expressions",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/side_eye.png",
+      "group": "expressions",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/skeptical.png",
+      "group": "expressions",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/surprised.png",
+      "group": "expressions",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/disgusted.png",
+      "group": "expressions",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/angry.png",
+      "group": "expressions",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/unimpressed.png",
+      "group": "expressions",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/judging.png",
+      "group": "expressions",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/proud.png",
+      "group": "expressions",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/yell.png",
+      "group": "expressions",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/chad_mode.png",
+      "group": "expressions",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "expressions/wink.png",
+      "group": "expressions",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/off.png",
+      "group": "sunglasses",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/reach.png",
+      "group": "sunglasses",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/grab.png",
+      "group": "sunglasses",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/raise.png",
+      "group": "sunglasses",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/on.png",
+      "group": "sunglasses",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/adjust.png",
+      "group": "sunglasses",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/tilt.png",
+      "group": "sunglasses",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "sunglasses/lock.png",
+      "group": "sunglasses",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "jaw_flex/relax.png",
+      "group": "jaw_flex",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "jaw_flex/tighten.png",
+      "group": "jaw_flex",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "jaw_flex/clench.png",
+      "group": "jaw_flex",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "jaw_flex/flex.png",
+      "group": "jaw_flex",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "jaw_flex/bigger.png",
+      "group": "jaw_flex",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "jaw_flex/max.png",
+      "group": "jaw_flex",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/pull.png",
+      "group": "mirror",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/look.png",
+      "group": "mirror",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/admire.png",
+      "group": "mirror",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/nod.png",
+      "group": "mirror",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/smirk.png",
+      "group": "mirror",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "mirror/put_away.png",
+      "group": "mirror",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laugh/chuckle.png",
+      "group": "laugh",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laugh/smile.png",
+      "group": "laugh",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laugh/grin.png",
+      "group": "laugh",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laugh/laugh.png",
+      "group": "laugh",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laugh/big_laugh.png",
+      "group": "laugh",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "laugh/recover.png",
+      "group": "laugh",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "eye_roll/center.png",
+      "group": "eye_roll",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "eye_roll/up.png",
+      "group": "eye_roll",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "eye_roll/roll.png",
+      "group": "eye_roll",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "eye_roll/settle.png",
+      "group": "eye_roll",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "head_shake/center.png",
+      "group": "head_shake",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "head_shake/turn_left.png",
+      "group": "head_shake",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "head_shake/turn_right.png",
+      "group": "head_shake",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "head_shake/settle.png",
+      "group": "head_shake",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "hydrate/grab.png",
+      "group": "hydrate",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "hydrate/lift.png",
+      "group": "hydrate",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "hydrate/drink_1.png",
+      "group": "hydrate",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "hydrate/drink_2.png",
+      "group": "hydrate",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "hydrate/swallow.png",
+      "group": "hydrate",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "hydrate/satisfied.png",
+      "group": "hydrate",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "towel/grab.png",
+      "group": "towel",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "towel/wipe.png",
+      "group": "towel",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "towel/wipe_2.png",
+      "group": "towel",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "towel/toss.png",
+      "group": "towel",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "rest/lay_back.png",
+      "group": "rest",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "rest/relax.png",
+      "group": "rest",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "rest/eyes_close.png",
+      "group": "rest",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "rest/zzz_1.png",
+      "group": "rest",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "rest/zzz_2.png",
+      "group": "rest",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "rest/wake_up.png",
+      "group": "rest",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "victory/ready.png",
+      "group": "victory",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "victory/clench.png",
+      "group": "victory",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "victory/pump_1.png",
+      "group": "victory",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "victory/pump_2.png",
+      "group": "victory",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "victory/arms_up.png",
+      "group": "victory",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "victory/hold.png",
+      "group": "victory",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "callout/think.png",
+      "group": "callout",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "callout/realize.png",
+      "group": "callout",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "callout/point.png",
+      "group": "callout",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "callout/you.png",
+      "group": "callout",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/base.png",
+      "group": "transformation",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/5k.png",
+      "group": "transformation",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/10k.png",
+      "group": "transformation",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/15k.png",
+      "group": "transformation",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/20k.png",
+      "group": "transformation",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/god_1.png",
+      "group": "transformation",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/god_2.png",
+      "group": "transformation",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "transformation/ascended.png",
+      "group": "transformation",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/idea.png",
+      "group": "effects",
+      "frame": 0,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/alert.png",
+      "group": "effects",
+      "frame": 1,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/confetti.png",
+      "group": "effects",
+      "frame": 2,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/heart.png",
+      "group": "effects",
+      "frame": 3,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/fire.png",
+      "group": "effects",
+      "frame": 4,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/sparkle.png",
+      "group": "effects",
+      "frame": 5,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/streak.png",
+      "group": "effects",
+      "frame": 6,
+      "width": 64,
+      "height": 48
+    },
+    {
+      "file": "effects/level_up.png",
+      "group": "effects",
+      "frame": 7,
+      "width": 64,
+      "height": 48
+    }
+  ]
+}

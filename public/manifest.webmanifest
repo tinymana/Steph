@@ -1,0 +1,10 @@
+{
+  "name": "STEPHON",
+  "short_name": "STEPHON",
+  "description": "10,000 steps? Cute.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120d1c",
+  "theme_color": "#120d1c"
+}

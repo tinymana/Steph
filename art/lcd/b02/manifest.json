@@ -1,0 +1,303 @@
+{
+  "palette": [
+    "#A3B98A",
+    "#1D2A17"
+  ],
+  "assets": [
+    {
+      "file": "moods/disgusted.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/angry.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/unimpressed.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/skeptical.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/amused.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/smug.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/superior.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "moods/ascended_chad.png",
+      "width": 64,
+      "height": 48,
+      "group": "moods"
+    },
+    {
+      "file": "reactions/wink.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/surprised.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/confused.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/thinking.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/idea.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/pride.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/disappointed.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/facepalm.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/sigh.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/deadpan.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/laughing.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "reactions/applause.png",
+      "width": 64,
+      "height": 48,
+      "group": "reactions"
+    },
+    {
+      "file": "idle/breathe_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/breathe_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/breathe_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/breathe_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/smirk_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/smirk_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/smirk_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/smirk_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/eye_roll_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/eye_roll_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/eye_roll_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/eye_roll_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/look_away_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/look_away_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/look_away_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/look_away_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/head_shake_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/head_shake_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/head_shake_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/head_shake_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/jaw_flex_01.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/jaw_flex_02.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/jaw_flex_03.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "idle/jaw_flex_04.png",
+      "width": 64,
+      "height": 48,
+      "group": "idle"
+    },
+    {
+      "file": "milestones/base.png",
+      "width": 64,
+      "height": 48,
+      "group": "milestones"
+    },
+    {
+      "file": "milestones/5k.png",
+      "width": 64,
+      "height": 48,
+      "group": "milestones"
+    },
+    {
+      "file": "milestones/10k.png",
+      "width": 64,
+      "height": 48,
+      "group": "milestones"
+    },
+    {
+      "file": "milestones/15k.png",
+      "width": 64,
+      "height": 48,
+      "group": "milestones"
+    },
+    {
+      "file": "milestones/20k.png",
+      "width": 64,
+      "height": 48,
+      "group": "milestones"
+    }
+  ],
+  "status": "prototype crops; animation continuity unverified"
+}

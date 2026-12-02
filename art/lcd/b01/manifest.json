@@ -1,0 +1,1142 @@
+[
+  {
+    "path": "moods/disgusted.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      23,
+      225,
+      109,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/angry.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      123,
+      225,
+      209,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/unimpressed.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      222,
+      225,
+      308,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/skeptical.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      321,
+      225,
+      407,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/amused.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      418,
+      225,
+      504,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/smug.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      515,
+      225,
+      601,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/superior.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      612,
+      225,
+      698,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "moods/ascended_chad.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      710,
+      225,
+      796,
+      318
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/breathe_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      18,
+      418,
+      81,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/breathe_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      81,
+      418,
+      144,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/breathe_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      144,
+      418,
+      207,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/look_away_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      222,
+      418,
+      285,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/look_away_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      285,
+      418,
+      348,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/look_away_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      348,
+      418,
+      411,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/eye_roll_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      426,
+      418,
+      489,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/eye_roll_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      489,
+      418,
+      552,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/eye_roll_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      552,
+      418,
+      615,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/smirk_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      629,
+      418,
+      692,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/smirk_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      692,
+      418,
+      755,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/smirk_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      755,
+      418,
+      818,
+      477
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/head_shake_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      18,
+      512,
+      81,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/head_shake_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      81,
+      512,
+      144,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/head_shake_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      144,
+      512,
+      207,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/jaw_flex_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      222,
+      512,
+      285,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/jaw_flex_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      285,
+      512,
+      348,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/jaw_flex_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      348,
+      512,
+      411,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/laugh_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      426,
+      512,
+      489,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/laugh_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      489,
+      512,
+      552,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/laugh_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      552,
+      512,
+      615,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/sunglasses_on_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      629,
+      512,
+      692,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/sunglasses_on_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      692,
+      512,
+      755,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "idle/sunglasses_on_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      755,
+      512,
+      818,
+      571
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/walk_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      18,
+      653,
+      57,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/walk_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      57,
+      653,
+      96,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/walk_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      96,
+      653,
+      135,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/walk_04.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      135,
+      653,
+      174,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/run_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      190,
+      653,
+      226,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/run_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      226,
+      653,
+      262,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/run_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      262,
+      653,
+      298,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/run_04.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      298,
+      653,
+      334,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/run_05.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      334,
+      653,
+      370,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/flex_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      376,
+      653,
+      421,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/flex_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      421,
+      653,
+      466,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/flex_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      466,
+      653,
+      511,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/drink_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      528,
+      653,
+      570,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/drink_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      570,
+      653,
+      612,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/drink_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      612,
+      653,
+      654,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/towel_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      692,
+      653,
+      731,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/towel_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      731,
+      653,
+      770,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "actions/towel_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      770,
+      653,
+      809,
+      703
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/pushups_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      18,
+      773,
+      60,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/pushups_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      60,
+      773,
+      102,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/pushups_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      102,
+      773,
+      144,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/situps_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      184,
+      773,
+      223,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/situps_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      223,
+      773,
+      262,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/situps_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      262,
+      773,
+      301,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/weights_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      342,
+      773,
+      386,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/weights_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      386,
+      773,
+      430,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/weights_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      430,
+      773,
+      474,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/victory_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      507,
+      773,
+      550,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/victory_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      550,
+      773,
+      593,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/victory_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      593,
+      773,
+      636,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/rest_01.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      665,
+      773,
+      713,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/rest_02.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      713,
+      773,
+      761,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "exercise/rest_03.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      761,
+      773,
+      809,
+      819
+    ],
+    "lcd": true
+  },
+  {
+    "path": "milestones/base.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      24,
+      872,
+      159,
+      982
+    ],
+    "lcd": true
+  },
+  {
+    "path": "milestones/5k.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      190,
+      872,
+      325,
+      982
+    ],
+    "lcd": true
+  },
+  {
+    "path": "milestones/10k.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      350,
+      872,
+      485,
+      982
+    ],
+    "lcd": true
+  },
+  {
+    "path": "milestones/15k.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      514,
+      872,
+      649,
+      982
+    ],
+    "lcd": true
+  },
+  {
+    "path": "milestones/20k.png",
+    "width": 64,
+    "height": 48,
+    "source_box": [
+      678,
+      872,
+      813,
+      982
+    ],
+    "lcd": true
+  },
+  {
+    "path": "shell_concepts/yellow.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1129,
+      80,
+      1225,
+      193
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/purple.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1228,
+      80,
+      1324,
+      193
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/green.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1327,
+      80,
+      1423,
+      193
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/black.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1426,
+      80,
+      1522,
+      193
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/chrome.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1129,
+      207,
+      1225,
+      320
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/orange.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1228,
+      207,
+      1324,
+      320
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/sports.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1327,
+      207,
+      1423,
+      320
+    ],
+    "lcd": false
+  },
+  {
+    "path": "shell_concepts/gold.png",
+    "width": 96,
+    "height": 113,
+    "source_box": [
+      1426,
+      207,
+      1522,
+      320
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/couch_commander.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      409,
+      1518,
+      444
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/casual_civilian.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      447,
+      1518,
+      482
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/sidewalk_apprentice.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      485,
+      1518,
+      520
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/certified_walker.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      523,
+      1518,
+      558
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/alpha_walker.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      561,
+      1518,
+      596
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/sigma_walker.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      599,
+      1518,
+      634
+    ],
+    "lcd": false
+  },
+  {
+    "path": "rank_concepts/supreme_chad.png",
+    "width": 271,
+    "height": 35,
+    "source_box": [
+      1247,
+      637,
+      1518,
+      672
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/steps.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      847,
+      621,
+      911,
+      682
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/10k.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      924,
+      621,
+      988,
+      682
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/million.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      1001,
+      621,
+      1065,
+      682
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/mountain.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      1078,
+      621,
+      1142,
+      682
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/calendar.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      1155,
+      621,
+      1219,
+      682
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/shield.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      847,
+      691,
+      911,
+      752
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/crown.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      924,
+      691,
+      988,
+      752
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/weights.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      1001,
+      691,
+      1065,
+      752
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/trophy.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      1078,
+      691,
+      1142,
+      752
+    ],
+    "lcd": false
+  },
+  {
+    "path": "achievement_concepts/laurel.png",
+    "width": 64,
+    "height": 61,
+    "source_box": [
+      1155,
+      691,
+      1219,
+      752
+    ],
+    "lcd": false
+  }
+]
