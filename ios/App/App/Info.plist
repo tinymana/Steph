@@ -81,6 +81,8 @@
 	<false/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>STEPHON never writes anything to Health. It only reads your step count; this permission text is required because the HealthKit capability is enabled.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Stephon reads your daily step count to judge you, track your stats and rank you against friends. He never sees anything else in Health.</string>
 </dict>
