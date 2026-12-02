@@ -38,6 +38,13 @@ describe('cosmetic unlocks', () => {
     expect(shellUnlocked('egg_hunt', p({ '2027-03-28': 1500 }))).toBe(true);
     expect(shellUnlocked('trick_or_treadmill', p({ '2026-10-31': 999 }))).toBe(false);
   });
+  it('Self Portrait needs every year-round case', () => {
+    const s: Record<string, number> = {};
+    for (let i = 0; i < 100; i++) s[addDays('2026-01-01', i)] = 25_000;
+    expect(shellUnlocked('self_portrait', p(s))).toBe(true); // 2.5M lifetime, 100-day streak, 25K days
+    delete s['2026-01-15'];
+    expect(shellUnlocked('self_portrait', p({ '2026-11-01': 25_000 }))).toBe(false);
+  });
   it('Virtual Pet needs him to have stormed off', () => {
     const vp = START_SCREENS.find((s) => s.id === 'virtual_pet')!;
     expect(vp.unlocked(p({}))).toBe(false);

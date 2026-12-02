@@ -1,3 +1,4 @@
+import { easter, isThanksgiving } from './unlocks';
 import { addDays } from './dates';
 import type { LocalDate, StepHistory } from './types';
 
@@ -37,19 +38,25 @@ export function isComeback(steps: StepHistory, today: LocalDate) {
   return (steps[today] ?? 0) >= 5000 && [1, 2].every((i) => (steps[addDays(today, -i)] ?? 0) < 2500);
 }
 
-export type GreetPart = 'holiday' | 'weekday' | 'morning' | 'lunch' | 'evening';
+export type GreetPart = 'holiday' | 'weekday' | 'morning' | 'lunch' | 'evening' | 'night' | 'early' | 'season';
 export interface Greeting { part: GreetPart; event: 'moment' | 'morning'; key?: string }
 
 /** What to greet with on this open, skipping parts already greeted today. Local calendar only. */
 export function greetingFor(now: Date, done: readonly GreetPart[]): Greeting | null {
   const m = now.getMonth() + 1, day = now.getDate(), dow = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
-  const holiday = m === 12 && (day === 24 || day === 25) ? 'xmas' : m === 1 && day === 1 ? 'newyear' : m === 10 && day === 31 ? 'halloween' : m === 2 && day === 14 ? 'valentine' : null;
+  const iso = `${now.getFullYear()}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const holiday = m === 12 && (day === 24 || day === 25) ? 'xmas' : m === 12 && day === 31 ? 'nye' : m === 1 && day === 1 ? 'newyear'
+    : m === 10 && day === 31 ? 'halloween' : m === 2 && day === 14 ? 'valentine' : isThanksgiving(iso) ? 'thanksgiving'
+    : iso.slice(5) === easter(now.getFullYear()) ? 'easter' : null;
   if (holiday && !done.includes('holiday')) return { part: 'holiday', event: 'moment', key: holiday };
+  if ((h >= 23 || h < 4) && !done.includes('night')) return { part: 'night', event: 'moment', key: 'lateNight' };
+  if (h >= 4 && h < 6 && !done.includes('early')) return { part: 'early', event: 'moment', key: 'earlyBird' };
   const weekday = dow === 1 ? 'monday' : dow === 5 ? 'friday' : dow === 0 ? 'sunday' : null;
   if (weekday && !done.includes('weekday') && h >= 5 && h < 21) return { part: 'weekday', event: 'moment', key: weekday };
   if (h >= 5 && h < 11 && !done.includes('morning')) return { part: 'morning', event: 'morning' };
   if (h >= 11.5 && h < 14 && !done.includes('lunch')) return { part: 'lunch', event: 'moment', key: 'lunch' };
   if (h >= 17 && h < 21 && !done.includes('evening')) return { part: 'evening', event: 'moment', key: 'evening' };
+  if (m === 12 && h >= 6 && h < 23 && !done.includes('season')) return { part: 'season', event: 'moment', key: 'december' };
   return null;
 }
 

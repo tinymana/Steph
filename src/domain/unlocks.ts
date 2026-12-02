@@ -71,7 +71,13 @@ export const SHELL_UNLOCKS: Record<string, { how: string; unlocked: (p: Progress
   neon_swirl: { how: 'Hit your goal 14 days in a row.', unlocked: (p) => bestGoalStreak(p) >= 14 },
   holographic: { how: 'Walk 500,000 steps total.', unlocked: (p) => lifetime(p) >= 500_000 },
   rainbow_jelly: { how: 'Walk 20,000 steps in one day.', unlocked: (p) => bestDay(p) >= 20_000 },
+  aloha_shirt: { how: 'Hit your goal on 10 weekend days.', unlocked: (p) => Object.entries(p.steps).filter(([d, v]) => v >= p.goal && [0, 6].includes(new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).getDay())).length >= 10 },
+  tropic_tapes: { how: 'Hit your goal on 50 different days.', unlocked: (p) => goalDays(p) >= 50 },
+  synthwave_sunset: { how: 'Walk 20,000 steps in a day, on 10 different days.', unlocked: (p) => Object.values(p.steps).filter((v) => v >= 20_000).length >= 10 },
   gold_championship: { how: 'Walk 1,000,000 steps total.', unlocked: (p) => lifetime(p) >= 1_000_000 },
+  starry_stroll: { how: 'Hit your goal 30 days in a row.', unlocked: (p) => bestGoalStreak(p) >= 30 },
+  // The final boss: his own face, everywhere. Earn every other year-round case first.
+  self_portrait: { how: 'Earn every other year-round case.', unlocked: (p) => YEAR_ROUND.every((id) => SHELL_UNLOCKS[id].unlocked(p)) },
   frostbite: { how: 'Seasonal: hit your goal on a day in December or January.', unlocked: (p) => onDate(p, (md) => md.startsWith('12-') || md.startsWith('01-'), p.goal) },
   egg_hunt: { how: 'Seasonal: walk 1,000 steps on Easter Sunday.', unlocked: (p) => onDay(p, (d) => d.slice(5) === easter(Number(d.slice(0, 4))), 1_000) },
   trick_or_treadmill: { how: 'Seasonal: walk 1,000 steps on Halloween.', unlocked: (p) => onDate(p, (md) => md === '10-31', 1_000) },
@@ -79,6 +85,9 @@ export const SHELL_UNLOCKS: Record<string, { how: string; unlocked: (p: Progress
   shades_of_christmas: { how: 'Seasonal: log steps on 7 different days in December.', unlocked: (p) => Object.entries(p.steps).filter(([d, v]) => v > 0 && d.slice(5, 7) === '12').length >= 7 },
   peppermint: { how: 'Seasonal: walk 1,000 steps on Christmas Day.', unlocked: (p) => onDate(p, (md) => md === '12-25', 1_000) },
 };
+
+const SEASONAL = new Set(['egg_hunt', 'trick_or_treadmill', 'turkey_trot', 'frostbite', 'shades_of_christmas', 'peppermint', 'self_portrait']);
+const YEAR_ROUND = Object.keys(SHELL_UNLOCKS).filter((id) => !SEASONAL.has(id));
 
 export function shellUnlocked(id: string, p: Progress) {
   return SHELL_UNLOCKS[id]?.unlocked(p) ?? true;

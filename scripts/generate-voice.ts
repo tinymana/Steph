@@ -6,7 +6,7 @@
  * Options (env):
  *   ELEVEN_MODEL   eleven_v4 (default) | eleven_v3 | eleven_multilingual_v2 | eleven_flash_v2_5
  *   ONLY           only ids starting with this, e.g. ONLY=any.shush   (great for a test run)
- *   PACK           1 or 2: only that voice pack (PACK=2 = the 210 new lines)
+ *   PACK           1, 2 or 3: only that voice pack (PACK=3 = the newest lines)
  *   LIMIT          stop after N new files, e.g. LIMIT=3
  *   FORCE=1        re-record files that already exist (costs credits again)
  *   DRY=1          print what would be generated and the character cost, call nothing

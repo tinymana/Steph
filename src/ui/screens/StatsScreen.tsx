@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   addDays,
   addMonths,
@@ -41,6 +41,7 @@ function periodTitle(kind: PeriodKind, start: LocalDate, end: LocalDate, isCurre
 }
 
 export function StatsScreen() {
+  useEffect(() => { game.statsVisit(); }, []);
   const { save, today } = useGame();
   const [kind, setKind] = useState<PeriodKind>('week');
   const [anchor, setAnchor] = useState<LocalDate>(today);

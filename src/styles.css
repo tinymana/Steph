@@ -81,8 +81,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------------------------------------------------------------- title */
 .title-screen { position: relative; display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%;
   padding: 0; border: none; overflow: hidden; background: linear-gradient(180deg, #361b74 0%, #2a1650 40%, #1c1530 100%); }
-.title-frame { position: relative; line-height: 0; }
-.title-frame img { width: 100%; max-height: 100dvh; object-fit: contain; display: block;
+.title-frame { position: relative; line-height: 0; align-self: center; aspect-ratio: 9 / 16; width: min(100%, calc(100dvh * 9 / 16)); }
+/* The frame is exactly the art's box, so the START glow (placed in % of the frame) sits on the button at any window shape. */
+.title-frame img { width: 100%; height: 100%; object-fit: cover; display: block;
   -webkit-mask-image: linear-gradient(transparent 0, #000 3%, #000 97%, transparent 100%);
   mask-image: linear-gradient(transparent 0, #000 3%, #000 97%, transparent 100%); }
 .title-start-glow { position: absolute; left: 50%; top: 91.2%; width: 70%; height: 8%; transform: translate(-50%, -50%);

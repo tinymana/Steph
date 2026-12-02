@@ -23,7 +23,8 @@ console.log(`${VOICE_LINES.length} voiceable lines, ${chars} characters (${tagge
 const groups = new Map<string, typeof VOICE_LINES>();
 const NICE: Record<string, string> = { scene: 'Scene', moment: 'Moment' };
 const label = (l: (typeof VOICE_LINES)[number]) =>
-  l.event === 'scene' || l.event === 'moment' ? `Pack 2 · ${NICE[l.event]}: ${l.key}`
+  l.pack === 3 ? (l.id.startsWith('case.') ? 'Pack 3 · Device cases' : `Pack 3 · Moment: ${l.key}`)
+  : l.event === 'scene' || l.event === 'moment' ? `Pack 2 · ${NICE[l.event]}: ${l.key}`
   : l.event === 'grunt' ? 'Pack 2 · Grunts & laughs'
   : l.event === 'thousand' ? 'Pack 2 · Every 1,000 steps'
   : l.event === 'notify' ? 'Pack 2 · Notification sounds'
@@ -75,4 +76,17 @@ const md = [
   ]),
 ].join('\n');
 writeFileSync('docs/VOICE_SCRIPT.md', md);
+
+// ---- docs/ELEVENLABS_PASTE_PACK3.txt: copy-paste blocks, ~2,000 characters each ----
+const p3 = VOICE_LINES.filter((l) => l.pack === 3);
+const blocks: (typeof p3)[] = [[]];
+for (const l of p3) {
+  const cur = blocks[blocks.length - 1];
+  if (cur.reduce((a, x) => a + x.tagged.length + 1, 0) + l.tagged.length > 2000) blocks.push([l]);
+  else cur.push(l);
+}
+writeFileSync('docs/ELEVENLABS_PASTE_PACK3.txt', blocks.map((b, i) =>
+  `===== PACK 3 · BLOCK ${i + 1} of ${blocks.length} (${b.length} lines, ${b.reduce((a, x) => a + x.tagged.length, 0)} characters) =====\n\n${b.map((l) => l.tagged).join('\n')}\n`).join('\n'));
+writeFileSync('docs/ELEVENLABS_PASTE_PACK3.ids.txt', blocks.map((b, i) => `# block ${i + 1}\n${b.map((l) => l.id).join('\n')}`).join('\n') + '\n');
+console.log(`pack 3: ${p3.length} lines in ${blocks.length} blocks, ${p3.reduce((a, l) => a + l.tagged.length, 0)} characters`);
 console.log('wrote docs/VOICE_SCRIPT.md');

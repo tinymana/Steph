@@ -8,7 +8,8 @@ export type ShellId =
   | 'arcade_speckle' | 'checkerboard' | 'confetti_pop' | 'bubblegum_marble' | 'candy_stripe'
   | 'sticker_bomb' | 'cherry_glitter' | 'emerald_glitter' | 'midnight_glitter' | 'neon_swirl'
   | 'holographic' | 'rainbow_jelly' | 'frostbite' | 'peppermint' | 'shades_of_christmas'
-  | 'trick_or_treadmill' | 'turkey_trot' | 'egg_hunt';
+  | 'trick_or_treadmill' | 'turkey_trot' | 'egg_hunt' | 'synthwave_sunset' | 'starry_stroll'
+  | 'tropic_tapes' | 'aloha_shirt' | 'self_portrait';
 
 export type FaceStyle = 'art' | 'classic';
 
@@ -60,6 +61,10 @@ export interface StephonSave {
   /** Voice pack 2 bookkeeping: greetings done today, once-a-week/day moments. */
   greeted?: { day: LocalDate; parts: string[] };
   momentLog?: { beatLastWeek?: string; comeback?: LocalDate };
+  /** Unlocks he has already announced ("shell:<id>", "start:<id>"); unset = not yet initialised. */
+  seenUnlocks?: string[];
+  /** App opens today, for the "you keep opening me" line. */
+  opens?: { day: LocalDate; n: number };
   /** One-way achievements used by cosmetic unlocks. */
   flags?: { stormedOff?: boolean };
 }

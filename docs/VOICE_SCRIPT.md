@@ -1,6 +1,6 @@
 # STEPHON: ElevenLabs voice script
 
-384 lines, 14736 characters (18911 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
+469 lines, 19324 characters (24408 with audio tags). Generated from the dialogue pools by `scripts/export-voice-script.ts`; don't edit by hand.
 
 ## The voice
 
@@ -787,3 +787,173 @@ Paste the **tagged text** into ElevenLabs Text to Speech, download, and save it 
 - `notify.ahem.01` [clears throat] Ahem.
 - `notify.legs.01` [casually] Yo. Legs.
 - `notify.steps.01` [singsong] Ste-eps.
+
+## Pack 3 · Moment: unlock
+
+*You just earned a new case or start screen. Fashion-show excited.*
+
+- `moment.unlock.01` [excited] New case unlocked. Dress me up. I’m a doll. A buff doll.
+- `moment.unlock.02` [excited] You earned something. Go to Style. Make me prettier.
+- `moment.unlock.03` [excited] New look unlocked. Try it on me. Everything fits me.
+- `moment.unlock.04` [excited] New cosmetic. See? Effort pays. In fashion.
+- `moment.unlock.05` [excited] Ooh, something new in the closet. Go look.
+- `moment.unlock.06` [excited] You unlocked a reward. I’d say I’m proud, but we both know I am.
+
+## Pack 3 · Moment: life100k
+
+*Lifetime milestone. Sports-announcer awe, hiding real pride.*
+
+- `moment.life100k.01` [impressed] One hundred thousand lifetime steps. Your shoes have stories now.
+- `moment.life100k.02` [impressed] A hundred thousand total. That’s a lot of steps for someone who sits this much.
+
+## Pack 3 · Moment: life250k
+
+*Lifetime milestone. Sports-announcer awe, hiding real pride.*
+
+- `moment.life250k.01` [impressed] A quarter million steps. I’d shake your hand if I had arms on the outside.
+- `moment.life250k.02` [impressed] Two hundred fifty thousand. You’ve walked further than my patience.
+
+## Pack 3 · Moment: life500k
+
+*Lifetime milestone. Sports-announcer awe, hiding real pride.*
+
+- `moment.life500k.01` [amazed] Half a million steps. That’s not walking anymore. That’s a lifestyle.
+- `moment.life500k.02` [amazed] Five hundred thousand. I’m telling everyone I discovered you.
+
+## Pack 3 · Moment: life1m
+
+*One million lifetime steps. Overcome. Tries to stay cool, fails.*
+
+- `moment.life1m.01` [emotional] One million steps. A million. Somebody get me a towel. For my eyes.
+- `moment.life1m.02` [emotional] Seven digits. I’ve never been prouder of anyone who isn’t me.
+
+## Pack 3 · Moment: life2m
+
+*Two million lifetime steps. Disbelief.*
+
+- `moment.life2m.01` [disbelief] Two million steps. Are you okay? Do you live outside now?
+- `moment.life2m.02` [disbelief] Two million. Statues have been built for less. Mostly mine.
+
+## Pack 3 · Moment: lateNight
+
+*Very late at night. Loud whisper, mock-scandalized.*
+
+- `moment.lateNight.01` [whispering] It’s late. Your steps went to bed hours ago.
+- `moment.lateNight.02` [whispering] Burning the midnight oil? Burn calories instead. Tomorrow.
+- `moment.lateNight.03` [whispering] Checking on me at this hour? I’m flattered. Now sleep.
+- `moment.lateNight.04` [whispering] Nothing good happens after midnight. Except recovery. Go recover.
+
+## Pack 3 · Moment: earlyBird
+
+*Before sunrise. Groggy but impressed.*
+
+- `moment.earlyBird.01` [groggy] Up before the sun? Okay, gym rat. I see you.
+- `moment.earlyBird.02` [groggy] Early start. Dawn steps hit different.
+- `moment.earlyBird.03` [groggy] The sun’s not even up. You’re making it look lazy.
+
+## Pack 3 · Moment: reopen
+
+*You keep opening the app without walking. Dry, patient, unimpressed.*
+
+- `moment.reopen.01` [dryly] You keep opening me. The steps don’t change unless you do.
+- `moment.reopen.02` [dryly] Checking again? I’m the same. You’re the same. Walk.
+- `moment.reopen.03` [dryly] Refreshing doesn’t count as cardio.
+- `moment.reopen.04` [dryly] Every time you open me, I hope. Every time, I’m wrong.
+- `moment.reopen.05` [dryly] Oh, you missed me. Cute. Walk to the fridge and back. Then miss me.
+
+## Pack 3 · Moment: stats
+
+*You opened the stats page. Auditor energy.*
+
+- `moment.stats.01` [knowingly] Looking at the numbers won’t change the numbers.
+- `moment.stats.02` [knowingly] Ah, the stats page. Where hope comes to get audited.
+- `moment.stats.03` [knowingly] Study hard. There will be a test. It’s called tomorrow.
+- `moment.stats.04` [knowingly] Charts. Love a chart. Love it more when it goes up.
+- `moment.stats.05` [knowingly] Reading your stats again? Bold. Brave, even.
+
+## Pack 3 · Moment: goalUp
+
+*You raised your daily goal. Impressed, but making you prove it.*
+
+- `moment.goalUp.01` [intrigued] Raised the goal? Ooh. Writing checks your legs have to cash.
+- `moment.goalUp.02` [intrigued] Higher goal. I like ambition. I like follow-through more.
+- `moment.goalUp.03` [intrigued] Bigger goal. Bigger me. That’s how this works.
+
+## Pack 3 · Moment: goalDown
+
+*You lowered your daily goal. Caught you.*
+
+- `moment.goalDown.01` [suspicious] Lowered the goal? I saw that. I see everything.
+- `moment.goalDown.02` [suspicious] Moving the finish line closer. Classic.
+- `moment.goalDown.03` [suspicious] Smaller goal. That’s fine. Small steps. Smaller steps.
+- `moment.goalDown.04` [suspicious] Lowering the bar? Careful. You’ll trip over it.
+
+## Pack 3 · Moment: thanksgiving
+
+*Thanksgiving. Full, grateful, still coaching.*
+
+- `moment.thanksgiving.01` [warmly] Happy Thanksgiving. I’m thankful for my abs. And you. Mostly my abs.
+- `moment.thanksgiving.02` [warmly] Turkey day. Eat like a king. Then walk like a peasant.
+- `moment.thanksgiving.03` [warmly] Stuffing is not a step count. Walk after dinner.
+
+## Pack 3 · Moment: easter
+
+*Easter. Springy, smug.*
+
+- `moment.easter.01` [cheerful] Happy Easter. The bunny hops all day. Your move.
+- `moment.easter.02` [cheerful] Egg hunt? Walking around the yard counts. Barely.
+- `moment.easter.03` [cheerful] Chocolate bunny for breakfast? Earn the ears.
+
+## Pack 3 · Moment: december
+
+*December, any day. Festive coach, cold weather.*
+
+- `moment.december.01` [festive] December. Cold outside. Warm in here. Still walk.
+- `moment.december.02` [festive] Holiday season. Cookies everywhere. Steps everywhere too, hopefully.
+- `moment.december.03` [festive] Winter is no excuse. Penguins walk. Be a penguin.
+- `moment.december.04` [festive] Holiday shopping is cardio if you park far away.
+- `moment.december.05` [festive] Holiday sweater season. Walk in it. Commit to the bit.
+- `moment.december.06` [festive] December steps count double. They don’t. But you’ll feel festive.
+
+## Pack 3 · Moment: nye
+
+*New Year’s Eve. Last-lap energy.*
+
+- `moment.nye.01` [energetic] Last day of the year. Finish strong. I’m watching.
+- `moment.nye.02` [energetic] New Year’s Eve. Get your steps in before the ball drops. Then sleep.
+
+## Pack 3 · Device cases
+
+*Reacting to his new case, like trying on an outfit in a mirror.*
+
+- `case.original_yellow.01` [smug] The classic. Like me. Timeless.
+- `case.atomic_purple.01` [amused] Atomic Purple. Very 1998. I was huge in 1998.
+- `case.arcade_speckle.01` [nostalgic] Arcade Speckle. I look like a bowling alley carpet. Respect.
+- `case.neon_orange.01` [squinting] Neon Orange. Hunters can see us now. Good. Keep moving.
+- `case.checkerboard.01` [dizzy] Checkerboard. Bold. I’m getting dizzy. Walk it off for me.
+- `case.transparent_green.01` [uncomfortable] Transparent Green. You can see my insides. Rude.
+- `case.confetti_pop.01` [excited] Confetti Pop. Every day’s a party when you hit your goal.
+- `case.bubblegum_marble.01` [pleased] Bubblegum Marble. Sweet. Unlike me.
+- `case.candy_stripe.01` [cheerful] Candy Stripe. I look like a smoothie. I’ll allow it.
+- `case.retro_sports.01` [pumped] Retro Sports. Stripes make you faster. That’s science.
+- `case.matte_black.01` [smoothly] Matte Black. Dark. Mysterious. Like my jawline at dusk.
+- `case.chrome.01` [admiringly] Chrome. Finally, a mirror worthy of me.
+- `case.sticker_bomb.01` [laughs] Sticker Bomb. You decorated me like a skateboard. I love it.
+- `case.cherry_glitter.01` [delighted] Cherry Glitter. I always sparkled. Now everyone can see it.
+- `case.emerald_glitter.01` [regally] Emerald Glitter. Fancy. Rich uncle energy.
+- `case.midnight_glitter.01` [dreamily] Midnight Glitter. I look like the night sky. The night sky wishes.
+- `case.neon_swirl.01` [groovy] Neon Swirl. Groovy. Don’t say groovy back.
+- `case.holographic.01` [gasps] Holographic. I’m every color. I’m a rare trading card.
+- `case.rainbow_jelly.01` [giddy] Rainbow Jelly. I look delicious. Do not lick the phone.
+- `case.aloha_shirt.01` [relaxed] Aloha Shirt. Vacation mode. Steps are still mandatory.
+- `case.tropic_tapes.01` [smooth] Tropic Tapes. Boombox on. Walk to the beat.
+- `case.synthwave_sunset.01` [smooth] Synthwave Sunset. Cue the saxophone. Walk into it slowly.
+- `case.gold_championship.01` [triumphantly] Gold. One million steps. I’m not crying. Gold doesn’t cry.
+- `case.starry_stroll.01` [softly] Starry Stroll. Thirty days straight. Even the sky is impressed.
+- `case.self_portrait.01` [admiringly] Self Portrait. My face, everywhere. Finally, a case with taste.
+- `case.egg_hunt.01` [cheerful] Egg Hunt. I’m the egg. You found me. Now walk.
+- `case.trick_or_treadmill.01` [spooky] Trick or Treadmill. The scariest thing in here is still your step count.
+- `case.turkey_trot.01` [satisfied] Turkey Trot. Eat the pie. Then walk the pie.
+- `case.frostbite.01` [shivering] Frostbite. Brr. Walk faster. Make some heat.
+- `case.shades_of_christmas.01` [festive] Shades of Christmas. Santa wears shades now. I started that.
+- `case.peppermint.01` [festive] Peppermint. You walked on Christmas. Fine. You’re on the nice list.

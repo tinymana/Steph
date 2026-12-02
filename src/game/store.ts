@@ -20,6 +20,10 @@ import { loadVoiceManifest, playVoice, stopVoice } from './voice';
 import { planReminders, type NagMode } from '../domain/reminders';
 import { goalStreak, greetingFor, isComeback, thousandCrossed, weekVsLast, type GreetPart } from '../domain/moments';
 import { THOUSANDS } from '../domain/dialogue/packs';
+import { LIFETIME_MARKS } from '../domain/dialogue/pack3';
+import { SHELL_UNLOCKS } from '../domain/unlocks';
+import { START_SCREENS } from '../domain/startScreens';
+import { SHELLS } from '../ui/device/shells';
 import { buzz } from './haptics';
 import { moodFaces, updateWidget } from './widget';
 import { applyReminderPlan, collectDelivered, installNotificationSounds, notifPermission, requestNotifPermission, setupNotificationActions, type NotifPermission } from './notifications';
@@ -318,7 +322,7 @@ class GameStore {
     const welcome = this.welcomeFor(s, today);
     this.setSave({ ...s, lastOpenedOn: today, lastSyncAt: s.sim.offline ? s.lastSyncAt : new Date().toISOString() });
     this.set({ screen: 'game', today, welcome });
-    void this.syncSteps().then(() => { if (!this.greet()) this.say(welcome ? 'morning' : 'idle', !!welcome); });
+    void this.syncSteps().then(() => { if (!this.greet() && !this.countOpen()) this.say(welcome ? 'morning' : 'idle', !!welcome); });
   }
 
   private welcomeFor(s: StephonSave, today: LocalDate): Welcome | null {
@@ -383,7 +387,7 @@ class GameStore {
       this.set({ today, welcome: this.welcomeFor(this.state.save, today) });
       this.setSave({ ...this.state.save, lastOpenedOn: today });
     }
-    void this.syncSteps().then(() => this.greet());
+    void this.syncSteps().then(() => { if (!this.greet()) this.countOpen(); });
     void this.collectNags();
     this.scheduleReplan();
   }
@@ -420,6 +424,7 @@ class GameStore {
     if (changed.length === 0) return;
     this.scheduleReplan(); // steps moved: drop nags you've already walked off
     this.pushWidget();
+    this.checkUnlocks();
 
     const before = s.steps[today] ?? 0;
     const after = history[today] ?? 0;
@@ -444,6 +449,15 @@ class GameStore {
       const key = streak === 30 ? 'streak30' : streak === 7 ? 'streak7' : streak === 3 ? 'streak3' : null;
       const line = key ? this.say('moment', true, key) : this.say('goalHit', true);
       if (line) this.log('goal', line.text, line.id);
+      return;
+    }
+    // Lifetime milestones (pack 3): history only grows, so each fires once.
+    const sum = (h: Record<string, number>) => Object.values(h).reduce((a, v) => a + v, 0);
+    const lifeBefore = sum(s.steps), lifeAfter = sum(history);
+    const mark = [...LIFETIME_MARKS].reverse().find(([n]) => lifeBefore < n && lifeAfter >= n);
+    if (mark) {
+      const line = this.say('moment', true, mark[1]);
+      if (line) this.log('milestone', line.text, line.id);
       return;
     }
     // Pack 2 moments, at most one per sync, rarest first.
@@ -627,14 +641,21 @@ class GameStore {
     const s = this.state.save;
     if (!s) return;
     const g = Math.min(50_000, Math.max(1_000, Math.round(goal / 500) * 500));
+    const old = s.settings.dailyGoal;
     this.setSave({ ...s, settings: { ...s.settings, dailyGoal: g } });
     this.scheduleReplan();
+    if (g !== old && Date.now() - this.lastGoalLine > 30_000) {
+      this.lastGoalLine = Date.now();
+      this.say('moment', true, g > old ? 'goalUp' : 'goalDown');
+    }
   }
   setShell(shell: ShellId) {
     const s = this.state.save;
     if (!s) return;
     sfx.play('button');
+    const changed = s.settings.shell !== shell;
     this.setSave({ ...s, settings: { ...s.settings, shell } });
+    if (changed) this.say('moment', true, shell); // pack 3: one line per case
   }
   // ---- reminders & nag mode (local notifications, A-20) ---------------------------
   /** First ask: "Let Stephon nag you?" → iOS permission. */
@@ -751,6 +772,40 @@ class GameStore {
     this.say('scene', true, key);
   }
   /** Holiday / weekday / time-of-day hello, once each per day. Returns true if he said one. */
+  private lastGoalLine = 0;
+  /** New case or start screen earned since last time: toast it, and (if he's quiet) say so. */
+  private checkUnlocks() {
+    const s = this.state.save;
+    if (!s) return;
+    const p = this.progress();
+    const now = [
+      ...SHELLS.filter((x) => SHELL_UNLOCKS[x.id]?.unlocked(p)).map((x) => `shell:${x.id}`),
+      ...START_SCREENS.filter((x) => x.unlocked(p)).map((x) => `start:${x.id}`),
+    ];
+    const seen = s.seenUnlocks;
+    if (!seen) { this.setSave({ ...s, seenUnlocks: now }); return; } // first run: don't announce what you already had
+    const fresh = now.filter((id) => !seen.includes(id));
+    if (!fresh.length) return;
+    this.setSave({ ...this.state.save!, seenUnlocks: [...seen, ...fresh] });
+    const first = fresh[0];
+    const name = first.startsWith('shell:') ? SHELLS.find((x) => `shell:${x.id}` === first)?.name : START_SCREENS.find((x) => `start:${x.id}` === first)?.name;
+    this.toast(`${first.startsWith('shell:') ? 'NEW CASE' : 'NEW START SCREEN'}: ${(name ?? '').toUpperCase()}${fresh.length > 1 ? ` +${fresh.length - 1}` : ''}`);
+    setTimeout(() => { if (Date.now() - this.lastSaidAt > 4000) this.say('moment', true, 'unlock'); }, 5000);
+  }
+  /** Count today's opens; on the 6th, 12th and 20th he notices. */
+  private countOpen(): boolean {
+    const s = this.state.save;
+    if (!s) return false;
+    const today = this.clock.today();
+    const n = (s.opens?.day === today ? s.opens.n : 0) + 1;
+    this.setSave({ ...s, opens: { day: today, n } });
+    return [6, 12, 20].includes(n) && !this.isShushed() ? !!this.say('moment', true, 'reopen') : false;
+  }
+  /** Stats screen opened: sometimes he comments. */
+  statsVisit() {
+    if (this.isShushed() || Date.now() - this.lastSaidAt < 60_000 || Math.random() > 0.35) return;
+    this.say('moment', true, 'stats');
+  }
   private greet(): boolean {
     const s = this.state.save;
     if (!s || this.isShushed() || this.isResting()) return false;

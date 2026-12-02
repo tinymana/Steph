@@ -1,5 +1,6 @@
 import { MOOD_TIERS, type MoodId } from '../mood';
 import { EVENT_POOLS, SILENT_EVENTS, TIER_POOLS, type DialogueEvent, type Intensity } from './pools';
+import { CASE_LINES, MOMENTS3 } from './pack3';
 import { GRUNTS, MOMENTS, NOTIFY_SOUNDS, SCENE_POOLS, THOUSANDS, TIER_EXTRA, type KeyedPool } from './packs';
 
 export interface Line {
@@ -64,6 +65,8 @@ function build(): Line[] {
   keyed(out, 'thousand', 'k.', Object.fromEntries(Object.entries(THOUSANDS).map(([k, v]) => [String(k).padStart(2, '0'), v])));
   keyed(out, 'moment', 'moment.', MOMENTS);
   keyed(out, 'notify', 'notify.', NOTIFY_SOUNDS);
+  keyed(out, 'moment', 'moment.', MOMENTS3);
+  keyed(out, 'moment', 'case.', CASE_LINES);
   return out;
 }
 

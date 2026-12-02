@@ -26,7 +26,13 @@ describe('voice pack 2 moments', () => {
     expect(greetingFor(new Date(2026, 11, 25, 9), ['holiday'])?.key).toBe('friday'); // Dec 25 2026 is a Friday
     expect(greetingFor(new Date(2026, 11, 25, 9), ['holiday', 'weekday'])?.part).toBe('morning');
     expect(greetingFor(new Date(2026, 10, 30, 12), [])?.key).toBe('monday');
+    expect(greetingFor(new Date(2026, 10, 26, 10), [])?.key).toBe('thanksgiving');
+    expect(greetingFor(new Date(2027, 2, 28, 10), [])?.key).toBe('easter');
+    expect(greetingFor(new Date(2026, 11, 31, 10), [])?.key).toBe('nye');
+    expect(greetingFor(new Date(2026, 5, 3, 23, 30), [])?.key).toBe('lateNight');
+    expect(greetingFor(new Date(2026, 5, 3, 4, 30), [])?.key).toBe('earlyBird');
+    expect(greetingFor(new Date(2026, 11, 2, 15), ['weekday'])?.key).toBe('december');
     expect(greetingFor(new Date(2026, 10, 30, 12), ['weekday'])?.key).toBe('lunch');
-    expect(greetingFor(new Date(2026, 11, 2, 23), [])).toBeNull();
+    expect(greetingFor(new Date(2026, 5, 2, 22), [])).toBeNull();
   });
 });
