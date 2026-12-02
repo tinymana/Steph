@@ -40,7 +40,7 @@ Support email: `tinymanastudios@gmail.com`. The site is the `site/` folder, publ
 **Copyright**: `© 2026 Tiny Mana Studios`
 
 ## App Privacy ("nutrition label")
-**Data Not Collected.** Steps are read from HealthKit and stay on the device; there are no accounts, analytics, ads or servers in v1.
+**Data Not Collected.** Steps are read from HealthKit and stay on the device; there are no accounts, analytics, ads or servers. "Collected" in Apple's sense means sent to the developer or partners: duel links and shared images go only where the user sends them (user-initiated sharing isn't collection), and Game Center scores go to Apple's own service, which Apple covers. So the answer stays "Data Not Collected".
 
 ## Age rating questionnaire
 Answer honestly; Apple calculates the rating:
