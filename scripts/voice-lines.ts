@@ -34,12 +34,13 @@ export interface VoiceLine extends Line {
   mood: string;
   steps: string;
   tagged: string;
-  /** 1 = original 164 lines, 2 = voice pack 2, 3 = voice pack 3. */
-  pack: 1 | 2 | 3;
+  /** 1 = original 164 lines, 2 = voice pack 2, 3 = voice pack 3, 4 = voice pack 4. */
+  pack: 1 | 2 | 3 | 4;
 }
 
 const PACK2 = new Set(['scene', 'grunt', 'thousand', 'moment', 'notify']);
 const PACK3_KEYS = new Set(Object.keys(MOMENTS3));
+const isPack4 = (l: Line) => l.id.includes('.p4.') || l.id.startsWith('m4.');
 const isPack3 = (l: Line) => l.id.startsWith('case.') || (l.event === 'moment' && PACK3_KEYS.has(l.key ?? ''));
 
 const range = (tier: string | null) => {
@@ -57,6 +58,6 @@ export const VOICE_LINES: VoiceLine[] = ALL_LINES.filter((l) => l.voiceable).map
     mood: l.tier ? MOOD_TIERS.find((m) => m.id === l.tier)!.name : 'Any',
     steps: range(l.tier),
     tagged: l.voiceText ? words : `${tag} ${words}`.trim(),
-    pack: isPack3(l) ? 3 : PACK2.has(l.event) || l.id.includes('.idle.x.') ? 2 : 1,
+    pack: isPack4(l) ? 4 : isPack3(l) ? 3 : PACK2.has(l.event) || l.id.includes('.idle.x.') ? 2 : 1,
   };
 });

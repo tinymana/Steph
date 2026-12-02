@@ -175,6 +175,11 @@ describe('dialogue engine', () => {
 });
 
 describe('name gag', () => {
+  it('has lines for every multiplayer moment the store says', async () => {
+    const { ALL_LINES } = await import('./dialogue/engine');
+    for (const k of ['duelNew', 'duelAhead', 'duelBehind', 'duelTie', 'duelReply', 'duelSent', 'lbFirst', 'lbClimb', 'lbPassed', 'lbBehind', 'lbLostFirst'])
+      expect(ALL_LINES.filter((l) => l.event === 'moment' && l.key === k).length, k).toBeGreaterThanOrEqual(5);
+  });
   it('has voiceable STEP-ON corrections', async () => {
     const { ALL_LINES } = await import('./dialogue/engine');
     const name = ALL_LINES.filter((l) => l.event === 'name');

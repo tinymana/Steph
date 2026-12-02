@@ -904,7 +904,8 @@ class GameStore {
     this.set({ tab: 'stephon' });
     this.toast(`DUEL FROM ${card.n.toUpperCase()}`);
     const r = compareDuel(s.steps, card, this.clock.today());
-    this.say('moment', true, !r.current ? 'duelNew' : r.lead > 0 ? 'duelAhead' : r.lead < 0 ? 'duelBehind' : 'duelNew');
+    const reply = !!card.r && card.r.toLowerCase() === s.account.username.toLowerCase();
+    this.say('moment', true, reply && Math.random() < 0.6 ? 'duelReply' : !r.current ? 'duelNew' : r.lead > 0 ? 'duelAhead' : r.lead < 0 ? 'duelBehind' : 'duelTie');
     return true;
   }
   removeDuel(id: string) {
@@ -954,7 +955,13 @@ class GameStore {
     const last = this.state.save!.gcLast;
     if (last?.week === wk && last.rank === st.myRank) return;
     this.setSave({ ...this.state.save!, gcLast: { week: wk, rank: st.myRank } });
-    if (last?.week === wk && Date.now() - this.lastSaidAt > 4000) this.say('moment', true, st.myRank === 1 ? 'lbFirst' : st.myRank > last.rank ? 'lbBehind' : 'lbFirst');
+    if (last?.week === wk && Date.now() - this.lastSaidAt > 4000) {
+      const key = st.myRank === 1 ? 'lbFirst'
+        : st.myRank < last.rank ? 'lbClimb'
+        : last.rank === 1 ? 'lbLostFirst'
+        : Math.random() < 0.5 ? 'lbPassed' : 'lbBehind';
+      this.say('moment', true, key);
+    }
   }
   /** Ranks tab: sign in (shows Apple's sheet if needed), then load the board. */
   async gcSignIn() {

@@ -1,6 +1,7 @@
 import { MOOD_TIERS, type MoodId } from '../mood';
 import { EVENT_POOLS, SILENT_EVENTS, TIER_POOLS, type DialogueEvent, type Intensity } from './pools';
 import { CASE_LINES, MOMENTS3 } from './pack3';
+import { EVENT_MORE, MOMENTS4, TIER_MORE } from './pack4';
 import { GRUNTS, MOMENTS, NOTIFY_SOUNDS, SCENE_POOLS, THOUSANDS, TIER_EXTRA, type KeyedPool } from './packs';
 
 export interface Line {
@@ -67,6 +68,19 @@ function build(): Line[] {
   keyed(out, 'notify', 'notify.', NOTIFY_SOUNDS);
   keyed(out, 'moment', 'moment.', MOMENTS3);
   keyed(out, 'moment', 'case.', CASE_LINES);
+  // Voice pack 4: more of everything heard often (ids carry .p4. / m4.).
+  for (const tier of MOOD_TIERS) {
+    const m = TIER_MORE[tier.id];
+    const d = TIER_POOLS[tier.id].delivery;
+    m.idle.forEach((text, i) => out.push({ id: `${tier.id}.idle.p4.${pad(i)}`, text, event: 'idle', tier: tier.id, intensity: 'all', delivery: d, voiceable: true }));
+    m.tap.forEach((text, i) => out.push({ id: `${tier.id}.tap.p4.${pad(i)}`, text, event: 'tap', tier: tier.id, intensity: 'all', delivery: d, voiceable: true }));
+    m.tierUp.forEach((text, i) => out.push({ id: `${tier.id}.tierup.p4.${pad(i)}`, text, event: 'tierUp', tier: tier.id, intensity: 'all', delivery: d, voiceable: true }));
+  }
+  for (const [event, lines] of Object.entries(EVENT_MORE))
+    lines.forEach((text, i) =>
+      out.push({ id: `any.${event.toLowerCase()}.p4.${pad(i)}`, text, event: event as DialogueEvent, tier: null, intensity: 'all', delivery: EVENT_POOLS[event as keyof typeof EVENT_POOLS].delivery, voiceable: true }),
+    );
+  keyed(out, 'moment', 'm4.', MOMENTS4);
   return out;
 }
 
