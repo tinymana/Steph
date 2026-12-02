@@ -4,7 +4,11 @@ import type { LocalDate, StepHistory, StepSource } from '../domain/types';
 
 export type ShellId =
   | 'original_yellow' | 'atomic_purple' | 'transparent_green' | 'matte_black'
-  | 'chrome' | 'neon_orange' | 'retro_sports' | 'gold_championship';
+  | 'chrome' | 'neon_orange' | 'retro_sports' | 'gold_championship'
+  | 'arcade_speckle' | 'checkerboard' | 'confetti_pop' | 'bubblegum_marble' | 'candy_stripe'
+  | 'sticker_bomb' | 'cherry_glitter' | 'emerald_glitter' | 'midnight_glitter' | 'neon_swirl'
+  | 'holographic' | 'rainbow_jelly' | 'frostbite' | 'peppermint' | 'shades_of_christmas'
+  | 'trick_or_treadmill' | 'turkey_trot' | 'egg_hunt';
 
 export type FaceStyle = 'art' | 'classic';
 

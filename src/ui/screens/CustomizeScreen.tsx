@@ -1,5 +1,5 @@
 import { game, useGame, PHONE_UI } from '../../game/store';
-import { COSMETICS, SHELLS } from '../device/shells';
+import { COSMETICS, SHELLS, hasTexture, shellStyle } from '../device/shells';
 import { START_SCREENS, startScreenFor } from '../../domain/startScreens';
 import { START_ART } from '../startArt';
 import { SHELL_UNLOCKS, shellUnlocked } from '../../domain/unlocks';
@@ -20,8 +20,8 @@ export function CustomizeScreen() {
           return (
             <button key={s.id} className={`shell-card ${on ? 'on' : ''} ${open ? '' : 'locked'}`} disabled={!open} onClick={() => game.setShell(s.id)}
               aria-label={`${s.name}${open ? '' : `, locked: ${SHELL_UNLOCKS[s.id]?.how}`}`}>
-              <span className={`shell-swatch shell-${s.id}`}><i /></span>
-              <span className="shell-name">{s.name}</span>
+              <span className={`shell-swatch shell-${s.id} ${hasTexture(s.id) ? 'has-tex' : ''}`} style={shellStyle(s.id, true)}><i /></span>
+              <span className="shell-name">{s.name}{s.seasonal ? <em className="shell-season"> · seasonal</em> : null}</span>
               <span className="fine">{open ? (on ? 'In use' : SHELL_UNLOCKS[s.id]?.how ?? '') : `Locked · ${SHELL_UNLOCKS[s.id]?.how}`}</span>
             </button>
           );

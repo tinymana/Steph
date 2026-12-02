@@ -4,6 +4,7 @@ import { game, useGame } from '../../game/store';
 import { StephonLCD } from '../stephon/StephonLCD';
 import { SevenSeg } from './SevenSeg';
 import { shellUnlocked } from '../../domain/unlocks';
+import { hasTexture, isBusy, shellStyle } from './shells';
 
 function syncLabel(mins: number, offline: boolean) {
   if (offline || mins >= 180) return `SYNC ${Math.floor(mins / 60)}H AGO`;
@@ -33,9 +34,10 @@ export function Device() {
   const cells = Math.round(mp.dailyFraction * 4);
   const shushLevel = game.shushLevel();
   const art = (save.settings.faceStyle ?? 'art') === 'art';
+  const shellId = shellUnlocked(save.settings.shell, game.progress()) ? save.settings.shell : 'original_yellow';
 
   return (
-    <div className={`device shell-${shellUnlocked(save.settings.shell, game.progress()) ? save.settings.shell : 'original_yellow'}`}>
+    <div className={`device shell-${shellId} ${hasTexture(shellId) ? 'has-tex' : ''} ${isBusy(shellId) ? 'busy' : ''}`} style={shellStyle(shellId)}>
       <span className="device-eyelet" aria-hidden />
       <div className="device-brand">
         <span className="brand-word">STEPHON</span>

@@ -196,6 +196,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .shell-gold_championship.device { background:
     radial-gradient(circle at 25% 15%, rgba(255,255,255,0.7), transparent 30%),
     linear-gradient(135deg, #fff2b0, #d9a520 40%, #fff0a6 60%, #b8860b); }
+/* Textured cases (A-25): the finish image tiles under a soft highlight; colours come from shellStyle(). */
+.device.has-tex { background:
+    radial-gradient(circle at 20% 12%, rgba(255,255,255,0.38), transparent 38%),
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.18)),
+    var(--tex) center / var(--tex-size) repeat, linear-gradient(160deg, var(--shell), var(--shell-2)); }
+.device.has-tex .brand-word, .device.has-tex .brand-model { text-shadow: 0 1px 0 rgba(0,0,0,0.35), 0 0 6px rgba(0,0,0,0.25); }
+.shell-swatch.has-tex { background:
+    radial-gradient(circle at 25% 15%, rgba(255,255,255,0.4), transparent 40%),
+    var(--tex) center / var(--tex-size) repeat; }
+.device.busy .device-brand { width: fit-content; margin: 0 auto 10px; padding: 5px 16px 6px; border-radius: 14px; background: rgba(18,13,28,0.72); }
+.shell-season { font-style: normal; font-weight: 600; opacity: 0.7; font-size: 12px; }
 
 /* progress */
 .tier-track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
