@@ -36,6 +36,8 @@ export interface StephonSave {
     dailyGoal: number; intensity: Intensity; muted: boolean; shell: ShellId;
     /** 'art' = the supplied LCD art pack (default); 'classic' = procedural pixel face. */
     faceStyle?: FaceStyle;
+    /** Testing builds: show every case and start screen as unlocked. */
+    previewAll?: boolean;
     /** Reminders & nag mode (local notifications). Undefined until he's asked. */
     nag?: NagMode;
     /** Chosen start screen (cosmetic; falls back to the default if not unlocked). */

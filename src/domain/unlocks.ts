@@ -9,6 +9,8 @@ export interface Progress {
   peakTier: Record<string, number>;
   goal: number;
   flags?: { stormedOff?: boolean };
+  /** Testing builds only: preview every cosmetic (never used to announce unlocks). */
+  all?: boolean;
 }
 
 export const maxTier = (p: Progress) => Math.max(0, ...Object.values(p.peakTier));
@@ -90,5 +92,5 @@ const SEASONAL = new Set(['egg_hunt', 'trick_or_treadmill', 'turkey_trot', 'fros
 const YEAR_ROUND = Object.keys(SHELL_UNLOCKS).filter((id) => !SEASONAL.has(id));
 
 export function shellUnlocked(id: string, p: Progress) {
-  return SHELL_UNLOCKS[id]?.unlocked(p) ?? true;
+  return !!p.all || (SHELL_UNLOCKS[id]?.unlocked(p) ?? true);
 }

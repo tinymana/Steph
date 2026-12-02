@@ -38,6 +38,12 @@ const RECENT_MAX = 12;
 /** Running inside the iOS app (Capacitor) rather than a browser. */
 export const IS_NATIVE = Capacitor.isNativePlatform();
 /** Phone-app UI (no roadmap teasers). `?phoneui` previews it in a browser, e.g. for store screenshots. */
+/**
+ * Testing build: lets the team preview every cosmetic (Style → "Preview everything").
+ * Set to false before the App Store build (docs/LAUNCH_CHECKLIST.md). The web prototype always allows it.
+ */
+export const TESTING_BUILD = true;
+export const CAN_PREVIEW_ALL = TESTING_BUILD || !IS_NATIVE;
 export const PHONE_UI = IS_NATIVE || (typeof location !== 'undefined' && /[?&]phoneui\b/.test(location.search));
 
 export interface Remark {
@@ -733,7 +739,7 @@ class GameStore {
   /** What the player has done, for cosmetic unlocks. */
   progress() {
     const s = this.state.save!;
-    return { steps: s.steps, peakTier: s.peakTier, goal: s.settings.dailyGoal, flags: s.flags };
+    return { steps: s.steps, peakTier: s.peakTier, goal: s.settings.dailyGoal, flags: s.flags, all: CAN_PREVIEW_ALL && !!s.settings.previewAll };
   }
   setStartScreen(startScreen: string) {
     const s = this.state.save;
@@ -777,7 +783,7 @@ class GameStore {
   private checkUnlocks() {
     const s = this.state.save;
     if (!s) return;
-    const p = this.progress();
+    const p = { ...this.progress(), all: false }; // real progress only: previews never trigger announcements
     const now = [
       ...SHELLS.filter((x) => SHELL_UNLOCKS[x.id]?.unlocked(p)).map((x) => `shell:${x.id}`),
       ...START_SCREENS.filter((x) => x.unlocked(p)).map((x) => `start:${x.id}`),
@@ -830,6 +836,13 @@ class GameStore {
     if (which === 'haptics' && on) buzz.tap();
   }
 
+  setPreviewAll(on: boolean) {
+    const s = this.state.save;
+    if (!s) return;
+    sfx.play('button');
+    const settings = { ...s.settings, previewAll: on };
+    this.setSave({ ...s, settings });
+  }
   setFaceStyle(faceStyle: FaceStyle) {
     const s = this.state.save;
     if (!s) return;

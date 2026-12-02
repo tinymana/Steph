@@ -20,6 +20,8 @@ Phone-only (A-20):
 - [ ] A few days of TestFlight use (waiting on Apple Developer membership approval)
 - Later updates (1.1+): accounts, friend challenges & leagues, weekly roast email + Quitters Link, chat, Pro, cosmetics, Apple Watch
 
+- [ ] Set `TESTING_BUILD = false` in src/game/store.ts (hides "Preview everything") before the App Store build
+
 ## Apple requirements
 - [ ] Privacy policy URL and support URL (pages written: `site/privacy.html`, `site/support.html`; need a public address)
 - [ ] App Privacy label: **Data Not Collected** (nothing leaves the phone in v1)

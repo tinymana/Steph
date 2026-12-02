@@ -37,5 +37,6 @@ export const START_SCREENS: StartScreenDef[] = [
 
 export function startScreenFor(id: string | undefined, p: Parameters<StartScreenDef['unlocked']>[0]) {
   const s = START_SCREENS.find((x) => x.id === id);
-  return s && s.unlocked(p) ? s : START_SCREENS[0];
+  return s && screenOpen(s, p) ? s : START_SCREENS[0];
 }
+export const screenOpen = (s: StartScreenDef, p: Parameters<StartScreenDef['unlocked']>[0]) => !!p.all || s.unlocked(p);
